@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convert a bank statement PDF to Excel (free, checked against balances) | BalanceProof</title>
+<meta name="description" content="Turn a bank statement PDF into a CSV file that opens in Excel or Google Sheets. Free, in your browser, and checked against the opening and closing balances.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/bank-statement-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/bank-statement-to-excel/">
+<meta property="og:title" content="Convert a bank statement PDF to Excel (free, checked against balances) | BalanceProof">
+<meta property="og:description" content="Turn a bank statement PDF into a CSV file that opens in Excel or Google Sheets. Free, in your browser, and checked against the opening and closing balances.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Convert a bank statement PDF to Excel</h1>
+<p class="lead">Banks hand out statements as PDF files. Copying them into Excel by hand is slow, and one skipped line is easy to miss. BalanceProof turns the PDF into a CSV file that Excel opens directly, and tells you whether every line was captured.</p>
+<div class="cta"><a class="btn" href="../">Convert a statement, free</a><a class="btn ghost" href="../#how">How it works</a></div>
+
+<h2>Steps</h2>
+<ol>
+<li>Download the statement as a PDF from your online banking. Scanned paper statements do not work yet.</li>
+<li>Open <a href="../">BalanceProof</a> and drop the PDF on the page. Several months at once is fine.</li>
+<li>Read the badge. Green means the opening balance plus every transaction equals the closing balance printed on the statement.</li>
+<li>Choose the CSV style. In a European version of Excel, pick <em>Excel in Europe (1234,56, semicolons)</em> so amounts land in the right columns.</li>
+<li>Click <em>Download CSV</em> and open the file in Excel, Google Sheets or LibreOffice.</li>
+</ol>
+
+<h2>Why the balance check matters</h2>
+<p>Copy-paste and many converters can drop a line at a page break or misread a negative amount. The totals then look plausible but are wrong. BalanceProof adds up what it extracted and compares it with the balances on the statement itself. If they differ, the badge turns red and shows the gap, so you fix it before the numbers reach your books.</p>
+
+<h2>Your statement stays on your computer</h2>
+<p>The PDF is read by your browser. It is not uploaded, and the page is locked by a security policy so it cannot send the file anywhere.</p>
+
+<h2>Free or Pro</h2>
+<p>Previews and balance checks are unlimited and free, with 3 CSV downloads per day. Pro removes the limit for €9 per month or €79 per year.</p>
+
+<h2>Questions</h2>
+<p><strong>Does it make an .xlsx file?</strong> It makes a CSV file, which Excel opens like a spreadsheet. Save it as .xlsx from Excel if you need to.</p>
+<p><strong>Which banks work?</strong> It reads common column layouts (date, description, debit, credit, balance) instead of a fixed list of banks. If your statement fails, send us the bank name, never the file.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>
