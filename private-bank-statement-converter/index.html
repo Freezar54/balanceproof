@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convert bank statements to CSV without uploading them | BalanceProof</title>
+<meta name="description" content="A bank statement converter that runs in your browser. The PDF never leaves your computer, and the CSV is checked against the statement balances.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/private-bank-statement-converter/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/private-bank-statement-converter/">
+<meta property="og:title" content="Convert bank statements to CSV without uploading them | BalanceProof">
+<meta property="og:description" content="A bank statement converter that runs in your browser. The PDF never leaves your computer, and the CSV is checked against the statement balances.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Privacy</p>
+<h1>Convert bank statements without uploading them</h1>
+<p class="lead">Most online converters ask you to upload the statement to their server. A statement holds names, account numbers and every payment you made. BalanceProof does the conversion inside your browser instead.</p>
+<div class="cta"><a class="btn" href="../">Try it with your statement</a></div>
+
+<h2>How it stays local</h2>
+<ul>
+<li>The PDF is opened by your browser with pdf.js, an open-source PDF reader.</li>
+<li>The page carries a Content Security Policy that blocks network requests to other sites. The only exception is the license check when you activate Pro, which sends the license key and nothing else.</li>
+<li>There is no account and no storage of your files.</li>
+</ul>
+<p>You can check this yourself: open your browser's developer tools, go to the Network tab, and convert a statement. No request carries the file.</p>
+
+<h2>For bookkeepers and accountants</h2>
+<p>When clients send PDF statements, uploading them to a third-party service is one more processor to explain under GDPR. Converting locally avoids that step. Each file is still reconciled against its own opening and closing balances, so you know nothing was skipped.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Text PDFs from online banking work. Scans and photos do not, because there is no text to read.</li>
+<li>Unusual layouts can fail. The red badge tells you when the totals do not match.</li>
+</ul>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>

@@ -125,3 +125,12 @@ section.block > p.sub { text-align: center; color: var(--muted); margin: 0 auto 
   .tiles { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) { .opts { grid-template-columns: 1fr; } }
+
+/* Guide pages */
+.foot .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; }
+.article { max-width: 46em; padding-top: 48px; padding-bottom: 48px; }
+.article h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 16px; }
+.article h2 { font-size: 22px; margin: 36px 0 8px; }
+.article .cta { margin: 24px 0 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+.article ol, .article ul { padding-left: 1.3em; }
+.article li { margin: 4px 0; }
