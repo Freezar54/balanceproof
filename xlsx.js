@@ -39,11 +39,11 @@ const date = iso => (iso ? `<c s="1"><v>${Date.parse(iso) / 864e5 + 25569}</v></
 /** result.transactions -> .xlsx bytes (Uint8Array), same columns as the CSV. */
 export function toXLSX(result) {
   const row = cells => `<row>${cells.join('')}</row>`;
-  const accounts = result.transactions.some(t => t.account);
+  const accounts = result.transactions.some(t => t.account), files = result.transactions.some(t => t.file);
   const rows = [
-    row(['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : [])].map(text)),
+    row(['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : []), ...(files ? ['Statement'] : [])].map(text)),
     ...result.transactions.map(t => row([date(t.date), date(t.valueDate), text(t.description), money(t.amount),
-      money(t.amount < 0 ? -t.amount : null), money(t.amount > 0 ? t.amount : null), money(t.balance), ...(accounts ? [text(t.account ?? '')] : [])])),
+      money(t.amount < 0 ? -t.amount : null), money(t.amount > 0 ? t.amount : null), money(t.balance), ...(accounts ? [text(t.account ?? '')] : []), ...(files ? [text(t.file)] : [])])),
   ];
   const widths = [12, 12, 50, 13, 13, 13, 13].map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
   return zip([
