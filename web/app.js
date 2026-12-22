@@ -2,6 +2,7 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
 import { parseStatement, toCSV } from './parser.js';
 import { toXLSX } from './xlsx.js';
+import { toOFX, currencyOf } from './ofx.js';
 import { FREE_PER_DAY, freeLeft, useFree, activate, isPro } from './license.js';
 import { POLAR, PRO_PRICE } from './config.js';
 import { translator, looseKey } from './lang.js';
@@ -28,17 +29,19 @@ const WARN_TEXT = {
 };
 const warnText = w => t(...(WARN_TEXT[w.split(':')[0]] ? [WARN_TEXT[w.split(':')[0]]] : looseKey(w.replace(/^[\w-]+:\s*/, ''))));
 
-/** Saves the rows in the format picked in the options: .xlsx or one of the two CSV styles. */
-function save(name, result) {
+/** Saves the rows in the format picked in the options: .xlsx, one of the two CSV styles, or .ofx (one file per account). */
+function save(name, result, currency) {
   const fmt = $('fmt').value;
-  const [ext, type, data] = fmt === 'xlsx'
+  const files = fmt === 'ofx' ? toOFX(result, { name, currency }).map(f => [f.suffix + '.ofx', 'application/x-ofx', f.data]) : [fmt === 'xlsx'
     ? ['.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', toXLSX(result)]
-    : ['.csv', 'text/csv;charset=utf-8', toCSV(result, fmt === 'eu' ? { delimiter: ';', decimal: ',' } : {})];
-  const a = el('a', { href: URL.createObjectURL(new Blob([data], { type })), download: name + ext });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    : ['.csv', 'text/csv;charset=utf-8', toCSV(result, fmt === 'eu' ? { delimiter: ';', decimal: ',' } : {})]];
+  for (const [ext, type, data] of files) {
+    const a = el('a', { href: URL.createObjectURL(new Blob([data], { type })), download: name + ext });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 }
-const fmtName = () => ($('fmt').value === 'xlsx' ? 'Excel' : 'CSV');
+const fmtName = () => ({ xlsx: 'Excel', ofx: 'OFX' }[$('fmt').value] || 'CSV');
 
 function updatePlan() {
   const left = freeLeft(store);
@@ -79,9 +82,12 @@ function card({ name, pages, error }) {
   if (r.check.status === 'unverified' && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t('This statement shows no balances, so the rows could not be checked.') }));
   notes.push(...r.warnings.map(w => el('p', { className: 'note', textContent: warnText(w) })));
 
+  const currency = currencyOf(pages, r.dateOrder);
+  if ($('fmt').value === 'ofx' && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t('OFX file in {}. Check that this is the currency of the account.', currency) + (r.closings ? ' ' + t('One file per account: allow several downloads if your browser asks.') : '') }));
+
   const dl = el('button', { type: 'button', disabled: !r.transactions.length },
     el('span', { textContent: t('Download {} · {} rows', fmtName(), r.transactions.length) }));
-  dl.onclick = () => download(name.replace(/\.pdf$/i, ''), r);
+  dl.onclick = () => download(name.replace(/\.pdf$/i, ''), r, currency);
 
   const tile = (lbl, v) => el('div', { className: 'tile' }, el('span', { textContent: lbl }), el('b', { textContent: v }));
   return el('article', { className: 'result' },
@@ -103,14 +109,14 @@ function card({ name, pages, error }) {
     el('footer', {}, dl, pro ? null : el('small', { textContent: t('Free plan: counts as 1 of your daily downloads.') })));
 }
 
-function download(name, result) {
+function download(name, result, currency) {
   if (!pro && !useFree(store)) {
     $('keymsg').className = 'msg err';
     $('keymsg').textContent = t("You have used today's {} free downloads. Pro removes the limit; the free count resets tomorrow.", FREE_PER_DAY);
     $('pricing').scrollIntoView();
     return;
   }
-  save(name, result);
+  save(name, result, currency);
   updatePlan();
 }
 
@@ -121,7 +127,7 @@ function render() {
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
     const all = ok.flatMap(d => parseStatement(d.pages, { dateOrder: $('order').value }).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    save('statements-merged', { transactions: all });
+    save('statements-merged', { transactions: all }, currencyOf(ok.flatMap(d => d.pages)));
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: t('Clear') });
   clear.onclick = () => { docs.length = 0; render(); };
