@@ -166,16 +166,33 @@ export function parseStatement(pages, options = {}) {
   const lines = buildLines(pages);
   const run = (inheritDates, extra) => parseOnce(pages, { ...options, ...extra }, inheritDates, extra?.lines || lines, lines);
   const ok = r => r.check.status.startsWith('verified');
-  const strict = run(false);
-  if (ok(strict)) return strict;
-  // Many banks print the date once per day: retry with undated rows taking the date above. The balances decide.
-  const loose = run(true);
-  if (ok(loose)) return loose;
+  const row = t => t && [t.date, t.amount, t.balance, t.page].join();
+  let doubtful = null;
+  // Many banks print the date once per day: read again with undated rows taking the date above. The balances decide.
+  const best = (extra = {}) => {
+    const strict = run(false, extra);
+    if (strict.check.status === 'verified') return strict;
+    const loose = run(true, extra);
+    if (!ok(strict)) {
+      if (ok(loose)) return loose;
+      doubtful ||= [strict, loose].find(r => r.check.status === 'unverified' && r.check.runningChecked); // only a sign is unknown
+      return null;
+    }
+    // Running balances alone cannot see a row missing after the last one: an undated amount left there needs the full reading.
+    const at = extra.newestFirst ? 0 : -1;
+    if (row(strict.transactions.at(at)) === row(loose.transactions.at(at))) return strict;
+    if (ok(loose)) return loose;
+    doubtful ||= { ...strict, check: { ...strict.check, status: 'unverified' } };
+    return null;
+  };
+  const forward = best();
+  if (forward) return forward;
+  const strict = run(false), loose = run(true);
   // Some banks print the newest row first: read the rows backwards. Again, only kept when the balances agree.
   const dates = loose.transactions.map(t => t.date);
-  if (dates[0] > dates[dates.length - 1]) for (const inherit of [false, true]) {
-    const back = run(inherit, { newestFirst: true });
-    if (ok(back)) return back;
+  if (dates[0] >= dates[dates.length - 1]) {
+    const back = best({ newestFirst: true });
+    if (back) return back;
   }
   const several = parseAccounts(lines, run, ok);
   if (several) return several;
@@ -186,9 +203,10 @@ export function parseStatement(pages, options = {}) {
       if (ok(r) || (inherit && r.transactions.length)) return r;
     }
   }
-  const left = loose.transactions.length - strict.transactions.length;
-  if (left > 0) strict.warnings.push(`undated: ${left} amount(s) printed without a date were left out. Compare with the PDF.`);
-  return strict;
+  const shown = doubtful || strict;
+  const left = loose.transactions.length - shown.transactions.length;
+  if (left > 0) shown.warnings.push(`undated: ${left} amount(s) printed without a date were left out. Compare with the PDF.`);
+  return shown;
 }
 
 const WHOLE = new RegExp(String.raw`^(\(?[-+\u2212]?\s*${CUR}?\s*[-+\u2212]?\s*)(\d{1,3}(?:[ .,'\u00a0\u202f]\d{3})+|\d+)(\s*${CUR}?\s*\)?\s*(?:${SUFFIX})?)$`);
@@ -392,7 +410,8 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
   }
 
   // ---- signs not given by a column or the text: use running balance, then statement convention
-  let prevBal = opening;
+  const marked = rows.some(r => r.sign !== 0 || r.section); // signs really printed, not worked out from the balances
+  let prevBal = opening, guessed = false;
   for (const r of rows) {
     if (r.sign === 0 && prevBal != null && r.balance != null) {
       if (prevBal + r.cents === r.balance) r.sign = 1;
@@ -405,9 +424,10 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
   const hasMinus = rows.some(r => r.sign < 0), hasPlus = rows.some(r => r.sign > 0);
   const unsigned = rows.filter(r => r.sign === 0);
   if (unsigned.length) {
-    const fill = hasPlus && !hasMinus ? -1 : 1;
+    const fill = marked && hasPlus && !hasMinus ? -1 : 1;
     unsigned.forEach(r => (r.sign = fill));
-    if (!(hasPlus || hasMinus)) warnings.push(`sign-guess: ${unsigned.length} amount(s) had no debit/credit marker and were counted as credits.`);
+    guessed = !marked;
+    if (guessed) warnings.push(`sign-guess: ${unsigned.length} amount(s) had no debit/credit marker and were counted as credits.`);
   }
 
   const transactions = rows.map(r => ({
@@ -432,7 +452,7 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
     const diff = opening + net - closing;
     check = { status: diff === 0 && runningBad === 0 ? 'verified' : 'mismatch', diff, runningChecked: running, runningBad };
   } else if (running > 0) {
-    check = { status: runningBad === 0 ? 'verified-running' : 'mismatch', diff: null, runningChecked: running, runningBad };
+    check = { status: runningBad ? 'mismatch' : guessed ? 'unverified' : 'verified-running', diff: null, runningChecked: running, runningBad };
   } else check = { status: 'unverified', diff: null, runningChecked: 0, runningBad: 0 };
   if (!transactions.length) warnings.push('no-transactions: no dated line with an amount was found.');
 
