@@ -126,6 +126,7 @@ function draw(doc) {
   if (r.check.status === 'mismatch') notes.push(el('p', { className: 'note bad', textContent: r.check.diff ? t('Off by {}. At least one row is missing or misread: check the rows before importing.', money(Math.abs(r.check.diff))) : t('Some running balances do not match: check the rows before importing.') }));
   if (r.check.status === 'unverified' && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t(r.check.runningChecked ? 'The balances do not prove every row. Compare the rows with the PDF.' : 'This statement shows no balances, so the rows could not be checked.') }));
   if (r.check.status === 'verified-running') notes.push(el('p', { className: 'note', textContent: t('No opening or closing balance found: a row missing at the very start or end would go unseen.') }));
+  if (r.card) notes.push(el('p', { className: 'note', textContent: t('Read as a credit card statement: purchases are negative, payments and refunds positive, and a negative balance is what you owe.') }));
   if (doc.scanned && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t('This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.') }));
   notes.push(...r.warnings.map(w => el('p', { className: 'note', textContent: warnText(w) })));
 

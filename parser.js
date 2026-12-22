@@ -46,6 +46,9 @@ const DATE_DMON = /^(\d{1,2})(?:st|nd|rd|th)?(?:\.?\s*|[-/]|\s+de\s+)([A-Za-zÀ-
 const DATE_MOND = /^([A-Za-zÀ-ÿ]{3,9})\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{2}))(?:,?\s+(\d{4}))?(?![\d.,]\d|\d)/; // "Apr 3, 2026", "APR03"
 const FULL_DATE = /\b(?:(\d{1,2})[./-](\d{1,2})[./-](\d{4})|(\d{4})[-/.](\d{2})[-/.]\d{2}|\d{1,2}(?:st|nd|rd|th|er)?\.? (?:de )?([a-zà-ÿ]{3,10})\.?,? (?:de )?(\d{4})|([a-zà-ÿ]{3,9})\.? \d{1,2}(?:st|nd|rd|th)?,? (\d{4}))\b/gi;
 
+const SHORT = String.raw`(\d{1,2})\/(\d{1,2})\/(\d{2})(?![\d/])`;
+const SHORT_PERIODS = [String.raw`\d{1,2}\/\d{1,2}\/\d{2}\s*(?:-|\u2013|to|through|thru)\s*`, String.raw`(?:closing|statement) date:?\s*`].map(r => new RegExp(r + SHORT, 'i'));
+
 const year4 = y => (y == null ? null : y.length === 2 ? 2000 + +y : +y);
 
 /** Date at the start of text. Numeric d/m order is resolved later: returns {a, b, y, numeric, len}. */
@@ -160,6 +163,21 @@ const SECTION_OUT = /\b(withdrawals?|subtractions|debits|checks paid|fees|purcha
 const SECTION_IN = /\b(deposits?|additions|credits)\b/;
 const DAILY_BALANCES = /\bdaily (ending |ledger )?balances?\b/;
 
+// ---------- credit cards ----------
+// A card statement prints what you owe as a positive balance, purchases without a sign, payments with "-" or "CR".
+// Its summary has lines such as "Minimum Payment Due  $40.00": the label must have its value beside it, so that advertising does not count.
+const CARD_LABELS = ['minimum payment|minimum amount due|pago minimo|pagamento minimo|paiement minimum|mindestbetrag', 'payment due|total amount due|total dues|fecha limite de pago|vencimento|date d.echeance|kreditkartenabrechnung',
+  'credit limit|credit line|credit access line|available credit|credit available|limite de credito|limite de credit|verfugungsrahmen|kreditlimit', 'cash advances?|adelantos? en efectivo|avances? de fonds'].map(w => new RegExp(`\\b(${w})`));
+const cardLabels = lines => CARD_LABELS.map(w => lines.some(l => {
+  const last = l.cells.at(-1).text;
+  return l.cells.length > 1 && l.text.length < 80 && w.test(norm(l.text)) && (parseAmount(last) || matchDate(last) || /^\D{0,3}[\d.,]+$/.test(last));
+}));
+const CARD_PAID = /payment.*(thank you|received)|thank you.*payment|autopay|(su|seu) pago|pago recibido|pagamento recebido|paiement (recu|merci)/;
+const CARD_OPENING = ['previous statement balance', 'previous account balance', 'last statement balance', 'previous statement dues'];
+const CARD_CLOSING = ['total amount due', 'total dues', 'statement balance', 'new statement balance'];
+/** +1 for a payment or refund ("-12.00", "12.00 CR"), -1 for a purchase. */
+const cardSign = text => (/[-\u2212(](?!\s*(cr|dr))/i.test(text) || /[\s\d(](cr\.?|c|h)\)?$/i.test(text) ? 1 : -1);
+
 // ---------- main ----------
 /**
  * pages: [[{str, x, y, w}]]. options.dateOrder: 'auto' | 'DMY' | 'MDY'.
@@ -170,6 +188,13 @@ export function parseStatement(pages, options = {}) {
   const run = (inheritDates, extra) => parseOnce(pages, { ...options, ...extra }, inheritDates, extra?.lines || lines, lines);
   const ok = r => r.check.status.startsWith('verified');
   const row = t => t && [t.date, t.amount, t.balance, t.page].join();
+  const labels = cardLabels(lines), cardLike = labels.filter(Boolean).length >= 2;
+  if (cardLike) for (const inherit of [false, true]) {
+    const r = run(inherit, { card: true });
+    // Read upside down, a bank account with signed amounts adds up too: only a payment received, or a minimum payment, tells them apart.
+    const paid = r.transactions.some(t => t.amount > 0 && CARD_PAID.test(norm(t.description)));
+    if (r.check.status === 'verified' && !(r.opening > 0 && r.closing > 0) && (paid || labels[0])) return { ...r, card: true };
+  }
   let doubtful = null;
   // Many banks print the date once per day: read again with undated rows taking the date above. The balances decide.
   const best = (extra = {}) => {
@@ -207,6 +232,7 @@ export function parseStatement(pages, options = {}) {
     }
   }
   const shown = doubtful || strict;
+  if (cardLike) shown.warnings.push('card: this looks like a credit card statement. Check that purchases are negative and payments positive.');
   const left = loose.transactions.length - shown.transactions.length;
   if (left > 0) shown.warnings.push(`undated: ${left} amount(s) printed without a date were left out. Compare with the PDF.`);
   return shown;
@@ -270,6 +296,10 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
     fullDates.push(...found);
     if (found.length > 1) period ??= found;
   }
+  if (!fullDates.length) for (const line of allLines) { // "03/12/26 - 04/11/26", "Closing Date 04/11/26"
+    const m = SHORT_PERIODS[0].exec(line.text) || SHORT_PERIODS[1].exec(line.text);
+    if (m) { fullDates.push({ a: +m[1], b: +m[2], y: 2000 + +m[3], numeric: true }); break; }
+  }
   for (let line of lines) {
     const n = norm(line.text);
     let d = matchDate(line.cells[0].text);
@@ -286,6 +316,7 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
     const hasAmount = line.cells.some(c => parseAmount(c.text));
     if (!d && !hasAmount && DAILY_BALANCES.test(n)) { skipping = true; last = null; continue; }
 
+    const signOf = (a, text) => (options.card ? cardSign(text) : a.sign);
     if (d && DAY_BALANCE.test(norm(line.text.slice(d.len)))) {
       const a = parseAmount(line.cells[line.cells.length - 1].text);
       if (a && rows.length) rows[rows.length - 1].balance ??= a.sign < 0 ? -a.cents : a.cents;
@@ -293,14 +324,14 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
       continue;
     }
 
-    const kind = balanceKind(n) || (!d && EITHER_BALANCE.test(n) ? 'either' : null);
+    const kind = (options.card && (CARD_OPENING.some(k => n.includes(k)) ? 'open' : CARD_CLOSING.some(k => n.includes(k)) ? 'close' : null)) || balanceKind(n) || (!d && EITHER_BALANCE.test(n) ? 'either' : null);
     if (kind) {
       const amts = line.cells.map(c => ({ c, a: parseAmount(c.text) })).filter(v => v.a);
       if (amts.length) {
         const { c, a } = amts[amts.length - 1];
         const col = cols && nearestCol(cols, c);
         const neg = a.sign < 0 || col?.kind === 'debit' || /debiteur|overdrawn|\bdr\b/.test(n);
-        const v = neg ? -a.cents : a.cents;
+        const v = options.card ? cardSign(c.text) * a.cents : neg ? -a.cents : a.cents;
         if (kind === 'open' && opening == null) opening = v;
         if (kind === 'close') closing = v;
         if (kind === 'either') { if (rows.length) lastEither = v; else firstEither = v; }
@@ -338,11 +369,11 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
         if (col?.kind === 'serial' && /^\d{1,5}$/.test(text)) return;
         if (col?.kind === 'side' && /^(dr|cr|d|c)\.?$/i.test(text)) { row.side = /^d/i.test(text) ? -1 : 1; return; }
         if (amt && (!cols || ['debit', 'credit', 'amount', 'balance'].includes(col?.kind))) {
-          if (!cols) { (row.amts ||= []).push(amt); return; }
-          if (col.kind === 'balance') { row.balance = amt.sign < 0 ? -amt.cents : amt.cents; return; }
+          if (!cols) { (row.amts ||= []).push({ ...amt, sign: signOf(amt, text) }); return; }
+          if (col.kind === 'balance') { row.balance = signOf(amt, text) < 0 ? -amt.cents : amt.cents; return; }
           if (row.cents != null) { row.desc.push(text); return; }
           row.cents = amt.cents;
-          row.sign = col.kind === 'debit' ? -1 : col.kind === 'credit' ? 1 : amt.sign;
+          row.sign = col.kind === 'debit' ? -1 : col.kind === 'credit' ? 1 : signOf(amt, text);
           return;
         }
         if (!cols && asDate && asDate.len === text.length && !row.amts && !row.desc.length && !row.value) { row.value = asDate; return; }
