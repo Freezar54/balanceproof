@@ -86,6 +86,7 @@
         <button class="ghost small" data-sample="us-running-balance.pdf">Vereinigte Staaten</button>
         <button class="ghost small" data-sample="india.pdf">Indien</button>
         <button class="ghost small" data-sample="brazil.pdf">Brasilien</button>
+        <button class="ghost small" data-sample="us-scan.pdf">Scan</button>
         <button class="ghost small" data-sample="us-mismatch.pdf">Mit Fehler</button>
       </div>
     </div>
@@ -162,7 +163,7 @@
       <details><summary>Was beweist das grüne Zeichen?</summary><p>Dass der Anfangssaldo plus alle gelesenen Buchungen den gedruckten Endsaldo ergibt, oder dass jeder Zwischensaldo stimmt. Eine fehlende oder falsch gelesene Zeile bricht diese Rechnung.</p></details>
       <details><summary>Das Zeichen ist rot. Was nun?</summary><p>Die Summen stimmen nicht, also ist mindestens eine Zeile falsch oder fehlt. Die Abweichung wird angezeigt. Prüfen Sie die Zeilen vor dem Import, oder <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">nennen Sie uns die Bank</a>, damit wir das Format korrigieren.</p></details>
       <details><summary>Kann ich die Datei in Odoo, Xero, Sage oder GnuCash importieren?</summary><p>Laut deren Hilfeseiten importieren sie OFX-Dateien. Wählen Sie „OFX für Buchhaltungssoftware“ unter „Herunterladen als“. Sie erhalten eine Datei pro Konto, und jede Buchung behält dieselbe Kennung, sodass überlappende Auszüge keine Duplikate erzeugen sollten. Die Dateien wurden mit zwei OFX-Lesern geprüft, nicht in jedem Programm: Testen Sie zuerst einen Auszug. <a href="../bank-statement-pdf-to-ofx/" hreflang="en">OFX-Anleitung (Englisch)</a></p></details>
-      <details><summary>Funktionieren gescannte Kontoauszüge?</summary><p>Noch nicht. Nötig ist das PDF aus dem Online-Banking, das Text enthält. Passwortgeschützte PDFs gehen: Passwort eingeben, es bleibt in Ihrem Browser.</p></details>
+      <details><summary>Funktionieren gescannte Kontoauszüge?</summary><p>Ja, wenn der Scan ein scharfes, gerades PDF ist. Auch er wird in Ihrem Browser gelesen, in einigen Sekunden pro Seite. Beim Lesen eines Bildes können Fehler passieren: Deshalb gilt ein Scan nur als geprüft, wenn die Zeilen zu Anfangs- und Endsaldo passen. Das PDF aus dem Online-Banking ist immer die bessere Wahl. Passwortgeschützte PDFs gehen: Passwort eingeben, es bleibt in Ihrem Browser.</p></details>
     </div>
   </section>
 </main>
@@ -171,7 +172,7 @@
   <div class="wrap">
     <nav class="links" aria-label="Sprache"><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../de/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a></nav>
     <nav class="links" aria-label="Anleitungen"><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../bank-statement-to-excel/" lang="en">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/" lang="en">Bank statement PDF to OFX</a><a href="../bank-statement-pdf-to-quickbooks/" lang="en">Bank statement PDF to QuickBooks</a><a href="../private-bank-statement-converter/" lang="en">Convert without uploading</a><a href="../uk-bank-statement-to-csv/" lang="en">UK bank statement to CSV</a><a href="../indian-bank-statement-pdf-to-excel/" lang="en">Indian bank statement to Excel</a><a href="../pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a></nav>
-    BalanceProof · Bewahren Sie den Originalauszug immer auf · PDF-Anzeige mit <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
+    BalanceProof · Bewahren Sie den Originalauszug immer auf · PDF-Anzeige mit <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0), <a href="../vendor/ocr/LICENSE.txt">tesseract.js</a> (Apache-2.0)</div>
 </footer>
 <script type="module" src="../app.js"></script>
 </body>
