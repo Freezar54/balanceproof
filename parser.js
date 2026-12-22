@@ -189,11 +189,13 @@ export function parseStatement(pages, options = {}) {
   const ok = r => r.check.status.startsWith('verified');
   const row = t => t && [t.date, t.amount, t.balance, t.page].join();
   const labels = cardLabels(lines), cardLike = labels.filter(Boolean).length >= 2;
+  let unproven = null;
   if (cardLike) for (const inherit of [false, true]) {
     const r = run(inherit, { card: true });
     // Read upside down, a bank account with signed amounts adds up too: only a payment received, or a minimum payment, tells them apart.
     const paid = r.transactions.some(t => t.amount > 0 && CARD_PAID.test(norm(t.description)));
     if (r.check.status === 'verified' && !(r.opening > 0 && r.closing > 0) && (paid || labels[0])) return { ...r, card: true };
+    if (paid && labels[0] && r.opening < 0 && r.closing < 0) unproven ||= { ...r, card: true }; // a fee without a row: the signs are still a card's
   }
   let doubtful = null;
   // Many banks print the date once per day: read again with undated rows taking the date above. The balances decide.
@@ -231,6 +233,7 @@ export function parseStatement(pages, options = {}) {
       if (ok(r) || (inherit && r.transactions.length)) return r;
     }
   }
+  if (unproven) return unproven;
   const shown = doubtful || strict;
   if (cardLike) shown.warnings.push('card: this looks like a credit card statement. Check that purchases are negative and payments positive.');
   const left = loose.transactions.length - shown.transactions.length;
