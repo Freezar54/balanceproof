@@ -2,7 +2,7 @@
 // Pure functions, no DOM: the same file runs in the browser and in Node tests.
 // Money is kept in integer cents to avoid float drift.
 
-export const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+export const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim();
 
 const MONTHS = {
   jan: 1, janv: 1, january: 1, janvier: 1, januar: 1, jaenner: 1, gen: 1, ene: 1,
@@ -95,10 +95,10 @@ export function buildLines(pages) {
 }
 
 const COLS = {
-  date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum'],
-  value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'data valuta', 'valutadatum', 'fecha valor', 'wert', 'wertstellung', 'val'],
-  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos'],
-  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos'],
+  date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'data mov', 'data movimento', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum'],
+  value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'data valuta', 'data valor', 'valutadatum', 'fecha valor', 'wert', 'wertstellung', 'val'],
+  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'af', 'debito', 'debitos', 'argent sortant', 'sortant', 'sorties', 'depenses', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos'],
+  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'bij', 'credito', 'creditos', 'argent entrant', 'entrant', 'entrees', 'recettes', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos'],
   amount: ['amount', 'montant', 'betrag', 'bedrag', 'importo', 'importe', 'umsatz'],
   balance: ['balance', 'running balance', 'daily balance', 'ending daily balance', 'solde', 'saldo', 'kontostand'],
 };
@@ -121,8 +121,8 @@ function nearestCol(cols, cell) {
   return best;
 }
 
-const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior'];
-const CLOSING = ['closing balance', 'ending balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final'];
+const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', "solde d'ouverture", 'saldovortrag', 'anfangsbestand', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior'];
+const CLOSING = ['closing balance', 'ending balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'solde de cloture', 'schlusssaldo', 'schlussbestand', 'endbestand', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final'];
 const balanceKind = n => (OPENING.some(k => n.includes(k)) ? 'open' : CLOSING.some(k => n.includes(k)) ? 'close' : null);
 // Same wording for both ends of the statement: its place (before or after the rows) tells which one it is.
 const EITHER_BALANCE = /\bsolde (crediteur|debiteur|au|en euros)\b|\bkontostand (am|vom|per)\b|\bsaldo (al|am|per|op)\b/;
@@ -138,19 +138,54 @@ const DAILY_BALANCES = /\bdaily (ending |ledger )?balances?\b/;
  * Returns { transactions, opening, closing, totals, check, warnings, dateOrder }.
  */
 export function parseStatement(pages, options = {}) {
-  const strict = parseOnce(pages, options, false);
-  if (strict.check.status.startsWith('verified')) return strict;
+  const lines = buildLines(pages);
+  const run = (inheritDates, extra) => parseOnce(pages, { ...options, ...extra }, inheritDates, extra?.lines || lines, lines);
+  const ok = r => r.check.status.startsWith('verified');
+  const strict = run(false);
+  if (ok(strict)) return strict;
   // Many banks print the date once per day: retry with undated rows taking the date above. The balances decide.
-  const loose = parseOnce(pages, options, true);
-  if (loose.check.status.startsWith('verified')) return loose;
+  const loose = run(true);
+  if (ok(loose)) return loose;
+  // Some banks print the newest row first: read the rows backwards. Again, only kept when the balances agree.
+  const dates = loose.transactions.map(t => t.date);
+  if (dates[0] > dates[dates.length - 1]) for (const inherit of [false, true]) {
+    const back = run(inherit, { newestFirst: true });
+    if (ok(back)) return back;
+  }
+  const several = parseAccounts(lines, run, ok);
+  if (several) return several;
   const left = loose.transactions.length - strict.transactions.length;
   if (left > 0) strict.warnings.push(`undated: ${left} amount(s) printed without a date were left out. Compare with the PDF.`);
   return strict;
 }
 
-function parseOnce(pages, options, inheritDates) {
+/** One PDF holding several accounts: cut after each closing balance, and accept only if every account reconciles on its own. */
+function parseAccounts(lines, run, ok) {
+  const parts = [[]];
+  let open = false;
+  for (const line of lines) {
+    parts[parts.length - 1].push(line);
+    const n = norm(line.text), kind = balanceKind(n) || (EITHER_BALANCE.test(n) && !matchDate(line.cells[0].text) ? 'either' : null);
+    if (!kind || !line.cells.some(c => parseAmount(c.text))) continue;
+    if (!open && kind !== 'close') open = true;
+    else if (open && kind !== 'open') { open = false; parts.push([]); }
+  }
+  const read = parts.map(p => [false, true].map(inherit => run(inherit, { lines: p })).find((r, i) => ok(r) || i === 1))
+    .filter(r => r.transactions.length || r.opening !== r.closing); // an account without rows is fine only if its balance did not move
+  if (read.length < 2 || !read.every(r => ok(r) && r.opening != null && r.closing != null)) return null;
+  const sum = f => read.reduce((t, r) => t + f(r), 0);
+  return {
+    transactions: read.flatMap((r, i) => r.transactions.map(t => ({ ...t, account: i + 1 }))),
+    opening: sum(r => r.opening), closing: sum(r => r.closing), dateOrder: read[0].dateOrder,
+    totals: { credits: sum(r => r.totals.credits), debits: sum(r => r.totals.debits), net: sum(r => r.totals.net), count: sum(r => r.totals.count) },
+    check: { status: 'verified', diff: 0, runningChecked: sum(r => r.check.runningChecked), runningBad: 0 },
+    warnings: [...new Set(read.flatMap(r => r.warnings)), `accounts: ${read.length} accounts found, each one reconciles. The balances shown here are added together, and the file has an Account column.`],
+  };
+}
+
+/** lines: what to read. allLines: the whole statement, for the year and the day/month order. */
+function parseOnce(pages, options, inheritDates, lines, allLines) {
   const warnings = [];
-  const lines = buildLines(pages);
   const textItems = pages.reduce((n, p) => n + p.length, 0);
   if (textItems < 5 * Math.max(1, pages.length)) warnings.push('no-text: this PDF looks scanned (no text layer). OCR is not supported yet.');
 
@@ -159,10 +194,12 @@ function parseOnce(pages, options, inheritDates) {
   const rows = [];
   const fullDates = []; // dates printed with a year anywhere (period, balances): anchor the statement's year
 
-  for (const line of lines) {
-    const n = norm(line.text);
+  for (const line of allLines) {
     for (const m of line.text.matchAll(/\b(?:(\d{1,2})[./-](\d{1,2})[./-](\d{4})|(\d{4})-(\d{2})-\d{2})\b/g))
       fullDates.push(m[4] ? { y: +m[4], month: +m[5] } : { a: +m[1], b: +m[2], y: +m[3], numeric: true });
+  }
+  for (const line of lines) {
+    const n = norm(line.text);
     const d = matchDate(line.cells[0].text);
 
     if (!d) {
@@ -214,7 +251,7 @@ function parseOnce(pages, options, inheritDates) {
         const col = cols && nearestCol(cols, cell);
         const amt = parseAmount(text);
         const asDate = matchDate(text);
-        if (col?.kind === 'value' && asDate && asDate.len === text.length) { row.value = asDate; return; }
+        if ((col?.kind === 'value' || (col?.kind === 'date' && i > 0)) && asDate && asDate.len === text.length) { row.value = asDate; return; }
         if (amt && (!cols || ['debit', 'credit', 'amount', 'balance'].includes(col?.kind))) {
           if (!cols) { (row.amts ||= []).push(amt); return; }
           if (col.kind === 'balance') { row.balance = amt.sign < 0 ? -amt.cents : amt.cents; return; }
@@ -249,6 +286,7 @@ function parseOnce(pages, options, inheritDates) {
     } else last = null;
   }
 
+  if (options.newestFirst) { rows.reverse(); [firstEither, lastEither] = [lastEither, firstEither]; }
   opening ??= firstEither;
   closing ??= lastEither;
 
@@ -256,7 +294,7 @@ function parseOnce(pages, options, inheritDates) {
   let order = options.dateOrder && options.dateOrder !== 'auto' ? options.dateOrder : null;
   if (!order) {
     const nums = [];
-    for (const line of lines) {
+    for (const line of allLines) {
       const d = matchDate(line.cells[0].text);
       if (d?.numeric) nums.push(d);
       for (const m of line.text.matchAll(/\b(\d{1,2})[./-](\d{1,2})[./-]\d{2,4}\b/g)) nums.push({ a: +m[1], b: +m[2] });
@@ -264,7 +302,7 @@ function parseOnce(pages, options, inheritDates) {
     if (nums.some(d => d.a > 12)) order = 'DMY';
     else if (nums.some(d => d.b > 12)) order = 'MDY';
     else {
-      order = /\$/.test(lines.map(l => l.text).join(' ')) ? 'MDY' : 'DMY';
+      order = /\$/.test(allLines.map(l => l.text).join(' ')) ? 'MDY' : 'DMY';
       if (nums.length) warnings.push(`date-order-guess: day/month order could not be proven, assumed ${order}.`);
     }
   }
@@ -354,10 +392,11 @@ export function toCSV(result, { delimiter = ',', decimal = '.' } = {}) {
     if (/^[=+\-@\t\r]/.test(s) && !/^-?\d/.test(s)) s = "'" + s;
     return /["\n\r]/.test(s) || s.includes(delimiter) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const head = ['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance'];
+  const accounts = result.transactions.some(t => t.account);
+  const head = ['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : [])];
   const body = result.transactions.map(t => [
     t.date, t.valueDate, t.description, fmt(t.amount, decimal),
-    t.amount < 0 ? fmt(-t.amount, decimal) : '', t.amount > 0 ? fmt(t.amount, decimal) : '', fmt(t.balance, decimal),
+    t.amount < 0 ? fmt(-t.amount, decimal) : '', t.amount > 0 ? fmt(t.amount, decimal) : '', fmt(t.balance, decimal), ...(accounts ? [t.account ?? ''] : []),
   ]);
   return '\uFEFF' + [head, ...body].map(r => r.map(q).join(delimiter)).join('\r\n') + '\r\n';
 }
