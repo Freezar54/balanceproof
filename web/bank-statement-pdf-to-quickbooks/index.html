@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bank statement PDF to QuickBooks Online, checked first | BalanceProof</title>
+<meta name="description" content="Turn a bank statement PDF into a CSV file laid out for QuickBooks Online, in your browser. Balances are checked before you import.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/bank-statement-pdf-to-quickbooks/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/bank-statement-pdf-to-quickbooks/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Bank statement PDF to QuickBooks Online, checked first | BalanceProof">
+<meta property="og:description" content="Turn a bank statement PDF into a CSV file laid out for QuickBooks Online, in your browser. Balances are checked before you import.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Bank statement PDF to QuickBooks Online</h1>
+<p class="lead">Need months that the bank feed does not reach? BalanceProof turns the PDF statement into a CSV file with the three columns QuickBooks Online asks for, and checks the balances before you import anything.</p>
+<div class="cta"><a class="btn" href="../">Convert a statement, free</a><a class="btn ghost" href="../#how">How it works</a></div>
+
+<h2>What the file looks like</h2>
+<ul>
+<li><strong>Three columns: Date, Description, Amount.</strong> Money out is negative, money in is positive.</li>
+<li><strong>999 rows per file at most.</strong> QuickBooks takes 1,000 lines and 350 KB per upload. A longer statement is cut into several files.</li>
+<li><strong>One date format in the whole file.</strong> The page tells you which one to pick in QuickBooks: month first or day first.</li>
+<li><strong>One file per account</strong> when the PDF holds several accounts.</li>
+</ul>
+
+<h2>Steps</h2>
+<ol>
+<li>Open <a href="../">BalanceProof</a> and drop the PDF on the page. Scans and photos do not work yet.</li>
+<li>Read the badge. Green means the balances printed on the statement agree with the rows.</li>
+<li>Under <em>Download as</em>, pick <em>QuickBooks Online (CSV)</em> and download.</li>
+<li>In QuickBooks Online, open <em>Bank transactions</em>, then <em>Upload from file</em>, and choose the CSV.</li>
+<li>Pick the bank account, the date format shown by BalanceProof, and match the three columns.</li>
+<li>Look at the rows QuickBooks shows, then confirm.</li>
+</ol>
+<p>These steps follow <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/import-transactions/manually-upload-transactions-quickbooks-online/L0rE9OXBz_US_en_US">the QuickBooks help page</a>. Menus change, so trust that page if it differs.</p>
+
+<h2>QuickBooks can read a PDF itself. Why convert first?</h2>
+<p>QuickBooks Online now accepts statements as PDF files or images and reads them with AI. That may be all you need. Converting first is useful when you want to see that no row is missing before anything reaches the books: BalanceProof adds up the rows, compares the result with the printed balances and shows the exact difference.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Check for overlaps with transactions already in QuickBooks before you confirm. A CSV file has no transaction IDs.</li>
+<li>QuickBooks advises removing numbers from descriptions. BalanceProof keeps them, because they often identify the payment. If an upload is refused, start there.</li>
+<li>For a credit card statement, choose a credit card account in QuickBooks, and check the signs.</li>
+<li>QuickBooks Desktop needs a QBO file made by a bank. BalanceProof does not create those.</li>
+<li>The file follows the published rules. It was not tested inside QuickBooks: import one short statement first.</li>
+</ul>
+
+<h2>Private by design</h2>
+<p>BalanceProof reads the PDF in your browser and does not upload it. Checks are unlimited and free, with 3 downloads per day. Pro removes the limit for €9 per month or €79 per year.</p>
+
+<p>BalanceProof is independent and not affiliated with Intuit. QuickBooks is a trademark of Intuit Inc.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/">Bank statement PDF to OFX</a><a href="../bank-statement-pdf-to-quickbooks/">Bank statement PDF to QuickBooks</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../indian-bank-statement-pdf-to-excel/">Indian bank statement to Excel</a><a href="../pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>

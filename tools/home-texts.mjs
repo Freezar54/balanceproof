@@ -32,6 +32,7 @@ export const LANGS = {
       ['What does the green badge prove?', 'That the opening balance plus all extracted transactions equals the closing balance printed on the statement, or that every running balance matches. A missing or misread line breaks that equation.'],
       ['The badge is red. What now?', "The totals don't match, so at least one row is wrong or missing. The difference is shown. Check the rows before importing, or {issue}tell us the bank name{/issue} so we can fix the layout."],
       ['Can I import it into Xero, Odoo, Sage or GnuCash?', 'Their help pages say they import OFX files. Pick "OFX for accounting software" under "Download as". You get one file per account, and each transaction keeps the same ID, so importing overlapping statements should not create duplicates. The files were checked with two OFX readers, not inside each program: try one statement first. <a href="{root}bank-statement-pdf-to-ofx/">OFX guide</a>'],
+      ['And QuickBooks?', 'For QuickBooks Online, pick "QuickBooks Online (CSV)": three columns, 999 rows per file at most, as its help page asks. QuickBooks Desktop needs a QBO file made by a bank, which we do not create. <a href="{root}bank-statement-pdf-to-quickbooks/">QuickBooks guide</a>'],
       ['Does it work with scanned statements?', 'Not yet. Statements downloaded from online banking are text PDFs and work. Scans and photos have no text to read. Password-protected PDFs work: type the password, it stays in your browser.'],
     ],
     guides: 'Guides', keep: 'Always keep your original statement · PDF reading by {pdfjs}',
@@ -199,6 +200,7 @@ export const FORMATS = [
 ];
 export const GUIDES = [
   ['bank-statement-to-excel/', 'Bank statement to Excel', 'en'], ['bank-statement-pdf-to-ofx/', 'Bank statement PDF to OFX', 'en'],
+  ['bank-statement-pdf-to-quickbooks/', 'Bank statement PDF to QuickBooks', 'en'],
   ['private-bank-statement-converter/', 'Convert without uploading', 'en'], ['uk-bank-statement-to-csv/', 'UK bank statement to CSV', 'en'],
   ['indian-bank-statement-pdf-to-excel/', 'Indian bank statement to Excel', 'en'], ['pt/extrato-bancario-pdf-para-ofx/', 'Extrato bancário PDF para OFX', 'pt'],
   ['es/extracto-bancario-pdf-excel/', 'Extracto bancario PDF a Excel', 'es'], ['de/kontoauszug-pdf-csv/', 'Kontoauszug PDF in CSV', 'de'],

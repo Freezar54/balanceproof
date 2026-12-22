@@ -1,6 +1,6 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
-import { parseStatement, toCSV } from './parser.js';
+import { parseStatement, toCSV, toQuickBooks } from './parser.js';
 import { toXLSX } from './xlsx.js';
 import { toOFX, currencyOf } from './ofx.js';
 import { FREE_PER_DAY, freeLeft, useFree, activate, isPro } from './license.js';
@@ -32,7 +32,8 @@ const warnText = w => t(...(WARN_TEXT[w.split(':')[0]] ? [WARN_TEXT[w.split(':')
 /** Saves the rows in the format picked in the options: .xlsx, one of the two CSV styles, or .ofx (one file per account). */
 function save(name, result, currency) {
   const fmt = $('fmt').value;
-  const files = fmt === 'ofx' ? toOFX(result, { name, currency }).map(f => [f.suffix + '.ofx', 'application/x-ofx', f.data]) : [fmt === 'xlsx'
+  const files = fmt === 'ofx' ? toOFX(result, { name, currency }).map(f => [f.suffix + '.ofx', 'application/x-ofx', f.data])
+    : fmt === 'qb' ? toQuickBooks(result).map(f => [`-quickbooks${f.suffix}.csv`, 'text/csv;charset=utf-8', f.data]) : [fmt === 'xlsx'
     ? ['.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', toXLSX(result)]
     : ['.csv', 'text/csv;charset=utf-8', toCSV(result, fmt === 'eu' ? { delimiter: ';', decimal: ',' } : {})]];
   for (const [ext, type, data] of files) {
@@ -41,7 +42,7 @@ function save(name, result, currency) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 }
-const fmtName = () => ({ xlsx: 'Excel', ofx: 'OFX' }[$('fmt').value] || 'CSV');
+const fmtName = () => ({ xlsx: 'Excel', ofx: 'OFX', qb: 'QuickBooks CSV' }[$('fmt').value] || 'CSV');
 
 function updatePlan() {
   const left = freeLeft(store);
@@ -111,6 +112,10 @@ function card(doc) {
 
   const currency = currencyOf(pages, r.dateOrder);
   if ($('fmt').value === 'ofx' && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t('OFX file in {}. Check that this is the currency of the account.', currency) + (r.closings ? ' ' + t('One file per account: allow several downloads if your browser asks.') : '') }));
+  if ($('fmt').value === 'qb' && r.transactions.length) {
+    const order = r.dateOrder === 'MDY' ? 'MM/DD/YYYY' : 'DD/MM/YYYY', several = toQuickBooks(r).length > 1;
+    notes.push(el('p', { className: 'note', textContent: t('When QuickBooks asks for the date format, pick {}.', order) + (several ? ' ' + t('Several files (one per account, 999 rows at most): allow several downloads if your browser asks.') : '') }));
+  }
 
   const dl = el('button', { type: 'button', disabled: !r.transactions.length },
     el('span', { textContent: t('Download {} · {} rows', fmtName(), r.transactions.length) }));
@@ -154,7 +159,7 @@ function render() {
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
     const all = ok.flatMap(d => parseStatement(d.pages, { dateOrder: $('order').value }).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    save('statements-merged', { transactions: all }, currencyOf(ok.flatMap(d => d.pages)));
+    save('statements-merged', { transactions: all, dateOrder: parseStatement(ok[0].pages, { dateOrder: $('order').value }).dateOrder }, currencyOf(ok.flatMap(d => d.pages)));
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: t('Clear') });
   clear.onclick = () => { docs.length = 0; render(); };

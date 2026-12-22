@@ -462,13 +462,15 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
 // ---------- export ----------
 const fmt = (cents, dec) => (cents == null ? '' : (cents < 0 ? '-' : '') + (Math.abs(cents) / 100).toFixed(2).replace('.', dec));
 
+const quote = delimiter => v => {
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d/.test(s)) s = "'" + s;
+  return /["\n\r]/.test(s) || s.includes(delimiter) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
 /** CSV for Excel/Sheets/accounting import. Cells that start like a formula are neutralised (CSV injection). */
 export function toCSV(result, { delimiter = ',', decimal = '.' } = {}) {
-  const q = v => {
-    let s = String(v);
-    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d/.test(s)) s = "'" + s;
-    return /["\n\r]/.test(s) || s.includes(delimiter) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
+  const q = quote(delimiter);
   const accounts = result.transactions.some(t => t.account);
   const head = ['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : [])];
   const body = result.transactions.map(t => [
@@ -476,4 +478,22 @@ export function toCSV(result, { delimiter = ',', decimal = '.' } = {}) {
     t.amount < 0 ? fmt(-t.amount, decimal) : '', t.amount > 0 ? fmt(t.amount, decimal) : '', fmt(t.balance, decimal), ...(accounts ? [t.account ?? ''] : []),
   ]);
   return '\uFEFF' + [head, ...body].map(r => r.map(q).join(delimiter)).join('\r\n') + '\r\n';
+}
+
+const QB_ROWS = 999; // QuickBooks Online takes 1,000 lines and 350 KB per file
+/** Three-column CSV for QuickBooks Online -> [{ suffix, data }]: one file per account, cut when too long. */
+export function toQuickBooks(result) {
+  const q = quote(','), files = [];
+  for (const account of new Set(result.transactions.map(t => t.account ?? 0))) {
+    const rows = result.transactions.filter(t => (t.account ?? 0) === account);
+    for (let i = 0; i < rows.length; i += QB_ROWS) {
+      const body = rows.slice(i, i + QB_ROWS).map(t => {
+        const [y, m, d] = t.date.split('-');
+        return [result.dateOrder === 'MDY' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`, t.description.slice(0, 150), t.amount ? fmt(t.amount, '.') : ''];
+      });
+      const part = rows.length > QB_ROWS ? `-part-${i / QB_ROWS + 1}` : '';
+      files.push({ suffix: (account ? `-account-${account}` : '') + part, data: [['Date', 'Description', 'Amount'], ...body].map(r => r.map(q).join(',')).join('\r\n') + '\r\n' });
+    }
+  }
+  return files;
 }
