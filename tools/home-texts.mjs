@@ -31,7 +31,7 @@ export const LANGS = {
       ['Which currencies?', 'Any currency printed with two decimals, and currencies printed without cents such as the Chilean peso. Amounts are never converted: you get the numbers on the statement.'],
       ['What does the green badge prove?', 'That the opening balance plus all extracted transactions equals the closing balance printed on the statement, or that every running balance matches. A missing or misread line breaks that equation.'],
       ['The badge is red. What now?', "The totals don't match, so at least one row is wrong or missing. The difference is shown. Check the rows before importing, or {issue}tell us the bank name{/issue} so we can fix the layout."],
-      ['Can I import it into Xero, Odoo, Sage or GnuCash?', 'Their help pages say they import OFX files. Pick "OFX for accounting software" under "Download as". You get one file per account, and each transaction keeps the same ID, so importing overlapping statements should not create duplicates. The files were checked with two OFX readers, not inside each program: try one statement first. <a href="{root}bank-statement-pdf-to-ofx/">OFX guide</a>'],
+      ['Can I import it into Xero, Odoo, Sage or GnuCash?', 'Their help pages say they import OFX files. Pick "OFX for accounting software" under "Download as". You get one file per account, and each transaction keeps the same ID, so importing overlapping statements should not create duplicates. The files were checked with two OFX readers, not inside each program: try one statement first. <a href="{root}bank-statement-pdf-to-ofx/">OFX guide</a> · <a href="{root}bank-statement-pdf-to-xero/">Xero guide</a>'],
       ['And QuickBooks?', 'For QuickBooks Online, pick "QuickBooks Online (CSV)": three columns, 999 rows per file at most, as its help page asks. QuickBooks Desktop needs a QBO file made by a bank, which we do not create. <a href="{root}bank-statement-pdf-to-quickbooks/">QuickBooks guide</a>'],
       ['Does it work with scanned statements?', 'Yes, as a PDF, JPG or PNG, sharp and straight. The scan is read in your browser too, a few seconds per page. Reading an image can go wrong, so a scan only gets the green badge when the rows match both the opening and the closing balance. <a href="{root}scanned-bank-statement-to-excel/">Scan guide</a>. The PDF from your online banking is always the better choice. Password-protected PDFs work: type the password, it stays in your browser.'],
     ],
@@ -201,6 +201,7 @@ export const FORMATS = [
 export const GUIDES = [
   ['bank-statement-to-excel/', 'Bank statement to Excel', 'en'], ['bank-statement-pdf-to-ofx/', 'Bank statement PDF to OFX', 'en'],
   ['bank-statement-pdf-to-quickbooks/', 'Bank statement PDF to QuickBooks', 'en'],
+  ['bank-statement-pdf-to-xero/', 'Bank statement PDF to Xero', 'en'],
   ['scanned-bank-statement-to-excel/', 'Scanned bank statement to Excel', 'en'],
   ['private-bank-statement-converter/', 'Convert without uploading', 'en'], ['uk-bank-statement-to-csv/', 'UK bank statement to CSV', 'en'],
   ['indian-bank-statement-pdf-to-excel/', 'Indian bank statement to Excel', 'en'], ['pt/extrato-bancario-pdf-para-ofx/', 'Extrato bancário PDF para OFX', 'pt'],
