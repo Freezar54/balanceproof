@@ -1,6 +1,9 @@
 // Translations keyed by the English texts used in app.js, license.js and parser.js. {} marks a value, in the same order in every language.
 export const TEXTS = {
   es: {
+    '{} has the same rows as {}. Merging would count them twice.': '{} tiene las mismas líneas que {}. Al unirlos se contarían dos veces.',
+    '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} empieza con un saldo de {}, pero ningún archivo anterior termina con ese saldo. Puede faltar un extracto antes, o es otra cuenta.',
+    '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Estos extractos son consecutivos: cada uno empieza con el saldo final del anterior.',
     'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'No se encontró texto legible en este archivo. Si es un escaneo, pruebe con uno más nítido (300 ppp, recto).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extracto se leyó de una imagen. Los saldos comprueban los importes, no las fechas ni el texto: revíselos.',
     'The scan reader could not start. Check your connection and try again.': 'No se pudo iniciar el lector de escaneos. Compruebe su conexión y vuelva a intentarlo.',
@@ -68,6 +71,9 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta clave de licencia no es válida, ha caducado o es de otro producto.',
   },
   pt: {
+    '{} has the same rows as {}. Merging would count them twice.': '{} tem as mesmas linhas que {}. Ao juntar, elas seriam contadas duas vezes.',
+    '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} começa com saldo de {}, mas nenhum arquivo anterior termina com esse saldo. Pode faltar um extrato antes, ou é outra conta.',
+    '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Estes extratos são consecutivos: cada um começa com o saldo final do anterior.',
     'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'Nenhum texto legível foi encontrado neste arquivo. Se for uma digitalização, tente uma mais nítida (300 dpi, reta).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extrato foi lido de uma imagem. Os saldos conferem os valores, não as datas nem o texto: revise-os.',
     'The scan reader could not start. Check your connection and try again.': 'Não foi possível iniciar o leitor de digitalizações. Verifique sua conexão e tente de novo.',
@@ -135,6 +141,9 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta chave de licença é inválida, expirou ou é de outro produto.',
   },
   de: {
+    '{} has the same rows as {}. Merging would count them twice.': '{} enthält dieselben Zeilen wie {}. Beim Zusammenführen würden sie doppelt gezählt.',
+    '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} beginnt mit einem Saldo von {}, aber keine frühere Datei endet mit diesem Saldo. Davor fehlt vielleicht ein Auszug, oder es ist ein anderes Konto.',
+    '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Diese Auszüge folgen aufeinander: Jeder beginnt mit dem Endsaldo des vorherigen.',
     'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'In dieser Datei wurde kein lesbarer Text gefunden. Falls es ein Scan ist, versuchen Sie einen schärferen (300 dpi, gerade).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Dieser Kontoauszug wurde aus einem Bild gelesen. Die Salden prüfen die Beträge, nicht Datum oder Text: Bitte durchsehen.',
     'The scan reader could not start. Check your connection and try again.': 'Der Scan-Leser konnte nicht gestartet werden. Bitte Verbindung prüfen und erneut versuchen.',
@@ -202,6 +211,9 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Dieser Lizenzschlüssel ist ungültig, abgelaufen oder gehört zu einem anderen Produkt.',
   },
   fr: {
+    '{} has the same rows as {}. Merging would count them twice.': '{} contient les mêmes lignes que {}. La fusion les compterait deux fois.',
+    '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': "{} commence avec un solde de {}, mais aucun fichier précédent ne finit sur ce solde. Il manque peut-être un relevé avant, ou c'est un autre compte.",
+    '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Ces relevés se suivent : chacun commence au solde final du précédent.',
     'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': "Aucun texte lisible trouvé dans ce fichier. Si c'est un scan, essayez-en un plus net (300 ppp, bien droit).",
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': "Ce relevé a été lu à partir d'une image. Les soldes contrôlent les montants, pas les dates ni le texte : relisez-les.",
     'The scan reader could not start. Check your connection and try again.': "Le lecteur de scans n'a pas pu démarrer. Vérifiez votre connexion et réessayez.",
