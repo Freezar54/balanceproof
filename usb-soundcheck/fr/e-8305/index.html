@@ -22,13 +22,13 @@
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<header><b><a href="../../">USB Soundcheck</a></b><nav><a href="../../e-8305/" lang="en">English</a><a href="../../#price">Prix</a></nav></header>
+<header><b><a href="../">USB Soundcheck</a></b><nav><a href="../../e-8305/" lang="en">English</a><a href="../#price">Prix</a></nav></header>
 <main class="guide">
 <section>
 <h1>E-8305 : pourquoi la platine refuse un WAV qui marche chez vous</h1>
 <p>E-8304 et E-8305 veulent dire la même chose : « unsupported file format ». La platine a trouvé le morceau, mais ne lit pas ce type de fichier. E-8302 est différent : la platine n'arrive pas à lire le morceau correctement, et le fichier est peut-être abîmé. Ce sont les <a href="https://support.alphatheta.com/en-US/articles/4406135959961">définitions d'AlphaTheta</a>.</p>
-<p><a class="main" href="../../">Vérifier ma clé USB</a></p>
-<p>L'outil est gratuit pour vérifier, il est en anglais, et vos morceaux restent sur votre ordinateur.</p>
+<p><a class="main" href="../">Vérifier ma clé USB</a></p>
+<p>Vérifier est gratuit, et vos morceaux restent sur votre ordinateur.</p>
 <h2>Le suspect habituel : une étiquette de deux octets</h2>
 <p>Un fichier WAV commence par une courte description du son qu'il contient. Le son PCM classique porte l'étiquette 1. Certains logiciels écrivent les fichiers 24 bits avec une autre étiquette, 65534, appelée WAVE_FORMAT_EXTENSIBLE. Le son peut être exactement le même, et un ordinateur lit les deux. Beaucoup de platines n'acceptent que la première.</p>
 <p>Voilà pourquoi un titre peut passer en MP3 et échouer en WAV, ou pourquoi deux WAV de même qualité se comportent différemment.</p>
@@ -40,7 +40,7 @@
 <li>L'extension ne correspond pas au contenu, par exemple un MP3 renommé en .wav.</li>
 </ul>
 <h2>Comment réparer</h2>
-<p><strong>Dans le navigateur.</strong> <a href="../../">USB Soundcheck</a> liste les morceaux que votre platine risque de refuser. Il corrige l'étiquette sur place, ou convertit le 32 bits en 24 bits. Rien n'est envoyé, et les 5 premières réparations sont gratuites. Ensuite, c'est 12 € une seule fois, sans abonnement.</p>
+<p><strong>Dans le navigateur.</strong> <a href="../">USB Soundcheck</a> liste les morceaux que votre platine risque de refuser. Il corrige l'étiquette sur place, ou convertit le 32 bits en 24 bits. Rien n'est envoyé, et les 5 premières réparations sont gratuites. Ensuite, c'est 12 € une seule fois, sans abonnement.</p>
 <p><strong>Avec un logiciel gratuit.</strong> Si la ligne de commande ne vous fait pas peur, FFmpeg réécrit le fichier en PCM 16 bits, avec l'étiquette classique :</p>
 <pre>ffmpeg -i entree.wav -c:a pcm_s16le sortie.wav</pre>
 <p><strong>Dans votre logiciel de production.</strong> Exportez de nouveau en WAV ou AIFF 16 bits, à 44,1 ou 48 kHz.</p>
