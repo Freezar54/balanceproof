@@ -42,8 +42,9 @@ export function parseAmount(text) {
 // ---------- dates ----------
 const DATE_ISO = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})(?!\d)/;
 const DATE_NUM = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2}))?(?![\d.,])/;
-const DATE_DMON = /^(\d{1,2})(?:\.?\s*|[-/]|\s+de\s+)([A-Za-zÀ-ÿ]{3,10})\.?(?:(?:\s+|\s+de\s+)(\d{4}|\d{2}$)|[-/](\d{4}|\d{2}))?(?![A-Za-zÀ-ÿ\d])/;
-const DATE_MOND = /^([A-Za-zÀ-ÿ]{3,9})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?(?!\d)/;
+const DATE_DMON = /^(\d{1,2})(?:st|nd|rd|th)?(?:\.?\s*|[-/]|\s+de\s+)([A-Za-zÀ-ÿ]{3,10})\.?(?:(?:\s+|\s+de\s+)(\d{4}|\d{2}$)|[-/](\d{4}|\d{2}))?(?![A-Za-zÀ-ÿ\d])/;
+const DATE_MOND = /^([A-Za-zÀ-ÿ]{3,9})\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{2}))(?:,?\s+(\d{4}))?(?![\d.,]\d|\d)/; // "Apr 3, 2026", "APR03"
+const FULL_DATE = /\b(?:(\d{1,2})[./-](\d{1,2})[./-](\d{4})|(\d{4})[-/.](\d{2})[-/.]\d{2}|\d{1,2}(?:st|nd|rd|th|er)?\.? (?:de )?([a-zà-ÿ]{3,10})\.?,? (?:de )?(\d{4})|([a-zà-ÿ]{3,9})\.? \d{1,2}(?:st|nd|rd|th)?,? (\d{4}))\b/gi;
 
 const year4 = y => (y == null ? null : y.length === 2 ? 2000 + +y : +y);
 
@@ -62,7 +63,8 @@ export function matchDate(text) {
   }
   if ((m = DATE_MOND.exec(text))) {
     const mon = MONTHS[norm(m[1])];
-    if (mon && +m[2] >= 1 && +m[2] <= 31) return { a: +m[2], b: mon, y: year4(m[3]), numeric: false, len: m[0].length };
+    const day = +(m[2] ?? m[3]);
+    if (mon && day >= 1 && day <= 31) return { a: day, b: mon, y: year4(m[4]), numeric: false, len: m[0].length };
   }
   return null;
 }
@@ -100,10 +102,10 @@ export function buildLines(pages) {
 }
 
 const COLS = {
-  date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'data mov', 'data movimento', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum', 'txn date', 'tran date', 'transaction dt', 'entry date', 'booking date', 'processing date', 'effective date', 'fecha mov', 'fecha de operacion', 'data lancamento', 'data da transacao', 'data operacji', 'data transakcji', 'data ksiegowania', 'bokforingsdag', 'bokforingsdatum', 'transaktionsdatum', 'dato', 'bokforingsdato', 'tarih', 'islem tarihi', 'tanggal', 'tgl'],
+  date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'data mov', 'data movimento', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum', 'txn date', 'tran date', 'transaction dt', 'entry date', 'booking date', 'date paid', 'processing date', 'effective date', 'fecha mov', 'fecha de operacion', 'data lancamento', 'data da transacao', 'data operacji', 'data transakcji', 'data ksiegowania', 'bokforingsdag', 'bokforingsdatum', 'transaktionsdatum', 'dato', 'bokforingsdato', 'tarih', 'islem tarihi', 'tanggal', 'tgl'],
   value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'data valuta', 'data valor', 'valutadatum', 'fecha valor', 'wert', 'wertstellung', 'val', 'value dt', 'val date', 'f valor', 'data waluty', 'valutadag', 'valor tarihi'],
-  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'af', 'debito', 'debitos', 'argent sortant', 'sortant', 'sorties', 'depenses', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos', 'withdrawal amt', 'withdrawal amount', 'withdrawals debit', 'debit amount', 'debit amt', 'dr', 'money withdrawn', 'retiro', 'retiros', 'egresos', 'saidas', 'saida', 'obciazenia', 'uttag', 'ut av konto', 'borc'],
-  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'bij', 'credito', 'creditos', 'argent entrant', 'entrant', 'entrees', 'recettes', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos', 'deposit amt', 'deposit amount', 'deposits credit', 'credit amount', 'credit amt', 'cr', 'lodgements', 'lodgement', 'deposito', 'depositos', 'ingresos', 'entradas', 'entrada', 'uznania', 'insattning', 'insattningar', 'inn pa konto', 'alacak', 'kredit'],
+  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'out', 'withdrawn', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'af', 'debito', 'debitos', 'argent sortant', 'sortant', 'sorties', 'depenses', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos', 'withdrawal amt', 'withdrawal amount', 'withdrawals debit', 'debit amount', 'debit amt', 'dr', 'money withdrawn', 'retiro', 'retiros', 'egresos', 'saidas', 'saida', 'obciazenia', 'uttag', 'ut av konto', 'borc'],
+  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'bij', 'credito', 'creditos', 'argent entrant', 'entrant', 'entrees', 'recettes', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos', 'deposit amt', 'deposit amount', 'deposits credit', 'credit amount', 'credit amt', 'cr', 'lodgements', 'lodgement', 'deposito', 'depositos', 'ingresos', 'entradas', 'entrada', 'uznania', 'insattning', 'insattningar', 'inn pa konto', 'alacak', 'kredit'],
   amount: ['amount', 'montant', 'betrag', 'bedrag', 'importo', 'importe', 'umsatz', 'transaction amount', 'amt', 'monto', 'valor', 'kwota', 'kwota operacji', 'belopp', 'belob', 'belop', 'tutar', 'islem tutari', 'mutasi', 'castka'],
   balance: ['balance', 'running balance', 'daily balance', 'ending daily balance', 'solde', 'saldo', 'kontostand', 'closing balance', 'closing bal', 'available balance', 'account balance', 'bal', 'saldo disponivel', 'saldo disponible', 'saldo po operacji', 'saldo contabile', 'bakiye', 'zustatek'],
   side: ['dr cr', 'cr dr', 'd c', 'c d', 'debit credit', 'type'], // a column that only says DR or CR
@@ -144,8 +146,8 @@ function nearestCol(cols, cell) {
   return best;
 }
 
-const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', "solde d'ouverture", 'saldovortrag', 'anfangsbestand', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior', 'opening bal', 'balance forward', 'balance b/f', 'saldo awal', 'saldo poczatkowe', 'ingaende saldo', 'inngaende saldo', 'devreden bakiye'];
-const CLOSING = ['closing balance', 'ending balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'solde de cloture', 'schlusssaldo', 'schlussbestand', 'endbestand', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final', 'closing bal', 'balance c/f', 'saldo akhir', 'saldo koncowe', 'utgaende saldo', 'saldo atual', 'saldo actual'];
+const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'start balance', 'balance from statement', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', "solde d'ouverture", 'saldovortrag', 'anfangsbestand', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior', 'opening bal', 'balance forward', 'balance b/f', 'saldo awal', 'saldo poczatkowe', 'ingaende saldo', 'inngaende saldo', 'devreden bakiye'];
+const CLOSING = ['closing balance', 'ending balance', 'end balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'solde de cloture', 'schlusssaldo', 'schlussbestand', 'endbestand', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final', 'closing bal', 'balance c/f', 'saldo akhir', 'saldo koncowe', 'utgaende saldo', 'saldo atual', 'saldo actual'];
 const balanceKind = n => (OPENING.some(k => n.includes(k)) ? 'open' : CLOSING.some(k => n.includes(k)) ? 'close' : null);
 // Same wording for both ends of the statement: its place (before or after the rows) tells which one it is.
 const EITHER_BALANCE = /\bsolde (crediteur|debiteur|au|en euros)\b|\bkontostand (am|vom|per)\b|\bsaldo (al|am|per|op)\b/;
@@ -260,13 +262,20 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
   const rows = [];
   const fullDates = []; // dates printed with a year anywhere (period, balances): anchor the statement's year
 
+  let period = null; // a line with two full dates is most likely the statement period: safer than an offer "valid until"
   for (const line of allLines) {
-    for (const m of line.text.matchAll(/\b(?:(\d{1,2})[./-](\d{1,2})[./-](\d{4})|(\d{4})[-/.](\d{2})[-/.]\d{2})\b/g))
-      fullDates.push(m[4] ? { y: +m[4], month: +m[5] } : { a: +m[1], b: +m[2], y: +m[3], numeric: true });
+    const found = [...line.text.matchAll(FULL_DATE)].map(m => (m[3] ? { a: +m[1], b: +m[2], y: +m[3], numeric: true }
+      : { y: +(m[4] ?? m[7] ?? m[9]), month: m[4] ? +m[5] : MONTHS[norm(m[6] ?? m[8])] })).filter(d => d.numeric || (d.month && d.y > 1970 && d.y < 2100));
+    fullDates.push(...found);
+    if (found.length > 1) period ??= found;
   }
-  for (const line of lines) {
+  for (let line of lines) {
     const n = norm(line.text);
-    const d = matchDate(line.cells[0].text);
+    let d = matchDate(line.cells[0].text);
+    if (!d && cols?.some(c => c.kind === 'date')) { // date column further right: read it first
+      const i = line.cells.findIndex((c, i) => i && matchDate(c.text)?.len === c.text.length && nearestCol(cols, c).kind === 'date');
+      if (i > 0) { line = { ...line, cells: [line.cells[i], ...line.cells.toSpliced(i, 1)] }; d = matchDate(line.cells[0].text); }
+    }
 
     if (!d) {
       const h = headerCols(line);
@@ -385,7 +394,7 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
   // walk backwards from the latest printed date so Dec→Jan statements get the right years
   const monthOf = d => d.month ?? dm(d).month;
   const now = new Date();
-  const anchor = fullDates.reduce((best, d) => (d.y * 12 + monthOf(d) > best.y * 12 + best.month ? { y: d.y, month: monthOf(d) } : best),
+  const anchor = (period || fullDates).reduce((best, d) => (d.y * 12 + monthOf(d) > best.y * 12 + best.month ? { y: d.y, month: monthOf(d) } : best),
     fullDates.length ? { y: 0, month: 0 } : { y: now.getFullYear(), month: now.getMonth() + 1 });
   if (!fullDates.length && rows.some(r => r.date.y == null)) warnings.push('no-year: year not found in the statement, current year used.');
   let year = anchor.y, nextMonth = null;
