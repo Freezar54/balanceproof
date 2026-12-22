@@ -1,3 +1,4 @@
+import './compat.js'; // first: pdf.js uses it while loading
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
 import { readScan, readPicture } from './ocr.js';
@@ -8,7 +9,7 @@ import { FREE_PER_DAY, freeLeft, useFree, activate, isPro } from './license.js';
 import { POLAR, PRO_PRICE } from './config.js';
 import { translator, looseKey } from './lang.js';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdf-worker.js', import.meta.url).href;
 
 const $ = id => document.getElementById(id);
 const t = translator(document.documentElement.lang);
