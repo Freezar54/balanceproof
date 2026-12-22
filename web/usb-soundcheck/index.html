@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Tracks never leave the computer: the only outside call allowed is the license check. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://api.polar.sh; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>USB Soundcheck: find the tracks a CDJ will refuse, before the gig</title>
+<meta name="description" content="Check a DJ USB stick for files that CDJ and XDJ players refuse (error E-8305) and fix WAV headers in place. Runs in your browser, no upload, no install.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/usb-soundcheck/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USB Soundcheck: find the tracks a CDJ will refuse, before the gig">
+<meta property="og:description" content="Check a DJ USB stick for files that CDJ and XDJ players refuse, and fix WAV headers in place. No upload, no install.">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/usb-soundcheck/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/usb-soundcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="USB Soundcheck: find the tracks a CDJ will refuse, before the gig">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9f24b'/%3E%3Cpath d='M11 13V5h10v8M8 13h16v14H8z' fill='none' stroke='%23161616' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>USB Soundcheck</b><nav><a href="#how">How it works</a><a href="e-8305/">E-8305 guide</a><a href="#price">Price</a><a href="#faq">Questions</a></nav></header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Find the tracks a CDJ will refuse, before the gig.</h1>
+    <p>Some files play fine on your laptop and stop with “unsupported file format” in the booth. Check the whole stick in your browser and fix the WAV files that can be fixed.</p>
+  </div>
+  <div class="deck">
+    <label for="player">Player in the booth</label>
+    <select id="player"></select>
+    <button class="main" id="pick" type="button">Choose USB stick or folder</button>
+    <button id="demo" type="button">Show me an example</button>
+    <p class="small" id="hint">Your tracks stay on your computer. Nothing is uploaded.</p>
+    <input type="file" id="files" webkitdirectory multiple hidden>
+    <p id="status" role="status"></p>
+  </div>
+</section>
+<section id="out" aria-live="polite"></section>
+<section id="how">
+  <h2>What it checks</h2>
+  <dl>
+    <div><dt>WAV headers</dt><dd>Many 24-bit WAV files carry a header variant called EXTENSIBLE, which players report as E-8305. The fix changes two bytes. The audio and the file size stay the same.</dd></div>
+    <div><dt>Bit depth</dt><dd>32-bit files from a DAW are converted to 24-bit WAV. Tags are kept.</dd></div>
+    <div><dt>Format and sample rate</dt><dd>FLAC, Apple Lossless and 96 kHz only play on some models. Pick the player and see which tracks are affected.</dd></div>
+    <div><dt>Wrong or damaged files</dt><dd>An MP3 renamed to .wav, a copy that stopped halfway, a broken header.</dd></div>
+  </dl>
+</section>
+<section id="price">
+  <h2>Checking is free. So are your first 5 fixes.</h2>
+  <div id="sale"><p>Unlimited fixes cost €12, once. No subscription. Your license key arrives after payment, through Polar.</p><a class="main" id="buy" href="#" target="_blank" rel="noopener">Buy for €12</a></div>
+  <form id="keyform"><label for="key">Already have a license key?</label><input id="key" autocomplete="off" spellcheck="false" required><button>Activate</button></form>
+  <p id="keymsg" role="status"></p>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Can a fix damage my files?</summary><p>The browser writes to a temporary copy and only replaces the track once that copy is complete. Keep a backup of your music anyway, as you should before any tool touches it.</p></details>
+  <details><summary>Should I run it on the stick or on my music folder?</summary><p>Fix your music folder first, then export from rekordbox again. If you only fix the stick, the next export brings the old files back. Right before a gig, checking the stick itself is a good last look.</p></details>
+  <details><summary>Will a track that passes always play?</summary><p>No tool can promise that. It compares each file header with the limits in the players' manuals. It does not listen to the whole track or test the stick itself. The fixes have been checked with audio software, not yet on every player listed. Try a fixed track on your own gear before you rely on it.</p></details>
+  <details><summary>Why are some tracks marked “replace or convert”?</summary><p>Unsupported FLAC or 96 kHz files need a real conversion. Use rekordbox, your DAW or a converter, and export 44.1 or 48 kHz, 16 or 24-bit.</p></details>
+  <details><summary>Which browsers work?</summary><p>Chrome and Edge on a computer can fix files in place. Firefox and Safari can check, and download fixed copies.</p></details>
+</section>
+</main>
+<footer>Independent tool, not affiliated with AlphaTheta or Pioneer DJ. Player limits come from <a href="https://github.com/joeselway/Pioneer-DJ-File-Formats">this table built from the user manuals</a>. <a href="https://github.com/Freezar54/balanceproof/issues">Report a problem</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
