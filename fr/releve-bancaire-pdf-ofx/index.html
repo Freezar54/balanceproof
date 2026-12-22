@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convertir un relevé bancaire PDF en OFX | BalanceProof</title>
+<meta name="description" content="Transformez un relevé bancaire PDF en fichier OFX pour Pennylane, Odoo, Sage 50 ou Xero. Soldes contrôlés avant l’import, sans envoyer le fichier.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/fr/releve-bancaire-pdf-ofx/">
+<link rel="alternate" hreflang="en" href="https://freezar54.github.io/balanceproof/bank-statement-pdf-to-ofx/">
+<link rel="alternate" hreflang="fr" href="https://freezar54.github.io/balanceproof/fr/releve-bancaire-pdf-ofx/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/fr/releve-bancaire-pdf-ofx/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Convertir un relevé bancaire PDF en OFX | BalanceProof">
+<meta property="og:description" content="Transformez un relevé bancaire PDF en fichier OFX pour Pennylane, Odoo, Sage 50 ou Xero. Soldes contrôlés avant l’import, sans envoyer le fichier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Tarifs</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Convertir un relevé bancaire PDF en OFX</h1>
+<p class="lead">Beaucoup de logiciels comptables n'importent pas les relevés PDF, mais acceptent un fichier OFX. Si votre banque ne vous donne qu'un PDF, BalanceProof le transforme en OFX et contrôle d'abord les soldes.</p>
+<div class="cta"><a class="btn" href="../">Convertir un relevé, gratuit</a></div>
+
+<h2>Pourquoi OFX plutôt que CSV</h2>
+<ul>
+<li><strong>Aucune colonne à associer.</strong> La date, le montant et le libellé sont déjà identifiés dans le fichier.</li>
+<li><strong>Pas de confusion.</strong> Le jour et le mois ne peuvent pas être inversés, et la virgule des montants ne pose plus de problème.</li>
+<li><strong>Un identifiant par opération.</strong> La même opération garde le même identifiant, ce qui permet au logiciel de reconnaître celles qu'il a déjà.</li>
+</ul>
+
+<h2>Étapes</h2>
+<ol>
+<li>Téléchargez le relevé en PDF depuis votre espace bancaire en ligne. Les relevés papier scannés ne fonctionnent pas encore.</li>
+<li>Ouvrez <a href="../">BalanceProof</a> et déposez le PDF sur la page.</li>
+<li>Regardez le badge. Vert : le solde de départ plus toutes les opérations égale le solde de fin imprimé sur le relevé.</li>
+<li>Dans <em>Télécharger en</em>, choisissez <em>OFX pour logiciel de comptabilité</em>. Vérifiez la devise affichée.</li>
+<li>Téléchargez, puis importez le fichier dans le bon compte bancaire. Si le PDF contient plusieurs comptes, vous obtenez un fichier pour chacun.</li>
+</ol>
+
+<h2>Quels logiciels importent l'OFX ?</h2>
+<p>D'après leur aide en ligne : <a href="https://help.pennylane.com/fr/articles/18670-importer-un-releve-bancaire">Pennylane</a> (qui n'accepte pas le PDF), <a href="https://www.odoo.com/documentation/20.0/applications/finance/accounting/bank/transactions.html">Odoo</a>, <a href="https://central.xero.com/s/article/Import-an-OFX-bank-statement">Xero</a>, GnuCash et plusieurs logiciels Sage. Le menu change selon la version, vérifiez la vôtre.</p>
+<p>Nos fichiers ont été relus correctement par deux lecteurs OFX indépendants. Ils n'ont pas été essayés dans chaque logiciel : importez d'abord un seul relevé et comparez le solde.</p>
+
+<h2>Le relevé reste sur votre ordinateur</h2>
+<p>Le PDF est lu par votre navigateur. Il n'est envoyé à aucun serveur, et la page est verrouillée pour ne pas pouvoir l'envoyer.</p>
+
+<h2>Gratuit ou Pro</h2>
+<p>Aperçus et contrôles illimités, et 3 téléchargements par jour gratuitement. La version Pro lève la limite pour 9 € par mois ou 79 € par an.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../../bank-statement-to-excel/">Bank statement to Excel</a><a href="../../bank-statement-pdf-to-ofx/">Bank statement PDF to OFX</a><a href="../../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a><a href="../../private-bank-statement-converter/">Convert without uploading</a><a href="../../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a></nav>
+    BalanceProof · Conservez toujours votre relevé original
+  </div>
+</footer>
+</body>
+</html>
