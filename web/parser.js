@@ -23,9 +23,9 @@ const MONTHS = {};
 // ---------- amounts ----------
 const NUM = String.raw`\d{1,2}(?:,\d{2})+,\d{3}\.\d{2}|\d{1,3}(?:[ .,'\u00a0\u202f]\d{3})+[.,]\d{2}|\d+[.,]\d{2}`;
 export const CODE = 'EUR|USD|GBP|CHF|CAD|AUD|NZD|SGD|HKD|INR|PKR|BDT|LKR|NPR|JPY|CNY|KRW|IDR|MYR|PHP|THB|VND|AED|SAR|QAR|KWD|ILS|EGP|MAD|NGN|KES|GHS|ZAR|BRL|MXN|ARS|CLP|COP|PEN|UYU|SEK|NOK|DKK|PLN|CZK|HUF|RON|BGN|TRY|UAH';
-const CUR = String.raw`(?:(?:US|CA|C|AU|A|NZ|S|HK|MX|R)?\$|[€£₹¥₩₦₱₫₺₪₴]|Rs\.?|RM|Rp\.?|TL|zł|kr\.?|Kč|Ft|lei|${CODE})`;
+const CUR = String.raw`(?:(?:US|CA|C|AU|A|NZ|S|HK|MX|R)?\$|[€£₹¥₩₦₱₫₺₪₴]|Rs\.?|RM|Rp\.?|TL|zł|kr\.?|Kč|Ft|lei|Euros?|${CODE})`;
 const SUFFIX = String.raw`[-+\u2212]|CR\.?|DR\.?|Cr\.?|Dr\.?|cr|dr|DB|D|C|S|H`;
-const AMOUNT_RE = new RegExp(String.raw`^\(?([-+\u2212])?\s*${CUR}?\s*([-+\u2212])?\s*(${NUM})\s*${CUR}?\s*\)?\s*(${SUFFIX})?$`);
+const AMOUNT_RE = new RegExp(String.raw`^\(?([-+\u2212])?\s*${CUR}?\s*([-+\u2212])?\s*(${NUM})\s*${CUR}?\s*\)?\s*\(?(${SUFFIX})?\)?$`);
 
 /** Parse "1 234,56", "-1,234.56", "(12.00)", "45.10 DR"... -> { cents, sign } with sign -1/0/+1 from the text only. */
 export function parseAmount(text) {
@@ -41,7 +41,7 @@ export function parseAmount(text) {
 
 // ---------- dates ----------
 const DATE_ISO = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})(?!\d)/;
-const DATE_NUM = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2}))?(?![\d.,])/;
+const DATE_NUM = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2})|\.(?!\d))?(?![\d.,])/; // also the German '03.04.'
 const DATE_DMON = /^(\d{1,2})(?:st|nd|rd|th)?(?:\.?\s*|[-/]|\s+de\s+)([A-Za-zÀ-ÿ]{3,10})\.?(?:(?:\s+|\s+de\s+)(\d{4}|\d{2}$)|[-/](\d{4}|\d{2}))?(?![A-Za-zÀ-ÿ\d])/;
 const DATE_MOND = /^([A-Za-zÀ-ÿ]{3,9})\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?|(\d{2}))(?:,?\s+(\d{4}))?(?![\d.,]\d|\d)/; // "Apr 3, 2026", "APR03"
 const FULL_DATE = /\b(?:(\d{1,2})[./-](\d{1,2})[./-](\d{4})|(\d{4})[-/.](\d{2})[-/.]\d{2}|\d{1,2}(?:st|nd|rd|th|er)?\.? (?:de )?([a-zà-ÿ]{3,10})\.?,? (?:de )?(\d{4})|([a-zà-ÿ]{3,9})\.? \d{1,2}(?:st|nd|rd|th)?,? (\d{4}))\b/gi;
@@ -104,10 +104,11 @@ export function buildLines(pages) {
 const COLS = {
   date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'data mov', 'data movimento', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum', 'txn date', 'tran date', 'transaction dt', 'entry date', 'booking date', 'date paid', 'processing date', 'effective date', 'fecha mov', 'fecha de operacion', 'data lancamento', 'data da transacao', 'data operacji', 'data transakcji', 'data ksiegowania', 'bokforingsdag', 'bokforingsdatum', 'transaktionsdatum', 'dato', 'bokforingsdato', 'tarih', 'islem tarihi', 'tanggal', 'tgl'],
   value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'data valuta', 'data valor', 'valutadatum', 'fecha valor', 'wert', 'wertstellung', 'val', 'value dt', 'val date', 'f valor', 'data waluty', 'valutadag', 'valor tarihi'],
-  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'out', 'withdrawn', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'af', 'debito', 'debitos', 'argent sortant', 'sortant', 'sorties', 'depenses', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos', 'withdrawal amt', 'withdrawal amount', 'withdrawals debit', 'debit amount', 'debit amt', 'dr', 'money withdrawn', 'retiro', 'retiros', 'egresos', 'saidas', 'saida', 'obciazenia', 'uttag', 'ut av konto', 'borc'],
-  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'bij', 'credito', 'creditos', 'argent entrant', 'entrant', 'entrees', 'recettes', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos', 'deposit amt', 'deposit amount', 'deposits credit', 'credit amount', 'credit amt', 'cr', 'lodgements', 'lodgement', 'deposito', 'depositos', 'ingresos', 'entradas', 'entrada', 'uznania', 'insattning', 'insattningar', 'inn pa konto', 'alacak', 'kredit'],
+  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'out', 'withdrawn', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'af', 'debito', 'debitos', 'argent sortant', 'sortant', 'sorties', 'depenses', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'movimenti dare', 'bedrag af', 'cargo', 'cargos', 'withdrawal amt', 'withdrawal amount', 'withdrawals debit', 'debit amount', 'debit amt', 'dr', 'money withdrawn', 'retiro', 'retiros', 'egresos', 'saidas', 'saida', 'obciazenia', 'uttag', 'ut av konto', 'borc'],
+  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'bij', 'credito', 'creditos', 'argent entrant', 'entrant', 'entrees', 'recettes', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'movimenti avere', 'bedrag bij', 'abono', 'abonos', 'deposit amt', 'deposit amount', 'deposits credit', 'credit amount', 'credit amt', 'cr', 'lodgements', 'lodgement', 'deposito', 'depositos', 'ingresos', 'entradas', 'entrada', 'uznania', 'insattning', 'insattningar', 'inn pa konto', 'alacak', 'kredit'],
   amount: ['amount', 'montant', 'betrag', 'bedrag', 'importo', 'importe', 'umsatz', 'transaction amount', 'amt', 'monto', 'valor', 'kwota', 'kwota operacji', 'belopp', 'belob', 'belop', 'tutar', 'islem tutari', 'mutasi', 'castka'],
   balance: ['balance', 'running balance', 'daily balance', 'ending daily balance', 'solde', 'saldo', 'kontostand', 'closing balance', 'closing bal', 'available balance', 'account balance', 'bal', 'saldo disponivel', 'saldo disponible', 'saldo po operacji', 'saldo contabile', 'bakiye', 'zustatek'],
+  serial: ['s no', 'sr no', 'sl no'], // row counter, not part of the description
   side: ['dr cr', 'cr dr', 'd c', 'c d', 'debit credit', 'type'], // a column that only says DR or CR
 };
 const HEADER_NOISE = new RegExp(String.raw`\b(in )?(${CODE.toLowerCase()})\b|\br\$|[€$£₹:.'*/]`, 'g');
@@ -146,7 +147,7 @@ function nearestCol(cols, cell) {
   return best;
 }
 
-const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'start balance', 'balance from statement', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', "solde d'ouverture", 'saldovortrag', 'anfangsbestand', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior', 'opening bal', 'balance forward', 'balance b/f', 'saldo awal', 'saldo poczatkowe', 'ingaende saldo', 'inngaende saldo', 'devreden bakiye'];
+const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'start balance', 'balance from statement', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', "solde d'ouverture", 'saldovortrag', 'anfangsbestand', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'vorig saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior', 'opening bal', 'balance forward', 'balance b/f', 'saldo awal', 'saldo poczatkowe', 'ingaende saldo', 'inngaende saldo', 'devreden bakiye'];
 const CLOSING = ['closing balance', 'ending balance', 'end balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'solde de cloture', 'schlusssaldo', 'schlussbestand', 'endbestand', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final', 'closing bal', 'balance c/f', 'saldo akhir', 'saldo koncowe', 'utgaende saldo', 'saldo atual', 'saldo actual'];
 const balanceKind = n => (OPENING.some(k => n.includes(k)) ? 'open' : CLOSING.some(k => n.includes(k)) ? 'close' : null);
 // Same wording for both ends of the statement: its place (before or after the rows) tells which one it is.
@@ -334,6 +335,7 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
         const amt = parseAmount(text);
         const asDate = matchDate(text);
         if ((col?.kind === 'value' || (col?.kind === 'date' && i > 0)) && asDate && asDate.len === text.length) { row.value = asDate; return; }
+        if (col?.kind === 'serial' && /^\d{1,5}$/.test(text)) return;
         if (col?.kind === 'side' && /^(dr|cr|d|c)\.?$/i.test(text)) { row.side = /^d/i.test(text) ? -1 : 1; return; }
         if (amt && (!cols || ['debit', 'credit', 'amount', 'balance'].includes(col?.kind))) {
           if (!cols) { (row.amts ||= []).push(amt); return; }
