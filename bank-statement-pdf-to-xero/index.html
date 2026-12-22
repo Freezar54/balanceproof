@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bank statement PDF to Xero, checked first | BalanceProof</title>
+<meta name="description" content="Xero cannot import PDF bank statements. Turn the PDF into an OFX file in your browser, with the balances checked before you import.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/bank-statement-pdf-to-xero/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/bank-statement-pdf-to-xero/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Bank statement PDF to Xero, checked first | BalanceProof">
+<meta property="og:description" content="Xero cannot import PDF bank statements. Turn the PDF into an OFX file in your browser, with the balances checked before you import.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Bank statement PDF to Xero</h1>
+<p class="lead">Xero does not import PDF bank statements. If a PDF is all your bank gives you, BalanceProof turns it into an OFX file and checks the balances before you import anything.</p>
+<div class="cta"><a class="btn" href="../">Convert a statement, free</a><a class="btn ghost" href="../#how">How it works</a></div>
+
+<h2>First, ask your bank</h2>
+<p>If your online banking can export OFX for the months you need, use that file: it comes straight from the bank. Converting a PDF is for the months or accounts where no export exists, such as a closed account.</p>
+
+<h2>Why OFX and not CSV</h2>
+<p>When a bank offers both, <a href="https://central.xero.com/s/article/Import-an-OFX-bank-statement">Xero's help page</a> recommends OFX over CSV. In an OFX file, the date, amount and description are already labelled, so there are no columns to match and day and month cannot be swapped.</p>
+
+<h2>Steps</h2>
+<ol>
+<li>Open <a href="../">BalanceProof</a> and drop the PDF on the page. A sharp, straight <a href="../scanned-bank-statement-to-excel/">scan or photo</a> works too, with more checking on your side.</li>
+<li>Read the badge. Green means the balances printed on the statement agree with the rows.</li>
+<li>Under <em>Download as</em>, pick <em>OFX for accounting software</em>. Check the currency shown on the page, then download.</li>
+<li>In Xero, open the <em>Accounting</em> menu and select <em>Bank accounts</em>.</li>
+<li>Click the menu icon of the account, then <em>Import a Statement</em>, and choose the OFX file.</li>
+<li>Review the transactions, untick any you do not want, and complete the import.</li>
+</ol>
+<p>The Xero steps come from the same help page. Menus change, so trust that page if it differs. You need a Xero role that can import statements.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li><strong>One file per account.</strong> Xero asks for a separate file for each bank account. If the PDF holds several, BalanceProof makes one file for each.</li>
+<li><strong>Overlapping months.</strong> Xero says it leaves out transactions already imported from other files. BalanceProof gives the same transaction the same ID each time, but a bank feed uses its own IDs. Compare the dates before you import on top of a feed.</li>
+<li><strong>Bank account details.</strong> The account ID in the OFX file is made from the name of your PDF, not from the statement. Choose the right account in Xero yourself.</li>
+<li><strong>Not tested inside Xero.</strong> The files were read back correctly by two independent OFX readers. Import one short statement first and compare the balance.</li>
+</ul>
+
+<h2>Private by design</h2>
+<p>BalanceProof reads the PDF in your browser and does not upload it. Checks are unlimited and free, with 3 downloads per day. Pro removes the limit for €9 per month or €79 per year.</p>
+
+<p>BalanceProof is independent and not affiliated with Xero. Xero is a trademark of Xero Limited.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/">Bank statement PDF to OFX</a><a href="../bank-statement-pdf-to-quickbooks/">Bank statement PDF to QuickBooks</a><a href="../bank-statement-pdf-to-xero/">Bank statement PDF to Xero</a><a href="../scanned-bank-statement-to-excel/">Scanned bank statement to Excel</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../indian-bank-statement-pdf-to-excel/">Indian bank statement to Excel</a><a href="../pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>
