@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Statements never leave the device: the only allowed outside call is license-key checking. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data: https://api.polar.sh; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BalanceProof : relevé bancaire PDF en Excel ou CSV, soldes vérifiés</title>
+<meta name="description" content="Convertissez vos relevés bancaires PDF en Excel ou CSV dans votre navigateur. Chaque fichier est contrôlé avec les soldes de départ et de fin. Rien n'est envoyé.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/fr/">
+<link rel="alternate" hreflang="en" href="https://freezar54.github.io/balanceproof/">
+<link rel="alternate" hreflang="fr" href="https://freezar54.github.io/balanceproof/fr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/fr/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un relevé converti en tableau, où le solde de départ plus les opérations égale le solde de fin">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="BalanceProof : relevé bancaire PDF en Excel ou CSV, soldes vérifiés">
+<meta property="og:description" content="Convertissez vos relevés bancaires PDF en Excel ou CSV dans votre navigateur. Chaque fichier est contrôlé avec les soldes de départ et de fin. Rien n'est envoyé.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BalanceProof","url":"https://freezar54.github.io/balanceproof/fr/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"Convertit les relevés bancaires PDF en Excel ou CSV dans le navigateur et contrôle le résultat avec les soldes du relevé.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"EUR","name":"Pro monthly"},{"@type":"Offer","price":"79","priceCurrency":"EUR","name":"Pro yearly"}]}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BalanceProof
+    </a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="#faq">Questions</a>
+    <a href="../" lang="en">English</a>
+    <a id="plan" class="chip" href="#pricing">Gratuit</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Pour les indépendants, les petites entreprises et ceux qui tiennent leurs comptes</p>
+      <h1>Relevé bancaire PDF en Excel ou CSV, <span>avec la preuve que rien ne manque.</span></h1>
+      <p class="lead">Chaque conversion est contrôlée avec les soldes de départ et de fin du relevé. Si une ligne manque ou est mal lue, vous le voyez avant qu'elle n'arrive dans vos comptes.</p>
+      <ul class="points">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Tout reste sur votre appareil.</b> Le PDF est lu dans votre navigateur. Rien n'est envoyé ni conservé.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Soldes contrôlés.</b> Départ + opérations = fin, affiché pour chaque fichier.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Formats français et étrangers.</b> Débit/Crédit, 1 234,56, dates jour/mois, et aussi les relevés allemands, britanniques et américains.</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <label class="drop" id="drop" tabindex="0">
+        <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
+        <strong>Déposez vos relevés PDF ici</strong>
+        <span>ou <u>choisissez des fichiers</u></span>
+        <small>PDF téléchargés depuis votre espace bancaire · plusieurs à la fois</small>
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+      </label>
+      <div class="opts">
+        <label>Dates
+          <select id="order">
+            <option value="auto">Détection automatique</option>
+            <option value="DMY">Jour/mois (Europe)</option>
+            <option value="MDY">Mois/jour (États-Unis)</option>
+          </select>
+        </label>
+        <label>Télécharger en
+          <select id="fmt">
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="eu">CSV français (1234,56, points-virgules)</option>
+            <option value="us">CSV anglais (1234.56, virgules)</option>
+          </select>
+        </label>
+      </div>
+      <div class="samples">Essayer avec un faux relevé :
+        <button class="ghost small" data-sample="fr-debit-credit.pdf">Français</button>
+        <button class="ghost small" data-sample="us-running-balance.pdf">Américain</button>
+        <button class="ghost small" data-sample="us-mismatch.pdf">Avec une erreur</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="results" aria-live="polite"></section>
+
+  <section class="wrap block" id="how">
+    <h2>Comment ça marche</h2>
+    <p class="sub">Trois étapes, sans compte, sans envoi.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Déposez le relevé</h3><p>Prenez le PDF de votre banque en ligne. Vous pouvez en déposer plusieurs mois d'un coup.</p></div>
+      <div class="step"><span class="num">2</span><h3>Regardez le contrôle</h3><p>Vert : le solde de départ plus toutes les opérations égale le solde de fin. Rouge : l'écart exact est affiché.</p></div>
+      <div class="step"><span class="num">3</span><h3>Téléchargez le fichier</h3><p>Excel (.xlsx) avec de vraies dates et de vrais montants, ou CSV pour un logiciel comptable.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="pricing">
+    <h2>Tarifs</h2>
+    <p class="sub">Le contrôle est toujours gratuit. Vous payez seulement si vous convertissez beaucoup.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratuit</h3>
+        <div class="price">0 €</div>
+        <ul>
+          <li>Aperçus et contrôles illimités</li>
+          <li><span id="freeN">3</span> téléchargements par jour, Excel ou CSV</li>
+          <li>Formats français, européens, britanniques et américains</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Pro</h3>
+        <div class="price" id="proPrice"></div>
+        <ul>
+          <li>Téléchargements illimités</li>
+          <li>Fusion de plusieurs relevés en un fichier</li>
+          <li>Priorité pour ajouter votre banque</li>
+        </ul>
+        <a class="btn" id="buy" href="#" target="_blank" rel="noopener">Passer à Pro</a>
+        <div class="keyform">
+          <input id="key" placeholder="Collez votre clé de licence" autocomplete="off" spellcheck="false" aria-label="Clé de licence">
+          <button class="ghost" id="activate" type="button">Activer</button>
+        </div>
+        <p class="msg" id="keymsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Mon relevé est-il envoyé quelque part ?</summary><p>Non. Le PDF est lu par votre navigateur, sur votre ordinateur. La page est verrouillée pour ne rien pouvoir envoyer, sauf la clé de licence quand vous activez Pro.</p></details>
+      <details><summary>Que prouve le badge vert ?</summary><p>Que le solde de départ plus toutes les opérations extraites égale le solde de fin imprimé sur le relevé, ou que chaque solde intermédiaire tombe juste. Une ligne manquante ou mal lue casse cette égalité.</p></details>
+      <details><summary>Le badge est rouge, que faire ?</summary><p>Les totaux ne correspondent pas : au moins une ligne est fausse ou absente. L'écart est affiché. Contrôlez les lignes avant l'import, ou <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">donnez-nous le nom de la banque</a> pour corriger la mise en page.</p></details>
+      <details><summary>Les relevés scannés fonctionnent-ils ?</summary><p>Pas encore. Il faut un PDF téléchargé depuis votre banque en ligne, qui contient du texte. Un scan ou une photo n'en contient pas.</p></details>
+      <details><summary>Quelles banques sont prises en charge ?</summary><p>L'outil lit les mises en page courantes en colonnes, pas une liste fixe de banques. Si la vôtre échoue, <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">donnez-nous son nom</a>. Cette page est publique : n'y mettez jamais le relevé ni vos coordonnées bancaires.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a></nav>
+    BalanceProof · Conservez toujours votre relevé original · Lecture des PDF par <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
+</footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
