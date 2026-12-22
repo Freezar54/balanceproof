@@ -10,11 +10,11 @@ maj: 2026-12-22
 **Objectif du moment :** toucher un public mondial. Anglais d'abord, le français passe en dernier (décision de l'utilisateur, 2026-12-22).
 
 **Dernier état connu**
-- Version 1.0.0 en ligne : accueil en anglais, espagnol, portugais, allemand et français ; relevés d'Inde, d'Amérique latine, d'Afrique du Sud, d'Asie du Sud-Est, etc. 49 tests passent.
+- Version 1.0.1 en ligne : accueil en anglais, espagnol, portugais, allemand et français ; relevés d'Inde, d'Amérique latine, d'Afrique du Sud, d'Asie du Sud-Est, etc. 53 tests passent, dont 8 000 relevés inventés au hasard (`tests/random.test.js`).
 - Essais sur des relevés inventés seulement. Traductions pas relues par un natif.
 
 **Prochaine étape**
-- Publier les posts en anglais une fois validés par l'utilisateur.
+- Posts en anglais validés et programmés jusqu'au 31 décembre. Ensuite : essayer d'autres mises en page de relevés.
 
 **À décider par l'utilisateur**
 - Afficher aussi un prix en dollars.
