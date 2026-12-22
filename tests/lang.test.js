@@ -6,7 +6,7 @@ import { FR, translator, looseKey } from '../web/lang.js';
 const read = f => readFileSync(new URL('../web/' + f, import.meta.url), 'utf8');
 
 test('every text in app.js and license.js has a French version with the same values', () => {
-  const app = read('app.js'), keys = [...app.matchAll(/\bt\((?:docs\.length > 1 \? )?(['"])(.+?)\1/g)].map(m => m[2]);
+  const app = read('app.js'), keys = [...app.matchAll(/\bt\((?:[\w.]+(?: > 1)? \? )?(['"])(.+?)\1/g)].map(m => m[2]);
   keys.push(...[...app.matchAll(/^  'no-\w+': '(.+)',$/gm)].map(m => m[1]), ...[...read('license.js').matchAll(/new Error\([`'](.+?)[`']\)/g)].map(m => m[1].replace(/\$\{.+?\}/g, '{}')));
   assert.ok(keys.length > 40, `only ${keys.length} texts found`);
   for (const k of keys) assert.ok(FR[k], `missing: ${k}`);

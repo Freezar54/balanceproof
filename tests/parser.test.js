@@ -93,6 +93,13 @@ test('scanned PDF gives a clear warning', async () => {
   assert.ok(r.warnings.some(w => w.startsWith('no-text')));
 });
 
+test('password-protected PDF: refused without the right password, read with it', async () => {
+  const read = async pw => extractPages(pdfjsLib, new Uint8Array(await readFile(new URL('./protected.pdf', import.meta.url))), pw);
+  await assert.rejects(read(), { name: 'PasswordException' });
+  await assert.rejects(read('nope'), { name: 'PasswordException' });
+  assert.equal(parseStatement(await read('demo-1234')).check.status, 'verified');
+});
+
 test('CSV: European format, quoting, formula injection neutralised', async () => {
   const r = await load('fr-debit-credit.pdf');
   const csv = toCSV(r, { delimiter: ';', decimal: ',' });
