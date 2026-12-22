@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Tracks never leave the computer: the only outside call allowed is the license check. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://api.polar.sh; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>USB Soundcheck : trouvez les morceaux que la CDJ va refuser, avant la soirée</title>
+<meta name="description" content="Vérifiez une clé USB de DJ : fichiers refusés par les CDJ et XDJ (erreur E-8305), et réparation des WAV sur place. Dans le navigateur, sans envoi ni installation.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/usb-soundcheck/fr/">
+<link rel="alternate" hreflang="en" href="https://freezar54.github.io/balanceproof/usb-soundcheck/">
+<link rel="alternate" hreflang="fr" href="https://freezar54.github.io/balanceproof/usb-soundcheck/fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USB Soundcheck : trouvez les morceaux que la CDJ va refuser, avant la soirée">
+<meta property="og:description" content="Vérifiez une clé USB de DJ et réparez sur place les WAV refusés par les CDJ et XDJ. Sans envoi ni installation.">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/usb-soundcheck/fr/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/usb-soundcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="USB Soundcheck : trouvez les morceaux que la CDJ va refuser, avant la soirée">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9f24b'/%3E%3Cpath d='M11 13V5h10v8M8 13h16v14H8z' fill='none' stroke='%23161616' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><b>USB Soundcheck</b><nav><a href="#how">Comment ça marche</a><a href="e-8305/">Guide E-8305</a><a href="#price">Prix</a><a href="#faq">Questions</a><a href="../" lang="en">English</a></nav></header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Trouvez les morceaux que la CDJ va refuser, avant la soirée.</h1>
+    <p>Certains fichiers marchent sur votre ordinateur, puis affichent « unsupported file format » en cabine. Vérifiez toute la clé dans votre navigateur et réparez les WAV qui peuvent l'être.</p>
+  </div>
+  <div class="deck">
+    <label for="player">Platine en cabine</label>
+    <select id="player"></select>
+    <button class="main" id="pick" type="button">Choisir la clé USB ou un dossier</button>
+    <button id="demo" type="button">Voir un exemple</button>
+    <p class="small" id="hint">Vos morceaux restent sur votre ordinateur. Rien n'est envoyé.</p>
+    <input type="file" id="files" webkitdirectory multiple hidden>
+    <p id="status" role="status"></p>
+  </div>
+</section>
+<section id="out" aria-live="polite"></section>
+<section id="how">
+  <h2>Ce que l'outil vérifie</h2>
+  <dl>
+    <div><dt>En-têtes WAV</dt><dd>Beaucoup de WAV 24 bits ont une variante d'en-tête appelée EXTENSIBLE, que les platines signalent par E-8305. La réparation change deux octets. Le son et la taille du fichier restent les mêmes.</dd></div>
+    <div><dt>Résolution</dt><dd>Les fichiers 32 bits sortis d'un logiciel de production sont convertis en WAV 24 bits. Les tags sont gardés.</dd></div>
+    <div><dt>Format et fréquence</dt><dd>Le FLAC, l'Apple Lossless et le 96 kHz ne passent que sur certains modèles. Choisissez la platine pour voir les morceaux concernés.</dd></div>
+    <div><dt>Fichiers faux ou abîmés</dt><dd>Un MP3 renommé en .wav, une copie arrêtée au milieu, un en-tête cassé.</dd></div>
+  </dl>
+</section>
+<section id="price">
+  <h2>Vérifier est gratuit. Vos 5 premières réparations aussi.</h2>
+  <div id="sale"><p>Les réparations illimitées coûtent 12 €, une seule fois. Sans abonnement. La clé de licence arrive après le paiement, via Polar.</p><a class="main" id="buy" href="#" target="_blank" rel="noopener">Acheter pour 12 €</a></div>
+  <form id="keyform"><label for="key">Vous avez déjà une clé de licence ?</label><input id="key" autocomplete="off" spellcheck="false" required><button>Activer</button></form>
+  <p id="keymsg" role="status"></p>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Une réparation peut-elle abîmer mes fichiers ?</summary><p>Le navigateur écrit dans une copie temporaire et ne remplace le morceau qu'une fois la copie terminée. Gardez quand même une sauvegarde de votre musique, comme avec n'importe quel outil.</p></details>
+  <details><summary>Sur la clé ou sur mon dossier de musique ?</summary><p>Réparez d'abord le dossier de musique, puis exportez de nouveau depuis rekordbox. Si vous ne réparez que la clé, le prochain export remet les anciens fichiers. Juste avant une soirée, vérifier la clé elle-même est un bon dernier contrôle.</p></details>
+  <details><summary>Un morceau validé passera-t-il toujours ?</summary><p>Aucun outil ne peut le promettre. Celui-ci compare l'en-tête de chaque fichier aux limites données dans les manuels des platines. Il n'écoute pas tout le morceau et ne teste pas la clé elle-même. Les réparations ont été contrôlées avec un logiciel audio, pas encore sur de vraies platines. Essayez un morceau réparé sur votre matériel avant de compter dessus.</p></details>
+  <details><summary>Pourquoi certains morceaux sont-ils « à remplacer ou convertir » ?</summary><p>Un FLAC ou un fichier 96 kHz non pris en charge demande une vraie conversion. Passez par votre logiciel de production ou un convertisseur, et exportez en 44,1 ou 48 kHz, 16 ou 24 bits.</p></details>
+  <details><summary>Quels navigateurs fonctionnent ?</summary><p>Chrome et Edge sur ordinateur réparent les fichiers sur place. Firefox et Safari vérifient, puis téléchargent des copies réparées.</p></details>
+</section>
+</main>
+<footer>Outil indépendant, sans lien avec AlphaTheta ou Pioneer DJ. Les limites des platines viennent de <a href="https://github.com/joeselway/Pioneer-DJ-File-Formats">ce tableau tiré des manuels</a>. <a href="https://github.com/Freezar54/balanceproof/issues">Signaler un problème</a></footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
