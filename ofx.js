@@ -1,8 +1,12 @@
 // OFX 1.02 writer (the bank download format read by accounting software). One file per account: Xero and Sage expect that.
-const SYMBOLS = { '€': 'EUR', '£': 'GBP', $: 'USD' };
-const CODES = /\b(EUR|USD|GBP|CHF|CAD|AUD|NZD|SEK|NOK|DKK|PLN|CZK|HUF|RON)\b/g;
+import { CODE } from './parser.js';
 
-/** The currency printed most often on the statement. A code beats a symbol, since $ is also used in Canada or Australia. */
+const CODES = new RegExp(`\\b(${CODE})\\b`, 'g');
+const SYMBOLS = { '€': 'EUR', '£': 'GBP', '₹': 'INR', Rs: 'INR', '¥': 'JPY', '₩': 'KRW', '₦': 'NGN', '₱': 'PHP', '₫': 'VND', '₺': 'TRY', TL: 'TRY', '₪': 'ILS', '₴': 'UAH', R$: 'BRL', RM: 'MYR', Rp: 'IDR', 'zł': 'PLN', 'Kč': 'CZK', Ft: 'HUF', $: 'USD' };
+const SYMBOL_RE = /[€£₹¥₩₦₱₫₺₪₴]|\bR\$|\$|\b(?:Rs|RM|Rp)(?=\.? ?\d)|(?<=\d ?)(?:TL|zł|Kč|Ft)(?![a-z])/g;
+const DOLLARS = ['USD', 'CAD', 'AUD', 'NZD', 'SGD', 'HKD', 'MXN', 'ARS', 'CLP', 'COP', 'UYU'];
+
+/** The currency printed most often on the statement. "$" is shared by many countries, so a code decides which one it is. */
 export function currencyOf(pages, dateOrder) {
   const text = pages.flat().map(i => i.str).join(' ');
   const top = found => {
@@ -10,7 +14,9 @@ export function currencyOf(pages, dateOrder) {
     for (const c of found) n[c] = (n[c] || 0) + 1;
     return Object.keys(n).sort((a, b) => n[b] - n[a])[0];
   };
-  return top(text.match(CODES) || []) || top((text.match(/[€£$]/g) || []).map(s => SYMBOLS[s])) || (dateOrder === 'MDY' ? 'USD' : 'EUR');
+  const codes = text.match(CODES) || [], symbol = top((text.match(SYMBOL_RE) || []).map(s => SYMBOLS[s]));
+  if (symbol === 'USD') return top(codes.filter(c => DOLLARS.includes(c))) || symbol;
+  return symbol || top(codes) || (dateOrder === 'MDY' ? 'USD' : 'EUR');
 }
 
 const PLAIN = { '€': 'EUR', 'œ': 'oe', 'Œ': 'OE', '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...' };

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Statements never leave the device: the only allowed outside call is license-key checking. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data: https://api.polar.sh; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Extracto bancario PDF a Excel, CSV u OFX, con saldos comprobados | BalanceProof</title>
+<meta name="description" content="Convierta extractos bancarios PDF a Excel, CSV u OFX en su navegador. Cada archivo se comprueba con sus propios saldos. No se sube nada.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="google-site-verification" content="vY2_RDf-FHpOAz6UGuM8OVkslW6ee4qbApY3wGO0ew8">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/es/">
+<link rel="alternate" hreflang="en" href="https://freezar54.github.io/balanceproof/">
+<link rel="alternate" hreflang="es" href="https://freezar54.github.io/balanceproof/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://freezar54.github.io/balanceproof/pt/">
+<link rel="alternate" hreflang="de" href="https://freezar54.github.io/balanceproof/de/">
+<link rel="alternate" hreflang="fr" href="https://freezar54.github.io/balanceproof/fr/">
+<link rel="alternate" hreflang="x-default" href="https://freezar54.github.io/balanceproof/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/es/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Extracto bancario PDF a Excel, CSV u OFX, con saldos comprobados | BalanceProof">
+<meta property="og:description" content="Convierta extractos bancarios PDF a Excel, CSV u OFX en su navegador. Cada archivo se comprueba con sus propios saldos. No se sube nada.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BalanceProof","url":"https://freezar54.github.io/balanceproof/es/","inLanguage":"es","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"Convierta extractos bancarios PDF a Excel, CSV u OFX en su navegador. Cada archivo se comprueba con sus propios saldos. No se sube nada.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"EUR","name":"Pro monthly"},{"@type":"Offer","price":"79","priceCurrency":"EUR","name":"Pro yearly"}]}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BalanceProof
+    </a>
+    <a href="#how">Cómo funciona</a>
+    <a href="#pricing">Precios</a>
+    <a href="#faq">Preguntas</a>
+    <details class="langs"><summary aria-label="Idioma: Español">Español</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a></div></details>
+    <a id="plan" class="chip" href="#pricing">Gratis</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Para contables, autónomos y pequeñas empresas, en cualquier país</p>
+      <h1>Extracto bancario PDF a Excel, CSV u OFX, <span>con la prueba de que no falta nada.</span></h1>
+      <p class="lead">Cada conversión se comprueba con los saldos inicial y final del propio extracto. Si falta una línea o está mal leída, lo ve antes de que llegue a su contabilidad.</p>
+      <ul class="points">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Todo queda en su equipo.</b> El PDF se lee en su navegador. No se sube ni se guarda nada.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Saldos comprobados.</b> Inicial + movimientos = final, a la vista en cada archivo.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Lee los formatos locales.</b> 1.234,56 o 1,234.56, Cargos/Abonos, Retiros/Depósitos, Débito/Crédito, extractos en 11 idiomas.</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <label class="drop" id="drop" tabindex="0">
+        <span class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span>
+        <strong>Suelte aquí sus extractos PDF</strong>
+        <span>o <u>elija archivos</u></span>
+        <small>PDF descargados de su banca en línea · varios a la vez</small>
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+      </label>
+      <div class="opts">
+        <label>Fechas
+          <select id="order">
+            <option value="auto">Detectar automáticamente</option>
+            <option value="DMY">Día/mes (casi todos los países)</option>
+            <option value="MDY">Mes/día (EE. UU.)</option>
+          </select>
+        </label>
+        <label>Descargar como
+          <select id="fmt">
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="us">CSV, punto decimal (1234.56)</option>
+            <option value="eu">CSV, coma decimal (1234,56)</option>
+            <option value="ofx">OFX para programas de contabilidad</option>
+          </select>
+        </label>
+      </div>
+      <div class="samples">Pruebe un extracto inventado:
+        <button class="ghost small" data-sample="us-running-balance.pdf">Estados Unidos</button>
+        <button class="ghost small" data-sample="india.pdf">India</button>
+        <button class="ghost small" data-sample="brazil.pdf">Brasil</button>
+        <button class="ghost small" data-sample="us-mismatch.pdf">Con un error</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="results" aria-live="polite"></section>
+
+  <section class="wrap block" id="how">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Tres pasos, sin cuenta y sin subir nada.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Suelte el extracto</h3><p>Use el PDF de su banca en línea. Puede soltar varios meses a la vez, también archivos con contraseña.</p></div>
+      <div class="step"><span class="num">2</span><h3>Mire la prueba</h3><p>Verde: el saldo inicial más todos los movimientos es igual al saldo final. Rojo: se muestra la diferencia exacta.</p></div>
+      <div class="step"><span class="num">3</span><h3>Descargue el archivo</h3><p>Excel (.xlsx) con fechas e importes de verdad, CSV, u OFX para programas de contabilidad.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="formats">
+    <h2>Cada país imprime los extractos a su manera</h2>
+    <p class="sub">BalanceProof lee los nombres de columnas, las fechas y los importes tal como los escribe su banco. Cada formato de abajo se probó con extractos inventados.</p>
+    <ul class="formats">
+      <li><b>Estados Unidos</b><span translate="no">Withdrawals / Deposits</span><span class="line" translate="no"><span>04/15/2026</span><span>$1,234.56</span></span></li>
+      <li><b>India</b><span translate="no">Withdrawal Amt. / Deposit Amt.</span><span class="line" translate="no"><span>15/04/26</span><span>1,23,456.78</span></span></li>
+      <li><b>Reino Unido</b><span translate="no">Paid out / Paid in</span><span class="line" translate="no"><span>15 Apr 26</span><span>£1,234.56</span></span></li>
+      <li><b>Brasil</b><span translate="no">Valor D/C</span><span class="line" translate="no"><span>15/04/2026</span><span>R$ 1.234,56 D</span></span></li>
+      <li><b>México</b><span translate="no">Retiros / Depósitos</span><span class="line" translate="no"><span>15 ABR</span><span>$1,234.56</span></span></li>
+      <li><b>Alemania</b><span translate="no">Soll / Haben</span><span class="line" translate="no"><span>15.04.2026</span><span>1.234,56</span></span></li>
+      <li><b>Sudáfrica</b><span translate="no">Amount Cr</span><span class="line" translate="no"><span>2026/04/15</span><span>1 234.56Cr</span></span></li>
+      <li><b>Indonesia</b><span translate="no">Mutasi DB/CR</span><span class="line" translate="no"><span>15/04/2026</span><span>1,234,000.00 DB</span></span></li>
+      <li><b>Chile</b><span translate="no">Cargos / Abonos</span><span class="line" translate="no"><span>15/04/2026</span><span>$1.234.000</span></span></li>
+      <li><b>Francia</b><span translate="no">Débit / Crédit</span><span class="line" translate="no"><span>15/04/2026</span><span>1 234,56</span></span></li>
+      <li><b>Polonia</b><span translate="no">Kwota</span><span class="line" translate="no"><span>2026-04-15</span><span>-1 234,56 PLN</span></span></li>
+      <li><b>Turquía</b><span translate="no">Tutar</span><span class="line" translate="no"><span>15.04.2026</span><span>-1.234,56 TL</span></span></li>
+    </ul>
+  </section>
+
+  <section class="wrap block" id="pricing">
+    <h2>Precios</h2>
+    <p class="sub">Comprobar siempre es gratis. Solo paga si convierte mucho. Los precios están en euros; su tarjeta puede ser de otra moneda.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratis</h3>
+        <div class="price">0 €</div>
+        <ul>
+          <li>Vistas previas y comprobaciones sin límite</li>
+          <li><span id="freeN">3</span> descargas al día: Excel, CSV u OFX</li>
+          <li>Todos los países y formatos</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Pro</h3>
+        <div class="price" id="proPrice"></div>
+        <ul>
+          <li>Descargas sin límite</li>
+          <li>Unir varios extractos en un archivo</li>
+          <li>Prioridad para añadir su banco</li>
+        </ul>
+        <a class="btn" id="buy" href="#" target="_blank" rel="noopener">Obtener Pro</a>
+        <div class="keyform">
+          <input id="key" placeholder="Pegue su clave de licencia" autocomplete="off" spellcheck="false" aria-label="Clave de licencia">
+          <button class="ghost" id="activate" type="button">Activar</button>
+        </div>
+        <p class="msg" id="keymsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="faq">
+    <h2>Preguntas</h2>
+    <div class="faq">
+      <details><summary>¿Se envía mi extracto a algún sitio?</summary><p>No. El PDF lo lee su navegador, en su ordenador. La página está bloqueada para no poder enviar datos, salvo la clave de licencia cuando activa Pro.</p></details>
+      <details><summary>¿Qué países y bancos funcionan?</summary><p>Lee los formatos de columnas habituales, no una lista cerrada de bancos. Conoce los nombres de columnas en español, inglés, portugués, alemán, francés, italiano, neerlandés, polaco, sueco, turco e indonesio. Los extractos en otros alfabetos (árabe, chino, japonés…) todavía no funcionan. Si el suyo falla, <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">díganos el nombre del banco</a>. Esa página es pública: no publique nunca el extracto ni sus datos.</p></details>
+      <details><summary>¿Qué monedas?</summary><p>Cualquier moneda impresa con dos decimales, y las que se imprimen sin centavos, como el peso chileno. Los importes nunca se convierten: obtiene los números del extracto.</p></details>
+      <details><summary>¿Qué demuestra la marca verde?</summary><p>Que el saldo inicial más todos los movimientos leídos es igual al saldo final impreso, o que cada saldo intermedio coincide. Una línea que falta o mal leída rompe esa igualdad.</p></details>
+      <details><summary>La marca es roja, ¿qué hago?</summary><p>Los totales no coinciden: al menos una línea falta o está mal. Se muestra la diferencia. Revise las líneas antes de importar, o <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">díganos el nombre del banco</a> para corregir el formato.</p></details>
+      <details><summary>¿Puedo importarlo en Odoo, Xero, Sage o GnuCash?</summary><p>Según sus páginas de ayuda, importan archivos OFX. Elija «OFX para programas de contabilidad» en «Descargar como». Obtiene un archivo por cuenta y cada movimiento conserva el mismo identificador, así que importar extractos que se solapan no debería crear duplicados. Los archivos se comprobaron con dos lectores OFX, no dentro de cada programa: pruebe primero con un solo extracto. <a href="../bank-statement-pdf-to-ofx/" hreflang="en">Guía OFX (en inglés)</a></p></details>
+      <details><summary>¿Funciona con extractos escaneados?</summary><p>Todavía no. Hace falta el PDF descargado de su banca en línea, que contiene texto. Los PDF con contraseña sí funcionan: escríbala, se queda en su navegador.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links" aria-label="Idioma"><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a></nav>
+    <nav class="links" aria-label="Guías"><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../bank-statement-to-excel/" lang="en">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/" lang="en">Bank statement PDF to OFX</a><a href="../private-bank-statement-converter/" lang="en">Convert without uploading</a><a href="../uk-bank-statement-to-csv/" lang="en">UK bank statement to CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a></nav>
+    BalanceProof · Conserve siempre el extracto original · Lectura de PDF con <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
+</footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
