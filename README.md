@@ -28,6 +28,7 @@ Free: unlimited checks and 3 downloads per day. Pro removes the limit: €9 per 
 [PDF to OFX](https://freezar54.github.io/balanceproof/bank-statement-pdf-to-ofx/) ·
 [PDF to QuickBooks Online](https://freezar54.github.io/balanceproof/bank-statement-pdf-to-quickbooks/) ·
 [PDF to Xero](https://freezar54.github.io/balanceproof/bank-statement-pdf-to-xero/) ·
+[Credit card statements](https://freezar54.github.io/balanceproof/credit-card-statement-to-excel/) ·
 [Scans and photos](https://freezar54.github.io/balanceproof/scanned-bank-statement-to-excel/) ·
 [UK statements](https://freezar54.github.io/balanceproof/uk-bank-statement-to-csv/) ·
 [Indian statements](https://freezar54.github.io/balanceproof/indian-bank-statement-pdf-to-excel/)

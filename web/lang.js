@@ -1,6 +1,8 @@
 // Translations keyed by the English texts used in app.js, license.js and parser.js. {} marks a value, in the same order in every language.
 export const TEXTS = {
   es: {
+    'Read as a credit card statement: purchases are negative, payments and refunds positive, and a negative balance is what you owe.': 'Leído como extracto de tarjeta de crédito: las compras son negativas, los pagos y devoluciones positivos, y un saldo negativo es lo que debe.',
+    'this looks like a credit card statement. Check that purchases are negative and payments positive.': 'esto parece un extracto de tarjeta de crédito. Compruebe que las compras son negativas y los pagos positivos.',
     '{} has the same rows as {}. Merging would count them twice.': '{} tiene las mismas líneas que {}. Al unirlos se contarían dos veces.',
     '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} empieza con un saldo de {}, pero ningún archivo anterior termina con ese saldo. Puede faltar un extracto antes, o es otra cuenta.',
     '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Estos extractos son consecutivos: cada uno empieza con el saldo final del anterior.',
@@ -71,6 +73,8 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta clave de licencia no es válida, ha caducado o es de otro producto.',
   },
   pt: {
+    'Read as a credit card statement: purchases are negative, payments and refunds positive, and a negative balance is what you owe.': 'Lido como fatura de cartão de crédito: as compras são negativas, os pagamentos e estornos positivos, e um saldo negativo é o que você deve.',
+    'this looks like a credit card statement. Check that purchases are negative and payments positive.': 'isto parece uma fatura de cartão de crédito. Confira se as compras são negativas e os pagamentos positivos.',
     '{} has the same rows as {}. Merging would count them twice.': '{} tem as mesmas linhas que {}. Ao juntar, elas seriam contadas duas vezes.',
     '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} começa com saldo de {}, mas nenhum arquivo anterior termina com esse saldo. Pode faltar um extrato antes, ou é outra conta.',
     '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Estes extratos são consecutivos: cada um começa com o saldo final do anterior.',
@@ -141,6 +145,8 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta chave de licença é inválida, expirou ou é de outro produto.',
   },
   de: {
+    'Read as a credit card statement: purchases are negative, payments and refunds positive, and a negative balance is what you owe.': 'Als Kreditkartenabrechnung gelesen: Einkäufe sind negativ, Zahlungen und Erstattungen positiv, ein negativer Saldo ist Ihre Schuld.',
+    'this looks like a credit card statement. Check that purchases are negative and payments positive.': 'das sieht nach einer Kreditkartenabrechnung aus. Prüfen Sie, ob Einkäufe negativ und Zahlungen positiv sind.',
     '{} has the same rows as {}. Merging would count them twice.': '{} enthält dieselben Zeilen wie {}. Beim Zusammenführen würden sie doppelt gezählt.',
     '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': '{} beginnt mit einem Saldo von {}, aber keine frühere Datei endet mit diesem Saldo. Davor fehlt vielleicht ein Auszug, oder es ist ein anderes Konto.',
     '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Diese Auszüge folgen aufeinander: Jeder beginnt mit dem Endsaldo des vorherigen.',
@@ -211,6 +217,8 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Dieser Lizenzschlüssel ist ungültig, abgelaufen oder gehört zu einem anderen Produkt.',
   },
   fr: {
+    'Read as a credit card statement: purchases are negative, payments and refunds positive, and a negative balance is what you owe.': 'Lu comme un relevé de carte de crédit : les achats sont négatifs, les paiements et remboursements positifs, et un solde négatif est ce que vous devez.',
+    'this looks like a credit card statement. Check that purchases are negative and payments positive.': 'ceci ressemble à un relevé de carte de crédit. Vérifiez que les achats sont négatifs et les paiements positifs.',
     '{} has the same rows as {}. Merging would count them twice.': '{} contient les mêmes lignes que {}. La fusion les compterait deux fois.',
     '{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.': "{} commence avec un solde de {}, mais aucun fichier précédent ne finit sur ce solde. Il manque peut-être un relevé avant, ou c'est un autre compte.",
     '✓ These statements follow each other: each one opens at the balance where the previous one closed.': '✓ Ces relevés se suivent : chacun commence au solde final du précédent.',
