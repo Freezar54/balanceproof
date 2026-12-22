@@ -189,8 +189,17 @@ function render() {
     el('span', { textContent: pro ? t('Merge all into one file') : t('Merge all into one file · Pro') }));
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
-    const all = ok.flatMap(d => parse(d).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    save('statements-merged', { transactions: all, dateOrder: parse(ok[0]).dateOrder, card: ok.every(d => parse(d).card) }, currencyOf(ok.flatMap(d => d.pages)));
+    // OFX and QuickBooks files go into one account, so one currency and one kind of account each; the other formats take everything, with the name of the statement on each row.
+    const groups = new Map();
+    for (const d of ok) {
+      const card = !!parse(d).card, currency = currencyOf(d.pages, parse(d).dateOrder), key = ['ofx', 'qb'].includes($('fmt').value) ? `-${currency}${card ? '-card' : ''}` : '';
+      if (!groups.has(key)) groups.set(key, { transactions: [], dateOrder: parse(d).dateOrder, card, currency });
+      groups.get(key).transactions.push(...parse(d).transactions.map(t => ({ ...t, file: d.name })));
+    }
+    for (const [key, g] of groups) {
+      g.transactions.sort((a, b) => a.date.localeCompare(b.date));
+      save('statements-merged' + (groups.size > 1 ? key : ''), g, g.currency);
+    }
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: t('Clear') });
   clear.onclick = () => { docs.length = 0; render(); };

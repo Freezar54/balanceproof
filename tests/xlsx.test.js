@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crc32 } from 'node:zlib';
 import { toXLSX } from '../web/xlsx.js';
+import { toCSV } from '../web/parser.js';
 
 /** Reads back a stored zip through its central directory: { name: text }, checking every CRC. */
 function unzip(buf) {
@@ -29,4 +30,11 @@ test('XLSX: valid archive, real dates and numbers, text is escaped and never a f
   assert.ok(sheet.includes('=1+1 &lt;A&amp;B&gt; café</t>') && !sheet.includes('<f>'));
   assert.ok(sheet.includes('<c s="2"><v>-89.9</v></c><c s="2"><v>89.9</v></c><c/><c s="2"><v>0</v></c>'));
   assert.ok(sheet.includes('<c s="2"><v>0.05</v></c>'));
+});
+test('A merged file says which statement each row comes from, next to the account when there is one', () => {
+  const row = (file, account) => ({ date: '2026-01-05', valueDate: '', description: 'A', amount: 100, balance: null, file, account });
+  assert.match(toCSV({ transactions: [row('jan.pdf'), row('=feb.pdf')] }), /Balance,Statement\r\n.*,jan\.pdf\r\n.*,'=feb\.pdf\r\n$/);
+  assert.match(toCSV({ transactions: [row('jan.pdf', 2)] }), /Account,Statement\r\n.*,2,jan\.pdf\r\n$/);
+  const sheet = unzip(toXLSX({ transactions: [row('a&b.pdf')] }))['xl/worksheets/sheet1.xml'];
+  assert.ok(String(sheet).includes('>Statement<') && String(sheet).includes('>a&amp;b.pdf<'));
 });

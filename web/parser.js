@@ -543,11 +543,11 @@ const quote = delimiter => v => {
 /** CSV for Excel/Sheets/accounting import. Cells that start like a formula are neutralised (CSV injection). */
 export function toCSV(result, { delimiter = ',', decimal = '.' } = {}) {
   const q = quote(delimiter);
-  const accounts = result.transactions.some(t => t.account);
-  const head = ['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : [])];
+  const accounts = result.transactions.some(t => t.account), files = result.transactions.some(t => t.file);
+  const head = ['Date', 'Value date', 'Description', 'Amount', 'Debit', 'Credit', 'Balance', ...(accounts ? ['Account'] : []), ...(files ? ['Statement'] : [])];
   const body = result.transactions.map(t => [
     t.date, t.valueDate, t.description, fmt(t.amount, decimal),
-    t.amount < 0 ? fmt(-t.amount, decimal) : '', t.amount > 0 ? fmt(t.amount, decimal) : '', fmt(t.balance, decimal), ...(accounts ? [t.account ?? ''] : []),
+    t.amount < 0 ? fmt(-t.amount, decimal) : '', t.amount > 0 ? fmt(t.amount, decimal) : '', fmt(t.balance, decimal), ...(accounts ? [t.account ?? ''] : []), ...(files ? [t.file] : []),
   ]);
   return '\uFEFF' + [head, ...body].map(r => r.map(q).join(delimiter)).join('\r\n') + '\r\n';
 }
