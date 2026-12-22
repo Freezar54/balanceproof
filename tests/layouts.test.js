@@ -2,7 +2,7 @@
 // Each row is [y-step down, [text, x, 'right'?], ...]; items go straight to the parser, without a PDF.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseStatement } from '../web/parser.js';
+import { parseStatement, toCSV } from '../web/parser.js';
 
 const CHAR = 4.5;
 const page = rows => {
@@ -145,4 +145,70 @@ test('Spain and Italy headers', () => {
     [14, ['Saldo finale', 170], ['80,00', 550, R]],
   ])]);
   check(it, [-2000], ['2026-01-02']);
+});
+
+test('Netherlands: "Af / Bij" columns', () => {
+  const r = parseStatement([page([
+    [14, ['Beginsaldo', 50], ['€ 100,00', 550, R]],
+    [20, ['Datum', 50], ['Omschrijving', 130], ['Af', 400, R], ['Bij', 500, R]],
+    [14, ['03-01-2026', 50], ['Winkel', 130], ['12,34', 400, R]],
+    [14, ['18-01-2026', 50], ['Salaris', 130], ['1.000,00', 500, R]],
+    [14, ['Eindsaldo', 50], ['€ 1.087,66', 550, R]],
+  ])]);
+  check(r, [-1234, 100000], ['2026-01-03', '2026-01-18']);
+});
+
+test('France, online bank: "Argent sortant / Argent entrant", ouverture and clôture', () => {
+  const r = parseStatement([page([
+    [14, ['Solde d’ouverture', 50], ['100,00 €', 550, R]],
+    [20, ['Date', 50], ['Description', 130], ['Argent sortant', 400, R], ['Argent entrant', 480, R], ['Solde', 550, R]],
+    [14, ['2 janv. 2026', 50], ['Boulangerie', 130], ['4,50 €', 400, R], ['95,50 €', 550, R]],
+    [14, ['5 janv. 2026', 50], ['Virement reçu', 130], ['50,00 €', 480, R], ['145,50 €', 550, R]],
+    [14, ['Solde de clôture', 50], ['145,50 €', 550, R]],
+  ])]);
+  check(r, [-450, 5000], ['2026-01-02', '2026-01-05']);
+  assert.equal(r.opening, 10000);
+});
+
+const newest = (shop = '-50.00') => parseStatement([page([
+  [20, ['Date', 50], ['Description', 130], ['Amount', 450, R], ['Balance', 550, R]],
+  [14, ['20/01/2026', 50], ['Rent', 130], ['-800.00', 450, R], ['300.00', 550, R]],
+  [14, ['15/01/2026', 50], ['Salary', 130], ['1,000.00', 450, R], ['1,100.00', 550, R]],
+  [14, ['03/01/2026', 50], ['Shop', 130], [shop, 450, R], ['100.00', 550, R]],
+  [14, ['02/01/2026', 50], ['Cash', 130], ['-5.00', 450, R], ['150.00', 550, R]],
+])]);
+test('Newest row first: rows come out oldest first, and a wrong amount is still caught', () => {
+  check(newest(), [-500, -5000, 100000, -80000], ['2026-01-02', '2026-01-03', '2026-01-15', '2026-01-20'], 'verified-running');
+  assert.equal(newest('-51.00').check.status, 'mismatch');
+});
+
+test('Unsigned debits are not "verified" by swapping the two balances', () => {
+  const r = parseStatement([page([
+    [20, ['Date', 50], ['Description', 130], ['Montant', 450, R]],
+    [14, ['Solde au 31/12/2025', 130], ['100,00', 450, R]],
+    [14, ['03/01/2026', 50], ['Achat', 130], ['30,00', 450, R]],
+    [14, ['20/01/2026', 50], ['Achat', 130], ['10,00', 450, R]],
+    [14, ['Solde au 31/01/2026', 130], ['60,00', 450, R]],
+  ])]);
+  assert.equal(r.check.status, 'mismatch');
+});
+
+const account = (name, open, day, side, amount, close) => [
+  [30, [name, 50]],
+  [14, ['Date', 50], ['Libellé', 130], ['Débit', 450, R], ['Crédit', 530, R]],
+  [14, ['Ancien solde au 31/12/2025', 130], [open, 530, R]],
+  ...(day ? [[14, [day, 50], ['OPERATION', 130], [amount, side, R]]] : []),
+  [14, ['Nouveau solde au 31/01/2026', 130], [close, 530, R]],
+];
+test('Several accounts in one PDF: each one reconciles, rows carry the account number', () => {
+  const r = parseStatement([page([...account('COMPTE COURANT', '100,00', '05/01', 450, '10,00', '90,00'), ...account('LIVRET', '500,00', '17/01', 530, '25,00', '525,00'), ...account('PEL', '40,00', null, 0, '', '40,00')])]);
+  check(r, [-1000, 2500], ['2026-01-05', '2026-01-17']);
+  assert.deepEqual(r.transactions.map(t => t.account), [1, 2]);
+  assert.match(toCSV(r), /Balance,Account\r\n.*,1\r\n.*,2\r\n$/);
+});
+test('Several accounts: an error or unread rows in one of them turns the whole file red', () => {
+  const wrong = parseStatement([page([...account('A', '100,00', '05/01', 450, '10,00', '90,00'), ...account('B', '500,00', '17/01', 530, '25,00', '526,00')])]);
+  const unread = parseStatement([page([...account('A', '100,00', '05/01', 450, '10,00', '90,00'), ...account('B', '500,00', '17/01', 530, '25,00', '525,00'), ...account('C', '40,00', null, 0, '', '70,00')])]);
+  assert.equal(wrong.check.status, 'mismatch');
+  assert.equal(unread.check.status, 'mismatch');
 });

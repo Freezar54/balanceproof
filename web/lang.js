@@ -7,6 +7,7 @@ export const FR = {
   'day/month order could not be proven, assumed DMY.': "l'ordre jour/mois n'a pas pu être prouvé, jour/mois supposé.",
   'day/month order could not be proven, assumed MDY.': "l'ordre jour/mois n'a pas pu être prouvé, mois/jour supposé.",
   'year not found in the statement, current year used.': "année absente du relevé, l'année en cours est utilisée.",
+  '{} accounts found, each one reconciles. The balances shown here are added together, and the file has an Account column.': '{} comptes trouvés, chacun tombe juste. Les soldes affichés ici sont additionnés, et le fichier a une colonne Account (compte).',
   'Free · {} of {} downloads left today': "Gratuit · {} sur {} téléchargements restants aujourd'hui",
   'Opening balance': 'Solde de départ',
   Transactions: 'Opérations',
