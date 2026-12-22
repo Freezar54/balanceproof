@@ -100,14 +100,22 @@ function lockedCard(doc) {
     el('footer', {}, form));
 }
 
-function parse(doc) {
+/** Keeps the last value per document: with 24 statements open, a new file must not read and draw the others again. */
+function memo(doc, slot, key, make) {
+  if (doc[slot]?.key !== key) doc[slot] = { key, value: make() };
+  return doc[slot].value;
+}
+
+const parse = doc => memo(doc, 'parsed', $('order').value, () => read(doc));
+function read(doc) {
   const r = parseStatement(doc.pages, { dateOrder: $('order').value });
   // a misread first or last row does not show in running balances: a scan needs both the opening and the closing balance
   if (doc.scanned && r.check.status === 'verified-running') r.check.status = 'unverified';
   return r;
 }
 
-function card(doc) {
+const card = doc => (doc.pages ? memo(doc, 'card', [$('order').value, $('fmt').value, pro].join(), () => draw(doc)) : draw(doc));
+function draw(doc) {
   const { name, pages, error } = doc;
   if (doc.locked) return lockedCard(doc);
   if (!pages && !error) return el('article', { className: 'result' }, el('header', {}, el('h3', { textContent: name }), el('span', { className: 'status unk', role: 'status', textContent: doc.count ? t('Reading the scan: page {} of {}…', doc.page, doc.count) : '…' })), el('footer'));
@@ -193,6 +201,8 @@ function render() {
 const PICTURE = /^image\/(jpeg|png|webp)$/;
 const bytes = async file => new Uint8Array(await file.arrayBuffer());
 
+let worker; // one PDF engine for all files: starting one takes longer than reading a statement
+
 /** Reads the PDF or picture into doc.pages. PDF pages without text are pictures: they go through the scan reader. */
 async function load(doc, file, password) {
   const onPage = (page, count) => { Object.assign(doc, { page, count }); render(); };
@@ -201,7 +211,7 @@ async function load(doc, file, password) {
     doc.pages = await readPicture(file, onPage);
     return;
   }
-  const pages = await extractPages(pdfjsLib, await bytes(file), password);
+  const pages = await extractPages(pdfjsLib, await bytes(file), password, worker ??= new pdfjsLib.PDFWorker({}));
   doc.locked = null;
   if (pages.flat().length >= 5 * pages.length) { doc.pages = pages; return; }
   try {
