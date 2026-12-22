@@ -81,7 +81,7 @@ button.small { font-size: 13px; padding: 4px 10px; border-radius: 999px; }
 .note { margin: 12px 20px 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; background: var(--warn-soft); color: var(--warn); }
 .note.bad { background: var(--bad-soft); color: var(--bad); }
 .note.good { background: var(--brand-soft); color: var(--brand-dark); }
-#results > .note { margin: 0 0 12px; }
+#results > .note, #old { margin: 0 0 12px; }
 .tablewrap { margin: 14px 20px 0; max-height: 380px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 12px; text-align: left; vertical-align: top; }

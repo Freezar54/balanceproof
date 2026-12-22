@@ -1,6 +1,7 @@
 // Home page texts, one block per language. HTML is allowed. Rebuild the pages with: npm run build
 export const LANGS = {
   en: {
+    old: "The converter could not start. Update your browser, or try a recent Chrome, Edge, Firefox or Safari.",
     path: '', lang: 'en', name: 'English',
     title: 'Bank statement PDF to Excel, CSV or OFX, with balance check | BalanceProof',
     desc: 'Convert bank statement PDFs from banks around the world to Excel, CSV or OFX, in your browser. Every file is checked against its own balances. Nothing is uploaded.',
@@ -38,6 +39,7 @@ export const LANGS = {
     guides: 'Guides', keep: 'Always keep your original statement · PDF reading by {pdfjs}',
   },
   es: {
+    old: "El conversor no pudo iniciarse. Actualice su navegador o pruebe con un Chrome, Edge, Firefox o Safari reciente.",
     path: 'es/', lang: 'es', name: 'Español',
     title: 'Extracto bancario PDF a Excel, CSV u OFX, con saldos comprobados | BalanceProof',
     desc: 'Convierta extractos bancarios PDF a Excel, CSV u OFX en su navegador. Cada archivo se comprueba con sus propios saldos. No se sube nada.',
@@ -74,6 +76,7 @@ export const LANGS = {
     guides: 'Guías', keep: 'Conserve siempre el extracto original · Lectura de PDF con {pdfjs}',
   },
   pt: {
+    old: "O conversor não pôde iniciar. Atualize seu navegador ou use um Chrome, Edge, Firefox ou Safari recente.",
     path: 'pt/', lang: 'pt-BR', name: 'Português',
     title: 'Extrato bancário PDF para Excel, CSV ou OFX, com saldo conferido | BalanceProof',
     desc: 'Converta extratos bancários em PDF para Excel, CSV ou OFX no seu navegador. Cada arquivo é conferido com os próprios saldos. Nada é enviado.',
@@ -110,6 +113,7 @@ export const LANGS = {
     guides: 'Guias', keep: 'Guarde sempre o extrato original · Leitura de PDF com {pdfjs}',
   },
   de: {
+    old: "Der Konverter konnte nicht starten. Aktualisieren Sie Ihren Browser oder nehmen Sie ein aktuelles Chrome, Edge, Firefox oder Safari.",
     path: 'de/', lang: 'de', name: 'Deutsch',
     title: 'Kontoauszug PDF in Excel, CSV oder OFX, mit Saldenprüfung | BalanceProof',
     desc: 'Kontoauszüge als PDF im Browser in Excel, CSV oder OFX umwandeln. Jede Datei wird mit ihren eigenen Salden geprüft. Nichts wird hochgeladen.',
@@ -146,6 +150,7 @@ export const LANGS = {
     guides: 'Anleitungen', keep: 'Bewahren Sie den Originalauszug immer auf · PDF-Anzeige mit {pdfjs}',
   },
   fr: {
+    old: "Le convertisseur n'a pas pu démarrer. Mettez votre navigateur à jour, ou essayez un Chrome, Edge, Firefox ou Safari récent.",
     path: 'fr/', lang: 'fr', name: 'Français',
     title: 'Relevé bancaire PDF en Excel, CSV ou OFX, soldes vérifiés | BalanceProof',
     desc: 'Convertissez vos relevés bancaires PDF en Excel, CSV ou OFX dans votre navigateur. Chaque fichier est contrôlé avec ses propres soldes. Rien n’est envoyé.',
