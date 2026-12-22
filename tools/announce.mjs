@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const BASE = 'https://freezar54.github.io/balanceproof/', key = '36c3827739611ae00a07b672f156956a';
 const urlList = [...readFileSync(new URL('../web/sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m => m[1]);
-const r = await fetch('https://api.indexnow.org/indexnow', {
+const r = await fetch('https://www.bing.com/indexnow', {
   method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
   body: JSON.stringify({ host: new URL(BASE).host, key, keyLocation: BASE + key + '.txt', urlList }),
 });
