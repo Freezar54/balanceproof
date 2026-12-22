@@ -1,21 +1,47 @@
 # BalanceProof
 
-Relevé bancaire PDF → Excel ou CSV, vérifié contre les soldes. Tout reste sur l'ordinateur.
+**Bank statement PDF to Excel, CSV or OFX, with proof that no row was missed.**
 
-## Lancer (sans rien coder)
-1. Double-cliquer sur `start.bat` dans ce dossier.
-2. Le navigateur s'ouvre sur http://127.0.0.1:8765/ . Une fenêtre noire reste ouverte : c'est le serveur local.
-3. Glisser un relevé PDF dans la zone, ou cliquer sur un exemple (« French statement »…).
-4. Lire le badge :
-   - vert « Verified » : solde d'ouverture + mouvements = solde de clôture, rien n'a été oublié ;
-   - rouge « Does not reconcile » : vérifier les lignes avant d'utiliser le fichier ;
-   - jaune « Not verified » : le relevé n'affiche pas de soldes à comparer.
-5. Choisir Excel (.xlsx) ou un format CSV dans « Download as », puis cliquer « Download ».
-6. Pour arrêter : fermer la fenêtre noire.
+Use it now, free and without an account: **https://freezar54.github.io/balanceproof/**
 
-Si `start.bat` affiche « Python was not found » : installer Python depuis python.org (cocher « Add to PATH »).
+![A bank statement converted to a table, with opening balance plus transactions equal to the closing balance](web/og.png)
 
-## Pour le développeur
-- `npm install` puis `npm test` (génère les relevés synthétiques dans `tests/fixtures/` et lance les tests).
-- Aucune dépendance à l'exécution hors `web/vendor/` (pdf.js, Apache-2.0).
-- Mémoire partagée entre IA : `cerveau/` (mode d'emploi dans `cerveau/LISEZMOI.md`), consignes dans `AGENTS.md`.
+## What it does
+
+- Reads a bank statement (PDF, scan or photo) and turns it into rows.
+- Adds the rows to the opening balance and compares the result with the closing balance printed on the statement. Green: it matches. Red: the exact difference is shown.
+- Exports to Excel, CSV, OFX, or CSV laid out for QuickBooks Online.
+- Reads local formats: `1,234.56`, `1.234,56`, `1 234,56`, `1,23,456.78`, day first or month first, column names in 11 languages.
+- Works in the browser. The statement is not uploaded.
+
+## Limits
+
+- Tested with made-up statements in many layouts. Your bank may use another one: check the badge, and [open an issue](https://github.com/Freezar54/balanceproof/issues/new) with the bank name only. Issues are public: never post a statement.
+- Scans and photos can be misread. They get the green badge only when both the opening and the closing balance match.
+- Latin alphabet only for now.
+
+Free: unlimited checks and 3 downloads per day. Pro removes the limit: €9 per month or €79 per year.
+
+## Guides
+
+[Statement to Excel](https://freezar54.github.io/balanceproof/bank-statement-to-excel/) ·
+[PDF to OFX](https://freezar54.github.io/balanceproof/bank-statement-pdf-to-ofx/) ·
+[PDF to QuickBooks Online](https://freezar54.github.io/balanceproof/bank-statement-pdf-to-quickbooks/) ·
+[Scans and photos](https://freezar54.github.io/balanceproof/scanned-bank-statement-to-excel/) ·
+[UK statements](https://freezar54.github.io/balanceproof/uk-bank-statement-to-csv/) ·
+[Indian statements](https://freezar54.github.io/balanceproof/indian-bank-statement-pdf-to-excel/)
+
+## For developers
+
+Plain JavaScript, no build step for the app. Bundled libraries: pdf.js and tesseract.js (both Apache-2.0).
+
+```
+npm install
+npm test             # unit tests, plus 8,000 random made-up statements
+npm run build        # home page in five languages, from tools/home.html
+npm run announce     # tells search engines about the pages (IndexNow), after publishing
+```
+
+To run it locally on Windows, double-click `start.bat` (needs Python) and open http://127.0.0.1:8765/.
+
+Notes shared between AI assistants (in French): `cerveau/`, with instructions in `AGENTS.md`.
