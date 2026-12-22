@@ -86,6 +86,7 @@
         <button class="ghost small" data-sample="us-running-balance.pdf">United States</button>
         <button class="ghost small" data-sample="india.pdf">India</button>
         <button class="ghost small" data-sample="brazil.pdf">Brazil</button>
+        <button class="ghost small" data-sample="us-scan.pdf">Scan</button>
         <button class="ghost small" data-sample="us-mismatch.pdf">With an error</button>
       </div>
     </div>
@@ -163,7 +164,7 @@
       <details><summary>The badge is red. What now?</summary><p>The totals don't match, so at least one row is wrong or missing. The difference is shown. Check the rows before importing, or <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">tell us the bank name</a> so we can fix the layout.</p></details>
       <details><summary>Can I import it into Xero, Odoo, Sage or GnuCash?</summary><p>Their help pages say they import OFX files. Pick "OFX for accounting software" under "Download as". You get one file per account, and each transaction keeps the same ID, so importing overlapping statements should not create duplicates. The files were checked with two OFX readers, not inside each program: try one statement first. <a href="bank-statement-pdf-to-ofx/">OFX guide</a></p></details>
       <details><summary>And QuickBooks?</summary><p>For QuickBooks Online, pick "QuickBooks Online (CSV)": three columns, 999 rows per file at most, as its help page asks. QuickBooks Desktop needs a QBO file made by a bank, which we do not create. <a href="bank-statement-pdf-to-quickbooks/">QuickBooks guide</a></p></details>
-      <details><summary>Does it work with scanned statements?</summary><p>Not yet. Statements downloaded from online banking are text PDFs and work. Scans and photos have no text to read. Password-protected PDFs work: type the password, it stays in your browser.</p></details>
+      <details><summary>Does it work with scanned statements?</summary><p>Yes, if the scan is a PDF, sharp and straight. It is read in your browser too, a few seconds per page. Reading an image can go wrong, so a scan only gets the green badge when the rows match both the opening and the closing balance. The PDF from your online banking is always the better choice. Password-protected PDFs work: type the password, it stays in your browser.</p></details>
     </div>
   </section>
 </main>
@@ -172,7 +173,7 @@
   <div class="wrap">
     <nav class="links" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="fr/" lang="fr" hreflang="fr">Français</a></nav>
     <nav class="links" aria-label="Guides"><a href="bank-statement-to-excel/" lang="en">Bank statement to Excel</a><a href="bank-statement-pdf-to-ofx/" lang="en">Bank statement PDF to OFX</a><a href="bank-statement-pdf-to-quickbooks/" lang="en">Bank statement PDF to QuickBooks</a><a href="private-bank-statement-converter/" lang="en">Convert without uploading</a><a href="uk-bank-statement-to-csv/" lang="en">UK bank statement to CSV</a><a href="indian-bank-statement-pdf-to-excel/" lang="en">Indian bank statement to Excel</a><a href="pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a><a href="es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a></nav>
-    BalanceProof · Always keep your original statement · PDF reading by <a href="vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
+    BalanceProof · Always keep your original statement · PDF reading by <a href="vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0), <a href="vendor/ocr/LICENSE.txt">tesseract.js</a> (Apache-2.0)</div>
 </footer>
 <script type="module" src="app.js"></script>
 </body>

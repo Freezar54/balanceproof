@@ -86,6 +86,7 @@
         <button class="ghost small" data-sample="us-running-balance.pdf">Estados Unidos</button>
         <button class="ghost small" data-sample="india.pdf">India</button>
         <button class="ghost small" data-sample="brazil.pdf">Brasil</button>
+        <button class="ghost small" data-sample="us-scan.pdf">Scan</button>
         <button class="ghost small" data-sample="us-mismatch.pdf">Con un error</button>
       </div>
     </div>
@@ -162,7 +163,7 @@
       <details><summary>¿Qué demuestra la marca verde?</summary><p>Que el saldo inicial más todos los movimientos leídos es igual al saldo final impreso, o que cada saldo intermedio coincide. Una línea que falta o mal leída rompe esa igualdad.</p></details>
       <details><summary>La marca es roja, ¿qué hago?</summary><p>Los totales no coinciden: al menos una línea falta o está mal. Se muestra la diferencia. Revise las líneas antes de importar, o <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">díganos el nombre del banco</a> para corregir el formato.</p></details>
       <details><summary>¿Puedo importarlo en Odoo, Xero, Sage o GnuCash?</summary><p>Según sus páginas de ayuda, importan archivos OFX. Elija «OFX para programas de contabilidad» en «Descargar como». Obtiene un archivo por cuenta y cada movimiento conserva el mismo identificador, así que importar extractos que se solapan no debería crear duplicados. Los archivos se comprobaron con dos lectores OFX, no dentro de cada programa: pruebe primero con un solo extracto. <a href="../bank-statement-pdf-to-ofx/" hreflang="en">Guía OFX (en inglés)</a></p></details>
-      <details><summary>¿Funciona con extractos escaneados?</summary><p>Todavía no. Hace falta el PDF descargado de su banca en línea, que contiene texto. Los PDF con contraseña sí funcionan: escríbala, se queda en su navegador.</p></details>
+      <details><summary>¿Funciona con extractos escaneados?</summary><p>Sí, si el escaneo es un PDF nítido y recto. También se lee en su navegador, en unos segundos por página. La lectura de una imagen puede fallar: por eso un escaneo solo se da por comprobado si las líneas cuadran con el saldo inicial y el final. El PDF de su banca en línea siempre es mejor opción. Los PDF con contraseña sí funcionan: escríbala, se queda en su navegador.</p></details>
     </div>
   </section>
 </main>
@@ -171,7 +172,7 @@
   <div class="wrap">
     <nav class="links" aria-label="Idioma"><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a></nav>
     <nav class="links" aria-label="Guías"><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../bank-statement-to-excel/" lang="en">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/" lang="en">Bank statement PDF to OFX</a><a href="../bank-statement-pdf-to-quickbooks/" lang="en">Bank statement PDF to QuickBooks</a><a href="../private-bank-statement-converter/" lang="en">Convert without uploading</a><a href="../uk-bank-statement-to-csv/" lang="en">UK bank statement to CSV</a><a href="../indian-bank-statement-pdf-to-excel/" lang="en">Indian bank statement to Excel</a><a href="../pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a></nav>
-    BalanceProof · Conserve siempre el extracto original · Lectura de PDF con <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
+    BalanceProof · Conserve siempre el extracto original · Lectura de PDF con <a href="../vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0), <a href="../vendor/ocr/LICENSE.txt">tesseract.js</a> (Apache-2.0)</div>
 </footer>
 <script type="module" src="../app.js"></script>
 </body>

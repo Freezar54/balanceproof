@@ -1,7 +1,10 @@
 // Translations keyed by the English texts used in app.js, license.js and parser.js. {} marks a value, in the same order in every language.
 export const TEXTS = {
   es: {
-    'This PDF has no text layer (probably a scan or photo). Scanned statements are not supported yet.': 'Este PDF no contiene texto (seguramente es un escaneo o una foto). Los extractos escaneados todavía no funcionan.',
+    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'No se encontró texto legible en este PDF. Si es un escaneo, pruebe con uno más nítido (300 ppp, recto).',
+    'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extracto se leyó de una imagen. Los saldos comprueban los importes, no las fechas ni el texto: revíselos.',
+    'The scan reader could not start. Check your connection and try again.': 'No se pudo iniciar el lector de escaneos. Compruebe su conexión y vuelva a intentarlo.',
+    'Reading the scan: page {} of {}…': 'Leyendo el escaneo: página {} de {}…',
     'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.': 'No se encontró ningún movimiento. Si el PDF contiene texto, díganos el nombre del banco para que añadamos su formato.',
     '{} amount(s) printed without a date were left out. Compare with the PDF.': '{} importe(s) sin fecha se han dejado fuera. Compare con el PDF.',
     '{} amount(s) had no debit/credit marker and were counted as credits.': '{} importe(s) sin indicación de cargo o abono se han contado como abonos.',
@@ -65,7 +68,10 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta clave de licencia no es válida, ha caducado o es de otro producto.',
   },
   pt: {
-    'This PDF has no text layer (probably a scan or photo). Scanned statements are not supported yet.': 'Este PDF não contém texto (provavelmente é uma digitalização ou foto). Extratos digitalizados ainda não funcionam.',
+    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'Nenhum texto legível foi encontrado neste PDF. Se for uma digitalização, tente uma mais nítida (300 dpi, reta).',
+    'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extrato foi lido de uma imagem. Os saldos conferem os valores, não as datas nem o texto: revise-os.',
+    'The scan reader could not start. Check your connection and try again.': 'Não foi possível iniciar o leitor de digitalizações. Verifique sua conexão e tente de novo.',
+    'Reading the scan: page {} of {}…': 'Lendo a digitalização: página {} de {}…',
     'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.': 'Nenhuma transação encontrada. Se o PDF contém texto, diga-nos o nome do banco para adicionarmos o formato.',
     '{} amount(s) printed without a date were left out. Compare with the PDF.': '{} valor(es) sem data ficaram de fora. Compare com o PDF.',
     '{} amount(s) had no debit/credit marker and were counted as credits.': '{} valor(es) sem indicação de débito ou crédito foram contados como crédito.',
@@ -129,7 +135,10 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta chave de licença é inválida, expirou ou é de outro produto.',
   },
   de: {
-    'This PDF has no text layer (probably a scan or photo). Scanned statements are not supported yet.': 'Dieses PDF enthält keinen Text (vermutlich ein Scan oder Foto). Gescannte Kontoauszüge funktionieren noch nicht.',
+    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'In diesem PDF wurde kein lesbarer Text gefunden. Falls es ein Scan ist, versuchen Sie einen schärferen (300 dpi, gerade).',
+    'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Dieser Kontoauszug wurde aus einem Bild gelesen. Die Salden prüfen die Beträge, nicht Datum oder Text: Bitte durchsehen.',
+    'The scan reader could not start. Check your connection and try again.': 'Der Scan-Leser konnte nicht gestartet werden. Bitte Verbindung prüfen und erneut versuchen.',
+    'Reading the scan: page {} of {}…': 'Scan wird gelesen: Seite {} von {}…',
     'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.': 'Keine Buchungen gefunden. Falls das PDF Text enthält, nennen Sie uns die Bank, damit wir das Format ergänzen.',
     '{} amount(s) printed without a date were left out. Compare with the PDF.': '{} Betrag/Beträge ohne Datum wurden ausgelassen. Bitte mit dem PDF vergleichen.',
     '{} amount(s) had no debit/credit marker and were counted as credits.': '{} Betrag/Beträge ohne Soll/Haben-Angabe wurden als Haben gezählt.',
@@ -193,7 +202,10 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Dieser Lizenzschlüssel ist ungültig, abgelaufen oder gehört zu einem anderen Produkt.',
   },
   fr: {
-    'This PDF has no text layer (probably a scan or photo). Scanned statements are not supported yet.': 'Ce PDF ne contient pas de texte (sans doute un scan ou une photo). Les relevés scannés ne passent pas encore.',
+    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': "Aucun texte lisible trouvé dans ce PDF. Si c'est un scan, essayez-en un plus net (300 ppp, bien droit).",
+    'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': "Ce relevé a été lu à partir d'une image. Les soldes contrôlent les montants, pas les dates ni le texte : relisez-les.",
+    'The scan reader could not start. Check your connection and try again.': "Le lecteur de scans n'a pas pu démarrer. Vérifiez votre connexion et réessayez.",
+    'Reading the scan: page {} of {}…': 'Lecture du scan : page {} sur {}…',
     'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.': 'Aucune opération trouvée. Si le PDF contient du texte, donnez-nous le nom de la banque pour que nous ajoutions sa mise en page.',
     '{} amount(s) printed without a date were left out. Compare with the PDF.': '{} montant(s) sans date laissé(s) de côté. Comparez avec le PDF.',
     '{} amount(s) had no debit/credit marker and were counted as credits.': '{} montant(s) sans indication de débit ou crédit, compté(s) en crédit.',

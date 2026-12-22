@@ -1,5 +1,6 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
+import { readScan } from './ocr.js';
 import { parseStatement, toCSV, toQuickBooks } from './parser.js';
 import { toXLSX } from './xlsx.js';
 import { toOFX, currencyOf } from './ofx.js';
@@ -12,7 +13,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', 
 const $ = id => document.getElementById(id);
 const t = translator(document.documentElement.lang);
 const store = localStorage;
-const docs = []; // { name, pages } kept so a change of options re-parses without re-reading; { name, locked: File } waits for its password
+const docs = []; // { name, pages } kept so a change of options re-parses without re-reading; { name, locked: File } waits for its password; { name, page, count } is a scan being read
 let pro = false;
 
 const el = (tag, props = {}, ...kids) => {
@@ -24,7 +25,7 @@ const money = c => (c == null ? '' : (c / 100).toLocaleString(undefined, { minim
 const signed = c => (c > 0 ? '+' : c < 0 ? '−' : '') + money(Math.abs(c));
 
 const WARN_TEXT = {
-  'no-text': 'This PDF has no text layer (probably a scan or photo). Scanned statements are not supported yet.',
+  'no-text': 'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).',
   'no-transactions': 'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.',
 };
 const warnText = w => t(...(WARN_TEXT[w.split(':')[0]] ? [WARN_TEXT[w.split(':')[0]]] : looseKey(w.replace(/^[\w-]+:\s*/, ''))));
@@ -84,7 +85,7 @@ function lockedCard(doc) {
     // months of statements often share one password: try it on every file still locked
     for (const d of docs.filter(d => d.locked)) {
       try {
-        Object.assign(d, { pages: await readPages(d.locked, password), locked: null });
+        await load(d, d.locked, password);
       } catch (err) {
         if (err?.name !== 'PasswordException') Object.assign(d, { error: t('This file could not be read as a PDF.'), locked: null });
         else if (d === doc) d.wrong = true;
@@ -98,16 +99,25 @@ function lockedCard(doc) {
     el('footer', {}, form));
 }
 
+function parse(doc) {
+  const r = parseStatement(doc.pages, { dateOrder: $('order').value });
+  // a misread first or last row does not show in running balances: a scan needs both the opening and the closing balance
+  if (doc.scanned && r.check.status === 'verified-running') r.check.status = 'unverified';
+  return r;
+}
+
 function card(doc) {
   const { name, pages, error } = doc;
   if (doc.locked) return lockedCard(doc);
+  if (!pages && !error) return el('article', { className: 'result' }, el('header', {}, el('h3', { textContent: name }), el('span', { className: 'status unk', role: 'status', textContent: doc.count ? t('Reading the scan: page {} of {}…', doc.page, doc.count) : '…' })), el('footer'));
   if (error) return el('article', { className: 'result' }, el('header', {}, el('h3', { textContent: name }), el('span', { className: 'status bad', textContent: t('Could not read') })), el('p', { className: 'note bad', textContent: error }), el('footer'));
-  const r = parseStatement(pages, { dateOrder: $('order').value });
+  const r = parse(doc);
   const [cls, label] = STATUS[r.check.status];
   const notes = [];
   if (r.check.status === 'mismatch') notes.push(el('p', { className: 'note bad', textContent: r.check.diff ? t('Off by {}. At least one row is missing or misread: check the rows before importing.', money(Math.abs(r.check.diff))) : t('Some running balances do not match: check the rows before importing.') }));
   if (r.check.status === 'unverified' && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t(r.check.runningChecked ? 'The balances do not prove every row. Compare the rows with the PDF.' : 'This statement shows no balances, so the rows could not be checked.') }));
   if (r.check.status === 'verified-running') notes.push(el('p', { className: 'note', textContent: t('No opening or closing balance found: a row missing at the very start or end would go unseen.') }));
+  if (doc.scanned && r.transactions.length) notes.push(el('p', { className: 'note', textContent: t('This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.') }));
   notes.push(...r.warnings.map(w => el('p', { className: 'note', textContent: warnText(w) })));
 
   const currency = currencyOf(pages, r.dateOrder);
@@ -158,8 +168,8 @@ function render() {
     el('span', { textContent: pro ? t('Merge all into one file') : t('Merge all into one file · Pro') }));
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
-    const all = ok.flatMap(d => parseStatement(d.pages, { dateOrder: $('order').value }).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    save('statements-merged', { transactions: all, dateOrder: parseStatement(ok[0].pages, { dateOrder: $('order').value }).dateOrder }, currencyOf(ok.flatMap(d => d.pages)));
+    const all = ok.flatMap(d => parse(d).transactions).sort((a, b) => a.date.localeCompare(b.date));
+    save('statements-merged', { transactions: all, dateOrder: parse(ok[0]).dateOrder }, currencyOf(ok.flatMap(d => d.pages)));
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: t('Clear') });
   clear.onclick = () => { docs.length = 0; render(); };
@@ -168,14 +178,30 @@ function render() {
     ...docs.map(card)] : []));
 }
 
-const readPages = async (file, password) => extractPages(pdfjsLib, new Uint8Array(await file.arrayBuffer()), password);
+const bytes = async file => new Uint8Array(await file.arrayBuffer());
+
+/** Reads the PDF into doc.pages. Pages without text are pictures: they go through the scan reader. */
+async function load(doc, file, password) {
+  const pages = await extractPages(pdfjsLib, await bytes(file), password);
+  doc.locked = null;
+  if (pages.flat().length >= 5 * pages.length) { doc.pages = pages; return; }
+  try {
+    doc.pages = await readScan(pdfjsLib, await bytes(file), password, (page, count) => { Object.assign(doc, { page, count }); render(); });
+    doc.scanned = true;
+  } catch (e) {
+    console.error(e);
+    doc.error = t('The scan reader could not start. Check your connection and try again.');
+  }
+}
 
 async function addFiles(list) {
   for (const f of list) {
+    const doc = { name: f.name };
+    docs.unshift(doc);
     try {
-      docs.unshift({ name: f.name, pages: await readPages(f) });
+      await load(doc, f);
     } catch (e) {
-      docs.unshift(e?.name === 'PasswordException' ? { name: f.name, locked: f } : { name: f.name, error: t('This file could not be read as a PDF.') });
+      Object.assign(doc, e?.name === 'PasswordException' ? { locked: f } : { error: t('This file could not be read as a PDF.') });
     }
     render();
   }
