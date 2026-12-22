@@ -124,3 +124,16 @@ Date | Description | Amount
 01/05 | RENT | -200.00`)]);
   assert.deepEqual(r.transactions.map(t => t.date), ['2024-12-20', '2025-01-05']);
 });
+for (const pay of ['-500.00', '500.00 CR']) test(`A fee without a row keeps the signs of a card and shows the exact gap (${pay})`, () => {
+  const r = parseStatement([page(['30<', '130<', '540>'], `
+Minimum Payment Due | | $40.00
+Payment Due Date | | 05/08/2026
+Previous Balance | | $500.00
+Interest Charged | | $12.00
+New Balance | | $332.50
+Date | Description | Amount
+03/20/2026 | Payment Thank You - Web | ${pay}
+03/15/2026 | GROCERY STORE | 120.50
+04/02/2026 | AIRLINE TICKET | 200.00`)]);
+  assert.deepEqual([r.card, r.check.status, Math.abs(r.check.diff), ...r.transactions.map(t => t.amount)], [true, 'mismatch', 1200, 50000, -12050, -20000]);
+});
