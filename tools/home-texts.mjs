@@ -200,6 +200,7 @@ export const FORMATS = [
 export const GUIDES = [
   ['bank-statement-to-excel/', 'Bank statement to Excel', 'en'], ['bank-statement-pdf-to-ofx/', 'Bank statement PDF to OFX', 'en'],
   ['private-bank-statement-converter/', 'Convert without uploading', 'en'], ['uk-bank-statement-to-csv/', 'UK bank statement to CSV', 'en'],
+  ['indian-bank-statement-pdf-to-excel/', 'Indian bank statement to Excel', 'en'], ['pt/extrato-bancario-pdf-para-ofx/', 'Extrato bancário PDF para OFX', 'pt'],
   ['es/extracto-bancario-pdf-excel/', 'Extracto bancario PDF a Excel', 'es'], ['de/kontoauszug-pdf-csv/', 'Kontoauszug PDF in CSV', 'de'],
   ['it/estratto-conto-pdf-excel/', 'Estratto conto PDF in Excel', 'it'], ['fr/releve-bancaire-pdf-csv/', 'Relevé bancaire PDF en CSV', 'fr'], ['fr/releve-bancaire-pdf-ofx/', 'Relevé bancaire PDF en OFX', 'fr'],
 ];
