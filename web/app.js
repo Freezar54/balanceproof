@@ -1,6 +1,7 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
 import { parseStatement, toCSV } from './parser.js';
+import { toXLSX } from './xlsx.js';
 import { FREE_PER_DAY, freeLeft, useFree, activate, isPro } from './license.js';
 import { POLAR, PRO_PRICE } from './config.js';
 
@@ -25,12 +26,17 @@ const WARN_TEXT = {
 };
 const warnText = w => WARN_TEXT[w.split(':')[0]] || w.replace(/^[\w-]+:\s*/, '');
 
-function saveCSV(name, csv) {
-  const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: name });
+/** Saves the rows in the format picked in the options: .xlsx or one of the two CSV styles. */
+function save(name, result) {
+  const fmt = $('fmt').value;
+  const [ext, type, data] = fmt === 'xlsx'
+    ? ['.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', toXLSX(result)]
+    : ['.csv', 'text/csv;charset=utf-8', toCSV(result, fmt === 'eu' ? { delimiter: ';', decimal: ',' } : {})];
+  const a = el('a', { href: URL.createObjectURL(new Blob([data], { type })), download: name + ext });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-const csvOpts = () => ($('csvfmt').value === 'eu' ? { delimiter: ';', decimal: ',' } : {});
+const fmtName = () => ($('fmt').value === 'xlsx' ? 'Excel' : 'CSV');
 
 function updatePlan() {
   const left = freeLeft(store);
@@ -72,8 +78,8 @@ function card({ name, pages, error }) {
   notes.push(...r.warnings.map(w => el('p', { className: 'note', textContent: warnText(w) })));
 
   const dl = el('button', { type: 'button', disabled: !r.transactions.length },
-    el('span', { textContent: `Download CSV · ${r.transactions.length} rows` }));
-  dl.onclick = () => download(name.replace(/\.pdf$/i, '') + '.csv', toCSV(r, csvOpts()));
+    el('span', { textContent: `Download ${fmtName()} · ${r.transactions.length} rows` }));
+  dl.onclick = () => download(name.replace(/\.pdf$/i, ''), r);
 
   const tile = (lbl, v) => el('div', { className: 'tile' }, el('span', { textContent: lbl }), el('b', { textContent: v }));
   return el('article', { className: 'result' },
@@ -95,25 +101,25 @@ function card({ name, pages, error }) {
     el('footer', {}, dl, pro ? null : el('small', { textContent: 'Free plan: counts as 1 of your daily downloads.' })));
 }
 
-function download(name, csv) {
+function download(name, result) {
   if (!pro && !useFree(store)) {
     $('keymsg').className = 'msg err';
     $('keymsg').textContent = `You have used today's ${FREE_PER_DAY} free downloads. Pro removes the limit; the free count resets tomorrow.`;
     $('pricing').scrollIntoView();
     return;
   }
-  saveCSV(name, csv);
+  save(name, result);
   updatePlan();
 }
 
 function render() {
   const ok = docs.filter(d => !d.error);
   const merge = el('button', { type: 'button', className: 'ghost', disabled: ok.length < 2, title: pro ? '' : 'Pro feature' },
-    el('span', { textContent: pro ? 'Merge all into one CSV' : 'Merge all into one CSV · Pro' }));
+    el('span', { textContent: pro ? 'Merge all into one file' : 'Merge all into one file · Pro' }));
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
     const all = ok.flatMap(d => parseStatement(d.pages, { dateOrder: $('order').value }).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    saveCSV('statements-merged.csv', toCSV({ transactions: all }, csvOpts()));
+    save('statements-merged', { transactions: all });
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: 'Clear' });
   clear.onclick = () => { docs.length = 0; render(); };
@@ -141,7 +147,7 @@ drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefau
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name))); };
-$('order').onchange = $('csvfmt').onchange = render;
+$('order').onchange = $('fmt').onchange = render;
 document.querySelectorAll('[data-sample]').forEach(b => {
   b.onclick = async () => addFiles([new File([await (await fetch('samples/' + b.dataset.sample)).blob()], b.dataset.sample)]);
 });

@@ -39,7 +39,7 @@ export function parseAmount(text) {
 // ---------- dates ----------
 const DATE_ISO = /^(\d{4})-(\d{2})-(\d{2})(?!\d)/;
 const DATE_NUM = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2}))?(?![\d.,])/;
-const DATE_DMON = /^(\d{1,2})\.?\s*([A-Za-zÀ-ÿ]{3,9})\.?(?:\s+(\d{4}))?(?![A-Za-zÀ-ÿ\d])/;
+const DATE_DMON = /^(\d{1,2})\.?\s*([A-Za-zÀ-ÿ]{3,9})\.?(?:\s+(\d{4}|\d{2}$))?(?![A-Za-zÀ-ÿ\d])/;
 const DATE_MOND = /^([A-Za-zÀ-ÿ]{3,9})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?(?!\d)/;
 
 const year4 = y => (y == null ? null : y.length === 2 ? 2000 + +y : +y);
@@ -95,14 +95,14 @@ export function buildLines(pages) {
 }
 
 const COLS = {
-  date: ['date', 'datum', 'buchungstag', 'buchung', 'date operation', 'date de l operation', 'fecha', 'data', 'posting date', 'transaction date', 'boekdatum'],
-  value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'wert', 'wertstellung', 'val'],
-  debit: ['debit', 'debits', 'withdrawal', 'withdrawals', 'paid out', 'money out', 'payments', 'soll', 'belastung', 'afschrijving', 'retrait', 'retraits', 'addebiti', 'uscite', 'cargo', 'cargos'],
-  credit: ['credit', 'credits', 'deposit', 'deposits', 'paid in', 'money in', 'haben', 'gutschrift', 'bijschrijving', 'versement', 'versements', 'accrediti', 'entrate', 'abono', 'abonos'],
+  date: ['date', 'datum', 'buchungstag', 'buchungsdatum', 'buchung', 'date operation', 'date de l operation', 'date ope', 'date oper', 'date comptable', 'fecha', 'fecha operacion', 'data', 'data operazione', 'data contabile', 'posting date', 'post date', 'date posted', 'transaction date', 'trans date', 'boekdatum'],
+  value: ['valeur', 'date valeur', 'date de valeur', 'value date', 'valuta', 'data valuta', 'valutadatum', 'fecha valor', 'wert', 'wertstellung', 'val'],
+  debit: ['debit', 'debits', 'debit euros', 'withdrawal', 'withdrawals', 'withdrawals debits', 'withdrawals subtractions', 'subtractions', 'paid out', 'money out', 'payments', 'soll', 'betrag soll', 'belastung', 'zu ihren lasten', 'lasten', 'afschrijving', 'retrait', 'retraits', 'addebiti', 'uscite', 'dare', 'cargo', 'cargos'],
+  credit: ['credit', 'credits', 'credit euros', 'deposit', 'deposits', 'deposits credits', 'deposits additions', 'additions', 'paid in', 'money in', 'haben', 'betrag haben', 'gutschrift', 'zu ihren gunsten', 'gunsten', 'bijschrijving', 'versement', 'versements', 'accrediti', 'entrate', 'avere', 'abono', 'abonos'],
   amount: ['amount', 'montant', 'betrag', 'bedrag', 'importo', 'importe', 'umsatz'],
-  balance: ['balance', 'solde', 'saldo', 'kontostand'],
+  balance: ['balance', 'running balance', 'daily balance', 'ending daily balance', 'solde', 'saldo', 'kontostand'],
 };
-const cleanHeader = t => norm(t).replace(/\(.*?\)/g, '').replace(/\b(eur|usd|gbp|chf|in)\b|[€$£:.'*]/g, ' ').replace(/\s+/g, ' ').trim();
+const cleanHeader = t => norm(t).replace(/\(.*?\)/g, '').replace(/\b(in )?(eur|usd|gbp|chf)\b|[€$£:.'*/]/g, ' ').replace(/\s+/g, ' ').trim();
 const colOf = t => { const c = cleanHeader(t); return Object.keys(COLS).find(k => COLS[k].includes(c)) || null; };
 
 function headerCols(line) {
@@ -121,9 +121,16 @@ function nearestCol(cols, cell) {
   return best;
 }
 
-const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'balance brought forward', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo inicial', 'saldo anterior'];
-const CLOSING = ['closing balance', 'ending balance', 'new balance', 'final balance', 'nouveau solde', 'solde final', 'solde de fin', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final'];
+const OPENING = ['opening balance', 'previous balance', 'beginning balance', 'starting balance', 'brought forward', 'solde precedent', 'ancien solde', 'solde initial', 'solde de debut', 'anfangssaldo', 'alter kontostand', 'alter saldo', 'saldo alt', 'vorheriger kontostand', 'beginsaldo', 'oud saldo', 'saldo iniziale', 'saldo precedente', 'saldo inicial', 'saldo anterior'];
+const CLOSING = ['closing balance', 'ending balance', 'new balance', 'final balance', 'carried forward', 'nouveau solde', 'solde final', 'solde de fin', 'endsaldo', 'neuer kontostand', 'neuer saldo', 'saldo neu', 'eindsaldo', 'nieuw saldo', 'saldo finale', 'saldo final'];
 const balanceKind = n => (OPENING.some(k => n.includes(k)) ? 'open' : CLOSING.some(k => n.includes(k)) ? 'close' : null);
+// Same wording for both ends of the statement: its place (before or after the rows) tells which one it is.
+const EITHER_BALANCE = /\bsolde (crediteur|debiteur|au|en euros)\b|\bkontostand (am|vom|per)\b|\bsaldo (al|am|per|op)\b/;
+const TOTAL = /^((sub|sous)[- ]?)?tot(al|als|aux|ale|ales|aal)\b|^(summe|gesamt)/;
+// Headings of US-style sections, where amounts carry no sign of their own.
+const SECTION_OUT = /\b(withdrawals?|subtractions|debits|checks paid|fees|purchases)\b/;
+const SECTION_IN = /\b(deposits?|additions|credits)\b/;
+const DAILY_BALANCES = /\bdaily (ending |ledger )?balances?\b/;
 
 // ---------- main ----------
 /**
@@ -131,12 +138,24 @@ const balanceKind = n => (OPENING.some(k => n.includes(k)) ? 'open' : CLOSING.so
  * Returns { transactions, opening, closing, totals, check, warnings, dateOrder }.
  */
 export function parseStatement(pages, options = {}) {
+  const strict = parseOnce(pages, options, false);
+  if (strict.check.status.startsWith('verified')) return strict;
+  // Many banks print the date once per day: retry with undated rows taking the date above. The balances decide.
+  const loose = parseOnce(pages, options, true);
+  if (loose.check.status.startsWith('verified')) return loose;
+  const left = loose.transactions.length - strict.transactions.length;
+  if (left > 0) strict.warnings.push(`undated: ${left} amount(s) printed without a date were left out. Compare with the PDF.`);
+  return strict;
+}
+
+function parseOnce(pages, options, inheritDates) {
   const warnings = [];
   const lines = buildLines(pages);
   const textItems = pages.reduce((n, p) => n + p.length, 0);
   if (textItems < 5 * Math.max(1, pages.length)) warnings.push('no-text: this PDF looks scanned (no text layer). OCR is not supported yet.');
 
   let cols = null, opening = null, closing = null, last = null;
+  let firstEither = null, lastEither = null, curDate = null, section = 0, skipping = false;
   const rows = [];
   const fullDates = []; // dates printed with a year anywhere (period, balances): anchor the statement's year
 
@@ -151,7 +170,10 @@ export function parseStatement(pages, options = {}) {
       if (h) { cols = h; last = null; continue; }
     }
 
-    const kind = balanceKind(n);
+    const hasAmount = line.cells.some(c => parseAmount(c.text));
+    if (!d && !hasAmount && DAILY_BALANCES.test(n)) { skipping = true; last = null; continue; }
+
+    const kind = balanceKind(n) || (!d && EITHER_BALANCE.test(n) ? 'either' : null);
     if (kind) {
       const amts = line.cells.map(c => ({ c, a: parseAmount(c.text) })).filter(v => v.a);
       if (amts.length) {
@@ -161,16 +183,34 @@ export function parseStatement(pages, options = {}) {
         const v = neg ? -a.cents : a.cents;
         if (kind === 'open' && opening == null) opening = v;
         if (kind === 'close') closing = v;
+        if (kind === 'either') { if (rows.length) lastEither = v; else firstEither = v; }
+        if (kind !== 'open') curDate = null;
       }
       last = null;
       continue;
     }
 
-    if (d) {
-      const row = { page: line.page, date: d, value: null, desc: [], cents: null, sign: 0, balance: null, descX: null };
+    if (!d && !hasAmount && !(last && last.descX != null && line.cells[0].x >= last.descX - 5)) {
+      const s = SECTION_OUT.test(n) ? -1 : SECTION_IN.test(n) ? 1 : 0;
+      if (s && n.length <= 60) { section = s; skipping = false; last = null; continue; }
+      const booked = /^buchungsdatum:?\s*(.+)$/i.exec(line.text);
+      if (booked && matchDate(booked[1])) { curDate = matchDate(booked[1]); last = null; continue; }
+    }
+    if (skipping && (d || hasAmount)) { last = null; continue; }
+    if (TOTAL.test(n) && !d) { curDate = null; last = null; continue; }
+
+    // an undated row needs exactly one amount, right under a money column
+    const moneyCells = !d && inheritDates && curDate && cols ? line.cells.filter(c => {
+      const col = parseAmount(c.text) && nearestCol(cols, c);
+      return col && ['debit', 'credit', 'amount'].includes(col.kind) && Math.max(col.x - c.x2, c.x - col.x2) <= 40;
+    }) : [];
+    const undated = moneyCells.length === 1;
+
+    if (d || undated) {
+      const row = { page: line.page, date: d || curDate, section, value: null, desc: [], cents: null, sign: 0, balance: null, descX: null };
       line.cells.forEach((cell, i) => {
         let text = cell.text;
-        if (i === 0) { text = text.slice(d.len).trim(); if (!text) return; }
+        if (i === 0 && d) { text = text.slice(d.len).trim(); if (!text) return; }
         const col = cols && nearestCol(cols, cell);
         const amt = parseAmount(text);
         const asDate = matchDate(text);
@@ -184,7 +224,7 @@ export function parseStatement(pages, options = {}) {
           return;
         }
         if (!cols && asDate && asDate.len === text.length && !row.amts && !row.desc.length && !row.value) { row.value = asDate; return; }
-        if (row.descX == null) row.descX = i === 0 ? cell.x + 20 : cell.x;
+        if (row.descX == null) row.descX = i === 0 && d ? cell.x + 20 : cell.x;
         row.desc.push(text);
       });
       if (row.amts) { // no header: "amount [balance]"
@@ -194,6 +234,7 @@ export function parseStatement(pages, options = {}) {
         if (a.length >= 2) row.balance = a[a.length - 1].sign < 0 ? -a[a.length - 1].cents : a[a.length - 1].cents;
         delete row.amts;
       }
+      if (d) curDate = d;
       if (row.cents == null) { last = null; continue; }
       row.lastY = line.y;
       rows.push(row);
@@ -202,12 +243,14 @@ export function parseStatement(pages, options = {}) {
     }
 
     // description continuation: no date, no amount, just below the previous row, aligned with its text
-    const hasAmount = line.cells.some(c => parseAmount(c.text));
     if (last && !hasAmount && line.page === last.page && last.lastY - line.y < 18 && line.cells[0].x >= (last.descX ?? 0) - 5) {
       last.desc.push(line.text);
       last.lastY = line.y;
     } else last = null;
   }
+
+  opening ??= firstEither;
+  closing ??= lastEither;
 
   // ---- date order and years
   let order = options.dateOrder && options.dateOrder !== 'auto' ? options.dateOrder : null;
@@ -263,6 +306,7 @@ export function parseStatement(pages, options = {}) {
     if (r.balance != null) prevBal = r.balance;
     else if (prevBal != null && r.sign !== 0) prevBal += r.sign * r.cents;
   }
+  for (const r of rows) if (r.sign === 0) r.sign = r.section;
   const hasMinus = rows.some(r => r.sign < 0), hasPlus = rows.some(r => r.sign > 0);
   const unsigned = rows.filter(r => r.sign === 0);
   if (unsigned.length) {
