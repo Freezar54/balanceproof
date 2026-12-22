@@ -1,7 +1,7 @@
 // Translations keyed by the English texts used in app.js, license.js and parser.js. {} marks a value, in the same order in every language.
 export const TEXTS = {
   es: {
-    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'No se encontró texto legible en este PDF. Si es un escaneo, pruebe con uno más nítido (300 ppp, recto).',
+    'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'No se encontró texto legible en este archivo. Si es un escaneo, pruebe con uno más nítido (300 ppp, recto).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extracto se leyó de una imagen. Los saldos comprueban los importes, no las fechas ni el texto: revíselos.',
     'The scan reader could not start. Check your connection and try again.': 'No se pudo iniciar el lector de escaneos. Compruebe su conexión y vuelva a intentarlo.',
     'Reading the scan: page {} of {}…': 'Leyendo el escaneo: página {} de {}…',
@@ -57,7 +57,7 @@ export const TEXTS = {
     'Password needed': 'Falta la contraseña',
     'PDF password': 'Contraseña del PDF',
     'Open': 'Abrir',
-    'This file could not be read as a PDF.': 'Este archivo no se pudo leer como PDF.',
+    'This file could not be read as a PDF or a picture.': 'No se pudo leer este archivo como PDF ni como imagen.',
     '€9/month or €79/year': '9 €/mes o 79 €/año',
     'Pro launches soon': 'Pro llegará pronto',
     'Checking…': 'Comprobando…',
@@ -68,7 +68,7 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta clave de licencia no es válida, ha caducado o es de otro producto.',
   },
   pt: {
-    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'Nenhum texto legível foi encontrado neste PDF. Se for uma digitalização, tente uma mais nítida (300 dpi, reta).',
+    'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'Nenhum texto legível foi encontrado neste arquivo. Se for uma digitalização, tente uma mais nítida (300 dpi, reta).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Este extrato foi lido de uma imagem. Os saldos conferem os valores, não as datas nem o texto: revise-os.',
     'The scan reader could not start. Check your connection and try again.': 'Não foi possível iniciar o leitor de digitalizações. Verifique sua conexão e tente de novo.',
     'Reading the scan: page {} of {}…': 'Lendo a digitalização: página {} de {}…',
@@ -124,7 +124,7 @@ export const TEXTS = {
     'Password needed': 'Senha necessária',
     'PDF password': 'Senha do PDF',
     'Open': 'Abrir',
-    'This file could not be read as a PDF.': 'Este arquivo não pôde ser lido como PDF.',
+    'This file could not be read as a PDF or a picture.': 'Não foi possível ler este arquivo como PDF nem como imagem.',
     '€9/month or €79/year': '€ 9/mês ou € 79/ano',
     'Pro launches soon': 'Pro em breve',
     'Checking…': 'Verificando…',
@@ -135,7 +135,7 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Esta chave de licença é inválida, expirou ou é de outro produto.',
   },
   de: {
-    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': 'In diesem PDF wurde kein lesbarer Text gefunden. Falls es ein Scan ist, versuchen Sie einen schärferen (300 dpi, gerade).',
+    'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': 'In dieser Datei wurde kein lesbarer Text gefunden. Falls es ein Scan ist, versuchen Sie einen schärferen (300 dpi, gerade).',
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': 'Dieser Kontoauszug wurde aus einem Bild gelesen. Die Salden prüfen die Beträge, nicht Datum oder Text: Bitte durchsehen.',
     'The scan reader could not start. Check your connection and try again.': 'Der Scan-Leser konnte nicht gestartet werden. Bitte Verbindung prüfen und erneut versuchen.',
     'Reading the scan: page {} of {}…': 'Scan wird gelesen: Seite {} von {}…',
@@ -191,7 +191,7 @@ export const TEXTS = {
     'Password needed': 'Passwort nötig',
     'PDF password': 'PDF-Passwort',
     'Open': 'Öffnen',
-    'This file could not be read as a PDF.': 'Diese Datei konnte nicht als PDF gelesen werden.',
+    'This file could not be read as a PDF or a picture.': 'Diese Datei konnte weder als PDF noch als Bild gelesen werden.',
     '€9/month or €79/year': '9 €/Monat oder 79 €/Jahr',
     'Pro launches soon': 'Pro kommt bald',
     'Checking…': 'Wird geprüft…',
@@ -202,7 +202,7 @@ export const TEXTS = {
     'This license key is not valid, has expired, or is for another product.': 'Dieser Lizenzschlüssel ist ungültig, abgelaufen oder gehört zu einem anderen Produkt.',
   },
   fr: {
-    'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).': "Aucun texte lisible trouvé dans ce PDF. Si c'est un scan, essayez-en un plus net (300 ppp, bien droit).",
+    'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).': "Aucun texte lisible trouvé dans ce fichier. Si c'est un scan, essayez-en un plus net (300 ppp, bien droit).",
     'This statement was read from an image. The balances check the amounts, not the dates or the text: look them over.': "Ce relevé a été lu à partir d'une image. Les soldes contrôlent les montants, pas les dates ni le texte : relisez-les.",
     'The scan reader could not start. Check your connection and try again.': "Le lecteur de scans n'a pas pu démarrer. Vérifiez votre connexion et réessayez.",
     'Reading the scan: page {} of {}…': 'Lecture du scan : page {} sur {}…',
@@ -258,7 +258,7 @@ export const TEXTS = {
     'Password needed': 'Mot de passe requis',
     'PDF password': 'Mot de passe du PDF',
     'Open': 'Ouvrir',
-    'This file could not be read as a PDF.': "Ce fichier n'a pas pu être lu comme un PDF.",
+    'This file could not be read as a PDF or a picture.': "Ce fichier n'a pas pu être lu, ni comme PDF ni comme image.",
     '€9/month or €79/year': '9 €/mois ou 79 €/an',
     'Pro launches soon': 'Pro arrive bientôt',
     'Checking…': 'Vérification…',

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Scanned bank statement to Excel, read in your browser | BalanceProof</title>
+<meta name="description" content="Turn a scanned or photographed bank statement into Excel or CSV. The image is read in your browser, not uploaded, and the amounts are checked against the balances.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/scanned-bank-statement-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/scanned-bank-statement-to-excel/">
+<meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Scanned bank statement to Excel, read in your browser | BalanceProof">
+<meta property="og:description" content="Turn a scanned or photographed bank statement into Excel or CSV. The image is read in your browser, not uploaded, and the amounts are checked against the balances.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Scanned bank statement to Excel</h1>
+<p class="lead">Only have the statement on paper, or as a photo? BalanceProof reads the image in your browser, turns it into rows, then checks the amounts against the balances printed on the page.</p>
+<div class="cta"><a class="btn" href="../">Convert a scan, free</a><a class="btn ghost" href="../#how">How it works</a></div>
+
+<h2>Why the balance check matters more with a scan</h2>
+<p>Reading text from an image (OCR) goes wrong now and then: a 3 becomes an 8, a decimal point disappears, a faint line is skipped. In a spreadsheet, nothing shows it. Adding up the rows does: if one amount is wrong, the total no longer matches the closing balance.</p>
+<p>So a scan gets the green badge only when the opening balance plus every row equals the closing balance. If either balance is missing, the page says "Not verified", even when everything looks right.</p>
+
+<h2>Steps</h2>
+<ol>
+<li>Scan the statement as PDF, JPG or PNG. 300 dpi, black text on white, page straight.</li>
+<li>Open <a href="../">BalanceProof</a> and drop the file on the page. Count a few seconds per page. The first time, about 7 MB are downloaded to read images.</li>
+<li>Read the badge. Red shows by how much the rows are off.</li>
+<li>Look over the dates and descriptions. The balances cannot check those.</li>
+<li>Download as Excel, CSV, OFX or QuickBooks Online CSV.</li>
+</ol>
+
+<h2>How to get a better result</h2>
+<ul>
+<li><strong>Look for the original PDF first.</strong> Many banks keep past statements in online banking. A text PDF is read exactly, a scan is not.</li>
+<li><strong>Use a scanner or a scanning app</strong> rather than a plain photo. It flattens the page.</li>
+<li><strong>With a photo</strong>, stand right above the page, fill the frame, and take one page per photo. Each photo is treated as one statement: for several pages, make a single PDF.</li>
+<li><strong>Not supported:</strong> handwriting, HEIC photos, pages photographed at an angle, statements that are not in the Latin alphabet.</li>
+</ul>
+
+<h2>What we measured</h2>
+<p>We made 160 fake statements, tilted them slightly and added noise, as a scanner would. 84% were read without a single wrong amount. None of the others received the green badge. These were made-up statements, not real scans, so your results will differ.</p>
+
+<h2>The image stays on your computer</h2>
+<p>The reader runs inside the page. Neither the scan nor the text is sent anywhere. Checks are unlimited and free, with 3 downloads per day. Pro removes the limit for €9 per month or €79 per year.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../bank-statement-pdf-to-ofx/">Bank statement PDF to OFX</a><a href="../bank-statement-pdf-to-quickbooks/">Bank statement PDF to QuickBooks</a><a href="../scanned-bank-statement-to-excel/">Scanned bank statement to Excel</a><a href="../fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="../indian-bank-statement-pdf-to-excel/">Indian bank statement to Excel</a><a href="../pt/extrato-bancario-pdf-para-ofx/" lang="pt">Extrato bancário PDF para OFX</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>

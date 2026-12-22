@@ -30,4 +30,4 @@ Site statique qui convertit un relevé bancaire PDF en Excel ou CSV et vérifie 
 - [[les-soldes-decident]]
 
 ## Limites connues
-- PDF scannés lus dans le navigateur (`web/ocr.js`, tesseract.js, modèle anglais). « Vérifié » seulement si solde de départ et de fin correspondent. Pas de photos JPG/PNG.
+- PDF scannés lus dans le navigateur (`web/ocr.js`, tesseract.js, modèle anglais). « Vérifié » seulement si solde de départ et de fin correspondent. Photos JPG/PNG/WebP acceptées, une page par fichier.
