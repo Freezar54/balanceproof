@@ -470,6 +470,33 @@ function parseOnce(pages, options, inheritDates, lines, allLines) {
   return { transactions, opening, closing, totals: { credits, debits, net, count: transactions.length }, check, warnings, dateOrder: order };
 }
 
+// ---------- several statements ----------
+/**
+ * list: [{ name, result }]. A statement opens at the balance where the previous one closed: finds a missing or doubled month.
+ * -> { linked: true when all follow each other, breaks: [{ name, opening }], copies: [[name, sameAs]] }
+ */
+export function linkStatements(list) {
+  const seen = new Map(), copies = [], known = [];
+  for (const { name, result: r } of list) {
+    const t = r.transactions;
+    if (!t.length) continue;
+    const key = JSON.stringify([r.opening, r.closing, ...t.map(x => [x.date, x.amount, x.description])]);
+    if (seen.has(key)) { copies.push([name, seen.get(key)]); continue; }
+    seen.set(key, name);
+    const opening = r.opening ?? (t[0].balance == null ? null : t[0].balance - t[0].amount), closing = r.closing ?? t.at(-1).balance;
+    if (!r.closings && opening != null && closing != null) known.push({ name, opening, closing, from: t.reduce((a, x) => (x.date < a ? x.date : a), t[0].date) });
+  }
+  known.sort((a, b) => a.from.localeCompare(b.from));
+  const free = [], breaks = []; // free: statements that nothing follows yet, so two accounts can be mixed
+  for (const s of known) {
+    const i = free.findLastIndex(p => p.closing === s.opening);
+    if (i >= 0) free.splice(i, 1);
+    else if (free.length) breaks.push({ name: s.name, opening: s.opening });
+    free.push(s);
+  }
+  return { linked: known.length > 1 && known.length === seen.size && !breaks.length, breaks, copies };
+}
+
 // ---------- export ----------
 const fmt = (cents, dec) => (cents == null ? '' : (cents < 0 ? '-' : '') + (Math.abs(cents) / 100).toFixed(2).replace('.', dec));
 

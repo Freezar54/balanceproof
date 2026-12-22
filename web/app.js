@@ -1,7 +1,7 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
 import { readScan, readPicture } from './ocr.js';
-import { parseStatement, toCSV, toQuickBooks } from './parser.js';
+import { parseStatement, toCSV, toQuickBooks, linkStatements } from './parser.js';
 import { toXLSX } from './xlsx.js';
 import { toOFX, currencyOf } from './ofx.js';
 import { FREE_PER_DAY, freeLeft, useFree, activate, isPro } from './license.js';
@@ -162,6 +162,17 @@ function download(name, result, currency) {
   updatePlan();
 }
 
+/** Notes about the statements as a series: a month missing or dropped twice. */
+function links(ok) {
+  const { linked, breaks, copies } = linkStatements(ok.map(d => ({ name: d.name, result: parse(d) })));
+  const note = (cls, text) => el('p', { className: 'note ' + cls, textContent: text });
+  return [
+    ...copies.map(([a, b]) => note('bad', t('{} has the same rows as {}. Merging would count them twice.', a, b))),
+    ...breaks.map(b => note('', t('{} opens at {}, but no earlier file here closes at that balance. A statement may be missing before it, or it is another account.', b.name, money(b.opening)))),
+    linked ? note('good', t('✓ These statements follow each other: each one opens at the balance where the previous one closed.')) : null,
+  ].filter(Boolean);
+}
+
 function render() {
   const ok = docs.filter(d => d.pages);
   const merge = el('button', { type: 'button', className: 'ghost', disabled: ok.length < 2, title: pro ? '' : t('Pro feature') },
@@ -175,7 +186,7 @@ function render() {
   clear.onclick = () => { docs.length = 0; render(); };
   $('results').replaceChildren(...(docs.length ? [
     el('div', { className: 'results-bar' }, el('h2', { textContent: t(docs.length > 1 ? '{} statements' : '{} statement', docs.length) }), el('div', { className: 'samples' }, merge, clear)),
-    ...docs.map(card)] : []));
+    ...links(ok), ...docs.map(card)] : []));
 }
 
 const PICTURE = /^image\/(jpeg|png|webp)$/;
