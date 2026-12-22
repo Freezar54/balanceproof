@@ -12,7 +12,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', 
 const $ = id => document.getElementById(id);
 const t = translator(document.documentElement.lang);
 const store = localStorage;
-const docs = []; // { name, pages } kept so a change of options re-parses without re-reading
+const docs = []; // { name, pages } kept so a change of options re-parses without re-reading; { name, locked: File } waits for its password
 let pro = false;
 
 const el = (tag, props = {}, ...kids) => {
@@ -73,7 +73,33 @@ const STATUS = {
   unverified: ['unk', t('? Not verified')],
 };
 
-function card({ name, pages, error }) {
+/** Protected PDF: asks for its password, which is used here and never stored or sent. */
+function lockedCard(doc) {
+  const input = el('input', { type: 'password', required: true, autocomplete: 'off', ariaLabel: t('PDF password') });
+  const form = el('form', { className: 'keyform' }, input, el('button', { textContent: t('Open') }));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const password = input.value;
+    // months of statements often share one password: try it on every file still locked
+    for (const d of docs.filter(d => d.locked)) {
+      try {
+        Object.assign(d, { pages: await readPages(d.locked, password), locked: null });
+      } catch (err) {
+        if (err?.name !== 'PasswordException') Object.assign(d, { error: t('This file could not be read as a PDF.'), locked: null });
+        else if (d === doc) d.wrong = true;
+      }
+    }
+    render();
+  };
+  return el('article', { className: 'result' },
+    el('header', {}, el('h3', { textContent: doc.name }), el('span', { className: 'status unk', textContent: t('Password needed') })),
+    el('p', { className: 'note' + (doc.wrong ? ' bad' : ''), textContent: t(doc.wrong ? 'Wrong password. Try again.' : 'This PDF is password-protected. Type its password to read it: it stays in your browser.') }),
+    el('footer', {}, form));
+}
+
+function card(doc) {
+  const { name, pages, error } = doc;
+  if (doc.locked) return lockedCard(doc);
   if (error) return el('article', { className: 'result' }, el('header', {}, el('h3', { textContent: name }), el('span', { className: 'status bad', textContent: t('Could not read') })), el('p', { className: 'note bad', textContent: error }), el('footer'));
   const r = parseStatement(pages, { dateOrder: $('order').value });
   const [cls, label] = STATUS[r.check.status];
@@ -121,7 +147,7 @@ function download(name, result, currency) {
 }
 
 function render() {
-  const ok = docs.filter(d => !d.error);
+  const ok = docs.filter(d => d.pages);
   const merge = el('button', { type: 'button', className: 'ghost', disabled: ok.length < 2, title: pro ? '' : t('Pro feature') },
     el('span', { textContent: pro ? t('Merge all into one file') : t('Merge all into one file · Pro') }));
   merge.onclick = () => {
@@ -136,12 +162,14 @@ function render() {
     ...docs.map(card)] : []));
 }
 
+const readPages = async (file, password) => extractPages(pdfjsLib, new Uint8Array(await file.arrayBuffer()), password);
+
 async function addFiles(list) {
   for (const f of list) {
     try {
-      docs.unshift({ name: f.name, pages: await extractPages(pdfjsLib, new Uint8Array(await f.arrayBuffer())) });
+      docs.unshift({ name: f.name, pages: await readPages(f) });
     } catch (e) {
-      docs.unshift({ name: f.name, error: e?.name === 'PasswordException' ? t('This PDF is password-protected. Open it, print it to a new PDF without a password, then try again.') : t('This file could not be read as a PDF.') });
+      docs.unshift(e?.name === 'PasswordException' ? { name: f.name, locked: f } : { name: f.name, error: t('This file could not be read as a PDF.') });
     }
     render();
   }
