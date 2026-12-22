@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convert a UK bank statement PDF to CSV or Excel | BalanceProof</title>
+<meta name="description" content="Convert a UK bank statement PDF (Paid in, Paid out, Balance) to Excel or CSV in your browser. Undated lines get the right date, and the balances are checked.">
+<link rel="canonical" href="https://freezar54.github.io/balanceproof/uk-bank-statement-to-csv/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freezar54.github.io/balanceproof/uk-bank-statement-to-csv/">
+<meta property="og:title" content="Convert a UK bank statement PDF to CSV or Excel | BalanceProof">
+<meta property="og:description" content="Convert a UK bank statement PDF (Paid in, Paid out, Balance) to Excel or CSV in your browser. Undated lines get the right date, and the balances are checked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6b4f"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BalanceProof</a>
+    <a href="../#pricing">Pricing</a>
+  </div>
+</header>
+<main class="wrap article">
+<p class="eyebrow">Guide</p>
+<h1>Convert a UK bank statement PDF to CSV or Excel</h1>
+<p class="lead">UK statements have a habit that breaks copy-paste: the date is often printed once, then several payments follow without one. BalanceProof gives each payment its date, and checks the result against the balances on the statement.</p>
+<div class="cta"><a class="btn" href="../">Convert a statement, free</a><a class="btn ghost" href="../#how">How it works</a></div>
+
+<h2>What it reads</h2>
+<ul>
+<li><strong>Paid out / Paid in, Money out / Money in, Withdrawals / Deposits.</strong> Money out becomes negative, money in positive.</li>
+<li><strong>One date for several payments.</strong> Lines without a date take the date printed above them.</li>
+<li><strong>One balance per day.</strong> Each printed balance is compared with the running total.</li>
+<li><strong>Balance brought forward and carried forward.</strong> They are used as the opening and closing balances, not counted as payments.</li>
+</ul>
+
+<h2>Steps</h2>
+<ol>
+<li>Download the statement as a PDF from your online banking. Scans and photos do not work yet.</li>
+<li>Open <a href="../">BalanceProof</a> and drop the PDF on the page.</li>
+<li>Read the badge. Green means the opening balance plus every payment equals the closing balance.</li>
+<li>Pick Excel or CSV and download.</li>
+</ol>
+
+<h2>Which UK banks work?</h2>
+<p>It reads column layouts, not a fixed list of banks. These layouts were tested with synthetic statements, not with real ones from every bank. If the badge is red or lines are missing, <a href="https://github.com/Freezar54/balanceproof/issues/new">tell us the bank name</a>. That page is public, so never post the statement.</p>
+
+<h2>Your statement stays on your computer</h2>
+<p>The PDF is read by your browser and is not uploaded. Checks are unlimited and free, with 3 downloads per day. Pro removes the limit for €9 per month or €79 per year.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="links"><a href="../bank-statement-to-excel/">Bank statement to Excel</a><a href="../private-bank-statement-converter/">Convert without uploading</a><a href="../fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="../de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="../uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="../es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="../it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a></nav>
+    BalanceProof · Always keep your original statement
+  </div>
+</footer>
+</body>
+</html>
