@@ -45,5 +45,3 @@ npm run announce     # tells search engines about the pages (IndexNow), after pu
 ```
 
 To run it locally on Windows, double-click `start.bat` (needs Python) and open http://127.0.0.1:8765/.
-
-Notes shared between AI assistants (in French): `cerveau/`, with instructions in `AGENTS.md`.
