@@ -73,6 +73,37 @@ export async function makeAll() {
   await make('us-running-balance.pdf', us('$4,303.67'));
   await make('us-mismatch.pdf', us('$4,303.76'));
 
+  // --- India: Withdrawal Amt. | Deposit Amt. | Closing Balance, lakh grouping, two-digit years, running balance
+  await make('india.pdf', [[
+    { y: 800, cells: [['EXAMPLE BANK LTD - Statement of account (INR)', 40]] },
+    { y: 785, cells: [['From: 01/04/2026  To: 30/04/2026', 40]] },
+    ...stack(740, [
+      [['Date', 40], ['Narration', 95], ['Chq./Ref.No.', 235], ['Value Dt', 315], ['Withdrawal Amt.', 430, 'right'], ['Deposit Amt.', 495, 'right'], ['Closing Balance', 565, 'right']],
+      [['01/04/26', 40], ['UPI-GROCERY STORE', 95], ['609112345678', 235], ['01/04/26', 315], ['1,250.00', 430, 'right'], ['1,48,750.00', 565, 'right']],
+      [['07/04/26', 40], ['NEFT CR-ACME LTD', 95], ['N105260012345', 235], ['07/04/26', 315], ['2,00,000.00', 495, 'right'], ['3,48,750.00', 565, 'right']],
+      [['INVOICE 114', 95]],
+      [['15/04/26', 40], ['OFFICE RENT', 95], ['609198765432', 235], ['15/04/26', 315], ['45,000.00', 430, 'right'], ['3,03,750.00', 565, 'right']],
+      [['22/04/26', 40], ['ELECTRICITY BILL', 95], ['609255512345', 235], ['22/04/26', 315], ['3,420.50', 430, 'right'], ['3,00,329.50', 565, 'right']],
+      [['30/04/26', 40], ['INTEREST PAID', 95], ['30/04/26', 315], ['812.00', 495, 'right'], ['3,01,141.50', 565, 'right']],
+    ]),
+  ]]);
+
+  // --- Brazil: one "Valor" column with D or C, balance of the day on its own line
+  await make('brazil.pdf', [[
+    { y: 800, cells: [['BANCO EXEMPLO - Extrato de conta corrente', 40]] },
+    { y: 785, cells: [['Período: 01/04/2026 a 30/04/2026', 40]] },
+    ...stack(740, [
+      [['Data', 40], ['Histórico', 110], ['Documento', 300], ['Valor R$', 460, 'right'], ['Saldo R$', 555, 'right']],
+      [['SALDO ANTERIOR', 110], ['4.200,00 C', 555, 'right']],
+      [['02/04/2026', 40], ['PIX RECEBIDO CLIENTE ALFA', 110], ['104512', 300], ['2.500,00 C', 460, 'right']],
+      [['02/04/2026', 40], ['PAGAMENTO DE BOLETO', 110], ['104513', 300], ['380,90 D', 460, 'right']],
+      [['02/04/2026', 40], ['SALDO DO DIA', 110], ['6.319,10 C', 555, 'right']],
+      [['10/04/2026', 40], ['ALUGUEL', 110], ['104871', 300], ['1.850,00 D', 460, 'right'], ['4.469,10 C', 555, 'right']],
+      [['28/04/2026', 40], ['TARIFA PACOTE', 110], ['105220', 300], ['39,90 D', 460, 'right'], ['4.429,20 C', 555, 'right']],
+      [['SALDO FINAL', 110], ['4.429,20 C', 555, 'right']],
+    ]),
+  ]]);
+
   // --- German: Buchungstag | Wert | Verwendungszweck | Betrag, signed amounts with full dates
   await make('de-signed.pdf', [[
     { y: 800, cells: [['Beispielbank - Kontoauszug 1/2026', 50]] },

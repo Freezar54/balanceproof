@@ -100,6 +100,14 @@ test('password-protected PDF: refused without the right password, read with it',
   assert.equal(parseStatement(await read('demo-1234')).check.status, 'verified');
 });
 
+test('samples offered on the home page: India and Brazil', async () => {
+  const india = await load('india.pdf'), brazil = await load('brazil.pdf');
+  assert.deepEqual(pick(india).map(t => t[2]), [-125000, 20000000, -4500000, -342050, 81200]);
+  assert.equal(india.check.status, 'verified-running');
+  assert.deepEqual(pick(brazil).map(t => t[2]), [250000, -38090, -185000, -3990]);
+  assert.equal(brazil.check.status, 'verified');
+});
+
 test('CSV: European format, quoting, formula injection neutralised', async () => {
   const r = await load('fr-debit-credit.pdf');
   const csv = toCSV(r, { delimiter: ';', decimal: ',' });

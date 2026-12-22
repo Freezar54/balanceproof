@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Statements never leave the device: the only allowed outside call is license-key checking. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; connect-src 'self' blob: data: https://api.polar.sh; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>BalanceProof: bank statement PDF to Excel or CSV, checked against your balances</title>
-<meta name="description" content="Convert bank statement PDFs to Excel or CSV in your browser. Every file is reconciled against the opening and closing balances. Nothing is uploaded.">
+<title>Bank statement PDF to Excel, CSV or OFX, with balance check | BalanceProof</title>
+<meta name="description" content="Convert bank statement PDFs from banks around the world to Excel, CSV or OFX, in your browser. Every file is checked against its own balances. Nothing is uploaded.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="google-site-verification" content="vY2_RDf-FHpOAz6UGuM8OVkslW6ee4qbApY3wGO0ew8">
 <link rel="canonical" href="https://freezar54.github.io/balanceproof/">
 <link rel="alternate" hreflang="en" href="https://freezar54.github.io/balanceproof/">
+<link rel="alternate" hreflang="es" href="https://freezar54.github.io/balanceproof/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://freezar54.github.io/balanceproof/pt/">
+<link rel="alternate" hreflang="de" href="https://freezar54.github.io/balanceproof/de/">
 <link rel="alternate" hreflang="fr" href="https://freezar54.github.io/balanceproof/fr/">
+<link rel="alternate" hreflang="x-default" href="https://freezar54.github.io/balanceproof/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freezar54.github.io/balanceproof/">
 <meta property="og:image" content="https://freezar54.github.io/balanceproof/og.png">
@@ -19,9 +23,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A bank statement converted to a table, with opening balance plus transactions equal to the closing balance">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="BalanceProof: bank statement PDF to Excel or CSV, checked against your balances">
-<meta property="og:description" content="Convert bank statement PDFs to Excel or CSV in your browser. Every file is reconciled against the opening and closing balances. Nothing is uploaded.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BalanceProof","url":"https://freezar54.github.io/balanceproof/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"Converts text-based bank statement PDFs to Excel or CSV in the browser and checks the result against the statement's opening and closing balances.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"EUR","name":"Pro monthly"},{"@type":"Offer","price":"79","priceCurrency":"EUR","name":"Pro yearly"}]}</script>
+<meta property="og:title" content="Bank statement PDF to Excel, CSV or OFX, with balance check | BalanceProof">
+<meta property="og:description" content="Convert bank statement PDFs from banks around the world to Excel, CSV or OFX, in your browser. Every file is checked against its own balances. Nothing is uploaded.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BalanceProof","url":"https://freezar54.github.io/balanceproof/","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"Convert bank statement PDFs from banks around the world to Excel, CSV or OFX, in your browser. Every file is checked against its own balances. Nothing is uploaded.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"EUR","name":"Pro monthly"},{"@type":"Offer","price":"79","priceCurrency":"EUR","name":"Pro yearly"}]}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,7 +38,7 @@
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="fr/" lang="fr">Français</a>
+    <details class="langs"><summary aria-label="Language: English">English</summary><div><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="fr/" lang="fr" hreflang="fr">Français</a></div></details>
     <a id="plan" class="chip" href="#pricing">Free</a>
   </div>
 </header>
@@ -42,13 +46,13 @@
 <main>
   <section class="wrap hero">
     <div>
-      <p class="eyebrow">For bookkeepers, freelancers and small businesses</p>
-      <h1>Bank statement PDF to Excel or CSV, <span>with proof nothing was missed.</span></h1>
-      <p class="lead">Every conversion is reconciled against the statement's own opening and closing balances. If a line is missing or misread, you see it before it reaches your books.</p>
+      <p class="eyebrow">For bookkeepers, freelancers and small businesses worldwide</p>
+      <h1>Bank statement PDF to Excel, CSV or OFX, <span>with proof nothing was missed.</span></h1>
+      <p class="lead">Every conversion is checked against the statement's own opening and closing balances. If a line is missing or misread, you see it before it reaches your books.</p>
       <ul class="points">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Stays on your device.</b> The PDF is read in your browser. Nothing is uploaded or stored.</span></li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Balances checked.</b> Opening + transactions = closing, shown on every file.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>European, UK and US formats.</b> Débit/Crédit, Soll/Haben, Paid in/Paid out, 1.234,56, day/month and month/day dates.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Reads local formats.</b> 1,234.56 or 1.234,56 or 1,23,456.78, day first or month first, statements in 11 languages.</span></li>
       </ul>
     </div>
 
@@ -64,22 +68,23 @@
         <label>Dates
           <select id="order">
             <option value="auto">Detect automatically</option>
-            <option value="DMY">Day/month (Europe)</option>
+            <option value="DMY">Day/month (most countries)</option>
             <option value="MDY">Month/day (US)</option>
           </select>
         </label>
         <label>Download as
           <select id="fmt">
             <option value="xlsx">Excel (.xlsx)</option>
-            <option value="us">CSV (1234.56, commas)</option>
-            <option value="eu">CSV, European (1234,56, semicolons)</option>
+            <option value="us">CSV, decimal point (1234.56)</option>
+            <option value="eu">CSV, decimal comma (1234,56)</option>
             <option value="ofx">OFX for accounting software</option>
           </select>
         </label>
       </div>
-      <div class="samples">Try a synthetic sample:
-        <button class="ghost small" data-sample="fr-debit-credit.pdf">French</button>
-        <button class="ghost small" data-sample="us-running-balance.pdf">US</button>
+      <div class="samples">Try a made-up statement:
+        <button class="ghost small" data-sample="us-running-balance.pdf">United States</button>
+        <button class="ghost small" data-sample="india.pdf">India</button>
+        <button class="ghost small" data-sample="brazil.pdf">Brazil</button>
         <button class="ghost small" data-sample="us-mismatch.pdf">With an error</button>
       </div>
     </div>
@@ -91,15 +96,34 @@
     <h2>How it works</h2>
     <p class="sub">Three steps, no account, no upload.</p>
     <div class="steps">
-      <div class="step"><span class="num">1</span><h3>Drop your statement</h3><p>Use the PDF from your online banking. Several months at once is fine.</p></div>
+      <div class="step"><span class="num">1</span><h3>Drop your statement</h3><p>Use the PDF from your online banking. Several months at once is fine, and so are password-protected files.</p></div>
       <div class="step"><span class="num">2</span><h3>Check the proof</h3><p>Green means opening balance plus every transaction equals the closing balance. Red tells you exactly how far off it is.</p></div>
       <div class="step"><span class="num">3</span><h3>Download the file</h3><p>Excel (.xlsx) with real dates and amounts, CSV, or OFX for accounting software.</p></div>
     </div>
   </section>
 
+  <section class="wrap block" id="formats">
+    <h2>Every country prints statements its own way</h2>
+    <p class="sub">BalanceProof reads the column names, dates and amounts as your bank writes them. Each layout below was tested with made-up statements.</p>
+    <ul class="formats">
+      <li><b>United States</b><span translate="no">Withdrawals / Deposits</span><span class="line" translate="no"><span>04/15/2026</span><span>$1,234.56</span></span></li>
+      <li><b>India</b><span translate="no">Withdrawal Amt. / Deposit Amt.</span><span class="line" translate="no"><span>15/04/26</span><span>1,23,456.78</span></span></li>
+      <li><b>United Kingdom</b><span translate="no">Paid out / Paid in</span><span class="line" translate="no"><span>15 Apr 26</span><span>£1,234.56</span></span></li>
+      <li><b>Brazil</b><span translate="no">Valor D/C</span><span class="line" translate="no"><span>15/04/2026</span><span>R$ 1.234,56 D</span></span></li>
+      <li><b>Mexico</b><span translate="no">Retiros / Depósitos</span><span class="line" translate="no"><span>15 ABR</span><span>$1,234.56</span></span></li>
+      <li><b>Germany</b><span translate="no">Soll / Haben</span><span class="line" translate="no"><span>15.04.2026</span><span>1.234,56</span></span></li>
+      <li><b>South Africa</b><span translate="no">Amount Cr</span><span class="line" translate="no"><span>2026/04/15</span><span>1 234.56Cr</span></span></li>
+      <li><b>Indonesia</b><span translate="no">Mutasi DB/CR</span><span class="line" translate="no"><span>15/04/2026</span><span>1,234,000.00 DB</span></span></li>
+      <li><b>Chile</b><span translate="no">Cargos / Abonos</span><span class="line" translate="no"><span>15/04/2026</span><span>$1.234.000</span></span></li>
+      <li><b>France</b><span translate="no">Débit / Crédit</span><span class="line" translate="no"><span>15/04/2026</span><span>1 234,56</span></span></li>
+      <li><b>Poland</b><span translate="no">Kwota</span><span class="line" translate="no"><span>2026-04-15</span><span>-1 234,56 PLN</span></span></li>
+      <li><b>Türkiye</b><span translate="no">Tutar</span><span class="line" translate="no"><span>15.04.2026</span><span>-1.234,56 TL</span></span></li>
+    </ul>
+  </section>
+
   <section class="wrap block" id="pricing">
     <h2>Pricing</h2>
-    <p class="sub">Checking is always free. You pay only when you convert a lot.</p>
+    <p class="sub">Checking is always free. You pay only when you convert a lot. Prices are in euros; your card can be in another currency.</p>
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
@@ -107,7 +131,7 @@
         <ul>
           <li>Unlimited previews and balance checks</li>
           <li><span id="freeN">3</span> downloads per day: Excel, CSV or OFX</li>
-          <li>European, UK and US formats</li>
+          <li>All countries and formats</li>
         </ul>
       </div>
       <div class="plan pro">
@@ -132,18 +156,20 @@
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Is my statement uploaded anywhere?</summary><p>No. The PDF is read by your browser on your computer. The page is locked so it cannot send data anywhere, except the license key when you activate Pro.</p></details>
+      <details><summary>Which countries and banks work?</summary><p>It reads common column layouts rather than a fixed list of banks. Column names are known in English, Spanish, Portuguese, German, French, Italian, Dutch, Polish, Swedish, Turkish and Indonesian. Statements written in other alphabets (Arabic, Chinese, Japanese…) are not supported yet. If yours fails, <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">tell us the bank name</a>. That page is public: never post the statement or account details.</p></details>
+      <details><summary>Which currencies?</summary><p>Any currency printed with two decimals, and currencies printed without cents such as the Chilean peso. Amounts are never converted: you get the numbers on the statement.</p></details>
       <details><summary>What does the green badge prove?</summary><p>That the opening balance plus all extracted transactions equals the closing balance printed on the statement, or that every running balance matches. A missing or misread line breaks that equation.</p></details>
       <details><summary>The badge is red. What now?</summary><p>The totals don't match, so at least one row is wrong or missing. The difference is shown. Check the rows before importing, or <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">tell us the bank name</a> so we can fix the layout.</p></details>
       <details><summary>Can I import it into Xero, Odoo, Sage or GnuCash?</summary><p>Their help pages say they import OFX files. Pick "OFX for accounting software" under "Download as". You get one file per account, and each transaction keeps the same ID, so importing overlapping statements should not create duplicates. The files were checked with two OFX readers, not inside each program: try one statement first. <a href="bank-statement-pdf-to-ofx/">OFX guide</a></p></details>
       <details><summary>Does it work with scanned statements?</summary><p>Not yet. Statements downloaded from online banking are text PDFs and work. Scans and photos have no text to read. Password-protected PDFs work: type the password, it stays in your browser.</p></details>
-      <details><summary>Which banks are supported?</summary><p>It reads common column layouts rather than a fixed list of banks. If yours fails, <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">tell us the bank name</a>. That page is public: never post the statement or account details.</p></details>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <nav class="links"><a href="bank-statement-to-excel/">Bank statement to Excel</a><a href="bank-statement-pdf-to-ofx/">Bank statement PDF to OFX</a><a href="fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a><a href="private-bank-statement-converter/">Convert without uploading</a><a href="fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="uk-bank-statement-to-csv/">UK bank statement to CSV</a><a href="es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a></nav>
+    <nav class="links" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="fr/" lang="fr" hreflang="fr">Français</a></nav>
+    <nav class="links" aria-label="Guides"><a href="bank-statement-to-excel/" lang="en">Bank statement to Excel</a><a href="bank-statement-pdf-to-ofx/" lang="en">Bank statement PDF to OFX</a><a href="private-bank-statement-converter/" lang="en">Convert without uploading</a><a href="uk-bank-statement-to-csv/" lang="en">UK bank statement to CSV</a><a href="es/extracto-bancario-pdf-excel/" lang="es">Extracto bancario PDF a Excel</a><a href="de/kontoauszug-pdf-csv/" lang="de">Kontoauszug PDF in CSV</a><a href="it/estratto-conto-pdf-excel/" lang="it">Estratto conto PDF in Excel</a><a href="fr/releve-bancaire-pdf-csv/" lang="fr">Relevé bancaire PDF en CSV</a><a href="fr/releve-bancaire-pdf-ofx/" lang="fr">Relevé bancaire PDF en OFX</a></nav>
     BalanceProof · Always keep your original statement · PDF reading by <a href="vendor/PDFJS-LICENSE.txt">pdf.js</a> (Apache-2.0)</div>
 </footer>
 <script type="module" src="app.js"></script>
