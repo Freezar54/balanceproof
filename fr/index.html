@@ -72,6 +72,7 @@
             <option value="xlsx">Excel (.xlsx)</option>
             <option value="eu">CSV français (1234,56, points-virgules)</option>
             <option value="us">CSV anglais (1234.56, virgules)</option>
+            <option value="ofx">OFX pour logiciel de comptabilité</option>
           </select>
         </label>
       </div>
@@ -91,7 +92,7 @@
     <div class="steps">
       <div class="step"><span class="num">1</span><h3>Déposez le relevé</h3><p>Prenez le PDF de votre banque en ligne. Vous pouvez en déposer plusieurs mois d'un coup.</p></div>
       <div class="step"><span class="num">2</span><h3>Regardez le contrôle</h3><p>Vert : le solde de départ plus toutes les opérations égale le solde de fin. Rouge : l'écart exact est affiché.</p></div>
-      <div class="step"><span class="num">3</span><h3>Téléchargez le fichier</h3><p>Excel (.xlsx) avec de vraies dates et de vrais montants, ou CSV pour un logiciel comptable.</p></div>
+      <div class="step"><span class="num">3</span><h3>Téléchargez le fichier</h3><p>Excel (.xlsx) avec de vraies dates et de vrais montants, CSV, ou OFX pour un logiciel comptable.</p></div>
     </div>
   </section>
 
@@ -104,7 +105,7 @@
         <div class="price">0 €</div>
         <ul>
           <li>Aperçus et contrôles illimités</li>
-          <li><span id="freeN">3</span> téléchargements par jour, Excel ou CSV</li>
+          <li><span id="freeN">3</span> téléchargements par jour : Excel, CSV ou OFX</li>
           <li>Formats français, européens, britanniques et américains</li>
         </ul>
       </div>
@@ -132,6 +133,7 @@
       <details><summary>Mon relevé est-il envoyé quelque part ?</summary><p>Non. Le PDF est lu par votre navigateur, sur votre ordinateur. La page est verrouillée pour ne rien pouvoir envoyer, sauf la clé de licence quand vous activez Pro.</p></details>
       <details><summary>Que prouve le badge vert ?</summary><p>Que le solde de départ plus toutes les opérations extraites égale le solde de fin imprimé sur le relevé, ou que chaque solde intermédiaire tombe juste. Une ligne manquante ou mal lue casse cette égalité.</p></details>
       <details><summary>Le badge est rouge, que faire ?</summary><p>Les totaux ne correspondent pas : au moins une ligne est fausse ou absente. L'écart est affiché. Contrôlez les lignes avant l'import, ou <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">donnez-nous le nom de la banque</a> pour corriger la mise en page.</p></details>
+      <details><summary>Peut-on l'importer dans Xero, Sage ou GnuCash ?</summary><p>D'après leur aide en ligne, ils importent les fichiers OFX. Choisissez « OFX pour logiciel de comptabilité » dans le format de téléchargement. Vous obtenez un fichier par compte, et chaque opération garde le même identifiant : importer deux relevés qui se chevauchent ne devrait pas créer de doublons. Les fichiers ont été contrôlés avec deux lecteurs OFX, pas dans chaque logiciel : essayez d'abord avec un seul relevé.</p></details>
       <details><summary>Les relevés scannés fonctionnent-ils ?</summary><p>Pas encore. Il faut un PDF téléchargé depuis votre banque en ligne, qui contient du texte. Un scan ou une photo n'en contient pas.</p></details>
       <details><summary>Quelles banques sont prises en charge ?</summary><p>L'outil lit les mises en page courantes en colonnes, pas une liste fixe de banques. Si la vôtre échoue, <a href="https://github.com/Freezar54/balanceproof/issues/new" target="_blank" rel="noopener">donnez-nous son nom</a>. Cette page est publique : n'y mettez jamais le relevé ni vos coordonnées bancaires.</p></details>
     </div>

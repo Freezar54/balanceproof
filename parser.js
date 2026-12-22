@@ -135,7 +135,7 @@ const DAILY_BALANCES = /\bdaily (ending |ledger )?balances?\b/;
 // ---------- main ----------
 /**
  * pages: [[{str, x, y, w}]]. options.dateOrder: 'auto' | 'DMY' | 'MDY'.
- * Returns { transactions, opening, closing, totals, check, warnings, dateOrder }.
+ * Returns { transactions, opening, closing, closings (one per account, if several), totals, check, warnings, dateOrder }.
  */
 export function parseStatement(pages, options = {}) {
   const lines = buildLines(pages);
@@ -176,10 +176,10 @@ function parseAccounts(lines, run, ok) {
   const sum = f => read.reduce((t, r) => t + f(r), 0);
   return {
     transactions: read.flatMap((r, i) => r.transactions.map(t => ({ ...t, account: i + 1 }))),
-    opening: sum(r => r.opening), closing: sum(r => r.closing), dateOrder: read[0].dateOrder,
+    opening: sum(r => r.opening), closing: sum(r => r.closing), closings: read.map(r => r.closing), dateOrder: read[0].dateOrder,
     totals: { credits: sum(r => r.totals.credits), debits: sum(r => r.totals.debits), net: sum(r => r.totals.net), count: sum(r => r.totals.count) },
     check: { status: 'verified', diff: 0, runningChecked: sum(r => r.check.runningChecked), runningBad: 0 },
-    warnings: [...new Set(read.flatMap(r => r.warnings)), `accounts: ${read.length} accounts found, each one reconciles. The balances shown here are added together, and the file has an Account column.`],
+    warnings: [...new Set(read.flatMap(r => r.warnings)), `accounts: ${read.length} accounts found, each one reconciles. The balances shown here are added together, and Excel and CSV files have an Account column.`],
   };
 }
 
