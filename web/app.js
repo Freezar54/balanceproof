@@ -190,7 +190,7 @@ function render() {
   merge.onclick = () => {
     if (!pro) { $('pricing').scrollIntoView(); return; }
     const all = ok.flatMap(d => parse(d).transactions).sort((a, b) => a.date.localeCompare(b.date));
-    save('statements-merged', { transactions: all, dateOrder: parse(ok[0]).dateOrder }, currencyOf(ok.flatMap(d => d.pages)));
+    save('statements-merged', { transactions: all, dateOrder: parse(ok[0]).dateOrder, card: ok.every(d => parse(d).card) }, currencyOf(ok.flatMap(d => d.pages)));
   };
   const clear = el('button', { type: 'button', className: 'ghost', textContent: t('Clear') });
   clear.onclick = () => { docs.length = 0; render(); };

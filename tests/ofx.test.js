@@ -31,6 +31,17 @@ test('OFX: one file per account with its own balance; a merged file claims no ba
   assert.deepEqual(files.map(f => /<BALAMT>(.+)\r/.exec(text(f))[1]), ['90.00', '525.00']);
   assert.ok(!text(toOFX({ transactions: [row('2026-01-05', 'A', 1, { balance: 5 })] }, { name: 'm', currency: 'EUR' })[0]).includes('LEDGERBAL'));
 });
+test('OFX: a credit card is written as a card, and every tag that is opened is closed', () => {
+  const rows = [row('2026-03-15', 'SHOP', -12050)], card = one(rows, { card: true, closing: -32050 }), bank = one(rows);
+  assert.match(card, /<CREDITCARDMSGSRSV1>\r\n<CCSTMTTRNRS>[^]+<CCSTMTRS>\r\n<CURDEF>EUR\r\n<CCACCTFROM>\r\n<ACCTID>RELEVEJANVIER\r\n<\/CCACCTFROM>[^]+<BALAMT>-320\.50/);
+  assert.ok(!/BANKID|ACCTTYPE|<STMTRS/.test(card));
+  assert.match(bank, /<BANKMSGSRSV1>[^]+<BANKACCTFROM>\r\n<BANKID>000000000\r\n<ACCTID>RELEVEJANVIER\r\n<ACCTTYPE>CHECKING\r\n<\/BANKACCTFROM>/);
+  for (const s of [card, bank]) {
+    const open = [];
+    for (const [, end, tag, value] of s.matchAll(/<(\/?)([A-Z0-9]+)>([^\r]*)/g)) if (end) assert.equal(open.pop(), tag); else if (!value) open.push(tag);
+    assert.deepEqual(open, []);
+  }
+});
 test('Currency: code first, then symbol, then the date style', () => {
   const p = (...s) => [s.map(str => ({ str }))];
   assert.equal(currencyOf(p('$5.00', '$6.00', 'All amounts in CAD')), 'CAD');
