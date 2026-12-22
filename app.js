@@ -1,6 +1,6 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { extractPages } from './pdfread.js';
-import { readScan } from './ocr.js';
+import { readScan, readPicture } from './ocr.js';
 import { parseStatement, toCSV, toQuickBooks } from './parser.js';
 import { toXLSX } from './xlsx.js';
 import { toOFX, currencyOf } from './ofx.js';
@@ -25,7 +25,7 @@ const money = c => (c == null ? '' : (c / 100).toLocaleString(undefined, { minim
 const signed = c => (c > 0 ? '+' : c < 0 ? '−' : '') + money(Math.abs(c));
 
 const WARN_TEXT = {
-  'no-text': 'No readable text was found in this PDF. If it is a scan, try a sharper one (300 dpi, straight).',
+  'no-text': 'No readable text was found in this file. If it is a scan, try a sharper one (300 dpi, straight).',
   'no-transactions': 'No transactions were found. If this is a text PDF, tell us the bank name so we can add its layout.',
 };
 const warnText = w => t(...(WARN_TEXT[w.split(':')[0]] ? [WARN_TEXT[w.split(':')[0]]] : looseKey(w.replace(/^[\w-]+:\s*/, ''))));
@@ -87,7 +87,7 @@ function lockedCard(doc) {
       try {
         await load(d, d.locked, password);
       } catch (err) {
-        if (err?.name !== 'PasswordException') Object.assign(d, { error: t('This file could not be read as a PDF.'), locked: null });
+        if (err?.name !== 'PasswordException') Object.assign(d, { error: t('This file could not be read as a PDF or a picture.'), locked: null });
         else if (d === doc) d.wrong = true;
       }
     }
@@ -129,7 +129,7 @@ function card(doc) {
 
   const dl = el('button', { type: 'button', disabled: !r.transactions.length },
     el('span', { textContent: t('Download {} · {} rows', fmtName(), r.transactions.length) }));
-  dl.onclick = () => download(name.replace(/\.pdf$/i, ''), r, currency);
+  dl.onclick = () => download(name.replace(/\.(pdf|jpe?g|png|webp)$/i, ''), r, currency);
 
   const tile = (lbl, v) => el('div', { className: 'tile' }, el('span', { textContent: lbl }), el('b', { textContent: v }));
   return el('article', { className: 'result' },
@@ -178,15 +178,22 @@ function render() {
     ...docs.map(card)] : []));
 }
 
+const PICTURE = /^image\/(jpeg|png|webp)$/;
 const bytes = async file => new Uint8Array(await file.arrayBuffer());
 
-/** Reads the PDF into doc.pages. Pages without text are pictures: they go through the scan reader. */
+/** Reads the PDF or picture into doc.pages. PDF pages without text are pictures: they go through the scan reader. */
 async function load(doc, file, password) {
+  const onPage = (page, count) => { Object.assign(doc, { page, count }); render(); };
+  if (PICTURE.test(file.type)) {
+    doc.scanned = true;
+    doc.pages = await readPicture(file, onPage);
+    return;
+  }
   const pages = await extractPages(pdfjsLib, await bytes(file), password);
   doc.locked = null;
   if (pages.flat().length >= 5 * pages.length) { doc.pages = pages; return; }
   try {
-    doc.pages = await readScan(pdfjsLib, await bytes(file), password, (page, count) => { Object.assign(doc, { page, count }); render(); });
+    doc.pages = await readScan(pdfjsLib, await bytes(file), password, onPage);
     doc.scanned = true;
   } catch (e) {
     console.error(e);
@@ -201,7 +208,7 @@ async function addFiles(list) {
     try {
       await load(doc, f);
     } catch (e) {
-      Object.assign(doc, e?.name === 'PasswordException' ? { locked: f } : { error: t('This file could not be read as a PDF.') });
+      Object.assign(doc, e?.name === 'PasswordException' ? { locked: f } : { error: t('This file could not be read as a PDF or a picture.') });
     }
     render();
   }
@@ -214,7 +221,7 @@ file.onchange = () => { addFiles([...file.files]); file.value = ''; };
 drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } };
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
-drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name))); };
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles([...e.dataTransfer.files].filter(f => /pdf$/i.test(f.type) || PICTURE.test(f.type) || /\.pdf$/i.test(f.name))); };
 $('order').onchange = $('fmt').onchange = render;
 document.querySelectorAll('[data-sample]').forEach(b => {
   b.onclick = async () => addFiles([new File([await (await fetch(new URL('samples/' + b.dataset.sample, import.meta.url))).blob()], b.dataset.sample)]);
