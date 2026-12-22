@@ -18,3 +18,4 @@ Si `start.bat` affiche « Python was not found » : installer Python depuis pyth
 ## Pour le développeur
 - `npm install` puis `npm test` (génère les relevés synthétiques dans `tests/fixtures/` et lance les tests).
 - Aucune dépendance à l'exécution hors `web/vendor/` (pdf.js, Apache-2.0).
+- Mémoire partagée entre IA : `cerveau/` (mode d'emploi dans `cerveau/LISEZMOI.md`), consignes dans `AGENTS.md`.
